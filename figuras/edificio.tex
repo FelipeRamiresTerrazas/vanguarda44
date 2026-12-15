@@ -1,0 +1,22 @@
+% Ocupacao Parcial e Aresta de Disparo
+\fill[mesa] (-0.6,-0.8) rectangle (14.4,5.6);
+\fill[predio] (0.5,0.5) rectangle (5.5,4.5);
+\fill[cinzachumbo!12] (0.6,0.6) rectangle (5.4,4.4);
+% janela (lado direito) e porta (lado de baixo)
+\draw[papel,line width=4pt] (5.5,2.9) -- (5.5,3.9);
+\draw[cinzachumbo,line width=0.6pt] (5.5,2.9) -- (5.5,3.9);
+\draw[papel,line width=4pt] (2.2,0.5) -- (3.2,0.5);
+\node[rot,anchor=west] at (5.75,4.25) {Janela};
+\node[rot,anchor=east] at (2.1,0.15) {Porta};
+\foreach \p in {(4.95,3.4),(4.2,2.6),(3.4,3.2),(2.6,1.2)} \node[fuz] at \p {};
+\node[sgt] at (3.4,1.5) {};
+\node[fuz] at (2.7,0.05) {};
+\node[rot,anchor=west] at (-0.4,5.05) {\textbf{5 dentro, 1 fora} (a até 2,5cm da porta)};
+\node[ini] (e) at (12.8,2.2) {};
+\node[ini] at (13.4,2.6) {};
+\node[ini] at (13.3,1.7) {};
+\draw[visao] (5.5,3.4) -- (e);
+\draw[medida] (5.6,2.75) -- ($(e)+(-0.25,-0.3)$) node[pos=0.5,below=2pt,rot,draw=laranja,text=laranja!70!black] {mede a partir da janela};
+\node[rot,anchor=north west,text width=6.4cm] at (6.3,5.4) {\raggedright\textbf{Aresta de Disparo}: a miniatura a até 2,5cm da janela vê e atira através dela.};
+\node[rot,anchor=north west,text width=6.4cm] at (6.3,1.0) {\raggedright\textbf{Cobertura Mista}: a maioria está dentro, então a unidade inteira conta como Cobertura Pesada. Baixas saem primeiro de quem está fora.};
+\draw[moldura] (-0.6,-0.8) rectangle (14.4,5.6);

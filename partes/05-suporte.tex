@@ -82,6 +82,10 @@ Equipe de 2 homens (Operador e Municiador), montada sobre tripé. É uma arma Pe
 
 \textbf{Supressão}: qualquer acerto da HMG sobe 2 níveis de Stress no alvo, mesmo sem baixas.
 
+\begin{diagrama}{O Arco de Fogo da HMG: 45° à frente do tripé.}
+\input{figuras/hmg}
+\end{diagrama}
+
 \subsection{Equipe de Sniper}
 
 Equipe de 2 homens: o Atirador (fuzil de precisão) e o Observador. Alcance de 100cm, ignora a penalidade de Longa Distância. Se a equipe se moveu neste turno, sofre -2 no Teste de Acerto em vez de -1.
@@ -102,6 +106,10 @@ Um Sniper com Observador mirando um Sargento em Cobertura Pesada precisa de 5+2 
 Morteiros disparam em arco alto e atingem inimigos escondidos atrás de prédios, colinas ou muros.
 
 \textbf{Tiro Indireto}: o morteiro pode atirar em um alvo que não vê, desde que alguma unidade amiga veja o alvo.
+
+\begin{diagrama}{Tiro Indireto: o morteiro atira por cima da colina porque uma unidade amiga vê o alvo.}
+\input{figuras/morteiro}
+\end{diagrama}
 
 \textbf{Ajuste de Mira}: na primeira vez que o morteiro atirar em uma unidade, coloque um Marcador de Mira ao lado dela. O número necessário no Teste de Acerto depende de quantas vezes seguidas ele já atirou nesse mesmo alvo:
 
@@ -165,17 +173,9 @@ Esquadrões treinados coordenam suas ações para que uma parte dê cobertura en
 Se o esquadrão terminar mais espalhado do que isso, ele perde a comunicação: sobe 1 nível de Stress, e na sua próxima ativação precisa usar Avançar ou Correr para voltar à Coesão normal.
 \end{nota}
 
-\begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm]
-  \fill[papel] (-0.8,-1.3) rectangle (10.5,1.7);
-  \foreach \x in {0,0.7,1.4} \filldraw[fill=mostarda,draw=cinzachumbo] (\x,0) circle (0.25);
-  \node[above,font=\small] at (0.7,0.3) {Base de Fogo (atira parada)};
-  \foreach \x in {6.5,7.2,7.9,8.6} \filldraw[fill=vinho,draw=cinzachumbo] (\x,0.6) circle (0.25);
-  \node[above,font=\small] at (7.55,0.95) {Manobra (move e atira)};
-  \draw[->,thick,cinzachumbo] (3.2,0.6) -- (6,0.6) node[midway,above,font=\small] {move até 15cm};
-  \draw[<->,laranja,thick] (1.4,-0.6) -- (6.5,-0.6) node[midway,below,font=\small] {máximo 15cm no fim (Elástico)};
-\end{tikzpicture}
-\end{center}
+\begin{diagrama}{Fogo e Movimento: a Base de Fogo atira parada, a Manobra avança, e as duas partes terminam a até 15cm.}
+\input{figuras/fogo-movimento}
+\end{diagrama}
 
 \section{Granadas de Mão}
 
@@ -199,6 +199,10 @@ Um esquadrão pode estar dividido entre o interior e o exterior de um edifício.
 \subsection{Aresta de Disparo}
 
 Uma miniatura a até 2,5cm de uma abertura (porta, janela) ou de uma esquina de parede tem Linha de Visão através dela. Meça a visão e o alcance a partir da abertura ou da esquina.
+
+\begin{diagrama}{Ocupação Parcial e Aresta de Disparo num mesmo edifício.}
+\input{figuras/edificio}
+\end{diagrama}
 
 \subsection{Ponto Cego}
 

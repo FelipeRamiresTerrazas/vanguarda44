@@ -1,0 +1,25 @@
+% Arco de Fogo da HMG (45 graus)
+\fill[mesa] (-0.6,-0.6) rectangle (14.4,6.2);
+\coordinate (H) at (1.5,2.8);
+\begin{scope}\clip (-0.6,-0.6) rectangle (14.4,6.2);
+\fill[vinho,opacity=0.12] (H) -- ++(-22.5:11) arc (-22.5:22.5:11) -- cycle;
+\draw[vinho,dashed,line width=0.8pt] (H) -- ++(22.5:11);
+\draw[vinho,dashed,line width=0.8pt] (H) -- ++(-22.5:11);
+\end{scope}
+\draw[vinho,line width=0.6pt] (H) ++(-22.5:1.6) arc (-22.5:22.5:1.6);
+\node[vinho,font=\sffamily\footnotesize\bfseries] at ($(H)+(2.05,0)$) {45°};
+\node[fuz] (op) at (1.5,2.8) {};
+\node[fuz] at (0.9,2.4) {};
+\draw[cinzachumbo,line width=1.4pt] (1.5,2.8) -- (2.05,2.8);
+\node[rot,anchor=north] at (1.2,1.9) {\textbf{HMG}\\Operador e\\Municiador};
+\node[ini] (t1) at (9.8,3.6) {};
+\node[ini] at (10.4,3.3) {};
+\node[ini] (t2) at (7.6,5.6) {};
+\node[ini] at (8.2,5.7) {};
+\draw[visao] (op) -- (t1);
+\draw[bloqueada] (op) -- (t2);
+\node[cinzachumbo,font=\bfseries] at ($(t2)+(-0.5,-0.25)$) {$\times$};
+\node[rot,anchor=west] at (10.9,3.6) {Dentro do arco:\\pode atirar};
+\node[rot,anchor=west,text width=5.2cm] at (8.7,5.5) {\raggedright Fora do arco: girar o tripé além de 45° custa \textbf{+1 PC} (Reposicionar)};
+\node[rot,anchor=west] at (9.6,0.5) {Alcance da HMG: 90cm};
+\draw[moldura] (-0.6,-0.6) rectangle (14.4,6.2);

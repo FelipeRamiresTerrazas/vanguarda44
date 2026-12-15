@@ -1,0 +1,19 @@
+% Controle de Objetivo: 7,5cm do marcador
+\fill[mesa] (-0.6,-1.4) rectangle (14.4,4.6);
+\foreach \cx/\tit in {3.4/{\textbf{Controlado}: só o jogador verde tem unidade a até 7,5cm}, 10.6/{\textbf{Contestado}: os dois têm unidades a até 7,5cm}} {
+  \fill[mostarda,opacity=0.15] (\cx,2.0) circle (1.5);
+  \draw[mostarda!85!black,dashed,line width=0.8pt] (\cx,2.0) circle (1.5);
+  \node[star,star points=5,fill=vinho,minimum size=4mm,inner sep=0pt] at (\cx,2.0) {};
+  \node[rot,anchor=north,text width=5.6cm,align=center] at (\cx,-0.05) {\tit};
+}
+\draw[medida] (3.4,2.0) -- (4.9,2.0) node[midway,above=1pt,font=\sffamily\scriptsize\bfseries,text=laranja!70!black] {7,5cm};
+\node[sgt] at (2.4,3.0) {};
+\foreach \p in {(1.75,3.45),(1.5,2.85)} \node[fuz] at \p {};
+\node[ini] at (5.6,3.7) {};
+\node[ini] at (6.15,3.95) {};
+\node[rot,anchor=west,font=\sffamily\scriptsize] at (5.0,4.3) {fora do raio};
+\node[sgt] at (9.6,2.6) {};
+\foreach \p in {(9.0,2.95),(8.8,2.35)} \node[fuz] at \p {};
+\node[ini] at (11.5,1.5) {};
+\foreach \p in {(12.1,1.25),(12.2,1.85)} \node[ini] at \p {};
+\draw[moldura] (-0.6,-1.4) rectangle (14.4,4.6);

@@ -27,6 +27,7 @@
 \RequirePackage{tcolorbox}
 \tcbuselibrary{skins,breakable}
 \RequirePackage{tikz}
+\usetikzlibrary{decorations.pathmorphing,patterns,arrows.meta,calc,shapes.geometric}
 \RequirePackage{hyperref}
 \RequirePackage{fancyhdr}
 
@@ -36,6 +37,32 @@
 \definecolor{laranja}{RGB}{201,106,32}
 \definecolor{cinzachumbo}{RGB}{45,45,48}
 \definecolor{papel}{RGB}{250,248,242}
+
+% Cores e estilos dos diagramas de regra (vista de cima, 1cm no papel = 5cm na mesa)
+\definecolor{grama}{RGB}{214,222,190}
+\definecolor{bosque}{RGB}{120,150,95}
+\definecolor{aliado}{RGB}{70,95,60}
+\definecolor{inimigo}{RGB}{110,110,120}
+\tikzset{
+  v44/.style={x=1cm,y=1cm,font=\sffamily\small},
+  mesa/.style={fill=grama},
+  moldura/.style={draw=cinzachumbo,line width=0.8pt},
+  mini/.style={circle,draw=cinzachumbo,line width=0.5pt,minimum size=5mm,inner sep=0pt},
+  sgt/.style={mini,fill=aliado,draw=mostarda,line width=1.6pt},
+  fuz/.style={mini,fill=aliado},
+  ini/.style={mini,fill=inimigo},
+  isgt/.style={mini,fill=inimigo,draw=mostarda,line width=1.6pt},
+  fantasma/.style={mini,dashed,draw=aliado,fill=none},
+  rot/.style={fill=papel,draw=cinzachumbo,rounded corners=1pt,inner sep=2.5pt,font=\sffamily\footnotesize,align=left},
+  visao/.style={vinho,line width=0.6pt,-{Latex[length=1.8mm]}},
+  bloqueada/.style={cinzachumbo,line width=0.7pt,dashed},
+  medida/.style={laranja,line width=1.1pt,{Latex[length=2.2mm]}-{Latex[length=2.2mm]}},
+  movimento/.style={cinzachumbo,line width=1pt,-{Latex[length=2.2mm]}},
+  mato/.style={fill=bosque,fill opacity=0.55,draw=bosque!60!black,line width=0.8pt,decorate,decoration={random steps,segment length=5pt,amplitude=2pt}},
+  predio/.style={fill=cinzachumbo!30,draw=cinzachumbo,line width=1.2pt},
+  muro/.style={draw=cinzachumbo!80,line width=3pt},
+}
+
 
 % Formatacao de titulos de Parte / Secao
 \titleformat{\part}[block]
@@ -89,6 +116,15 @@
   fonttitle=\bfseries,
   title={Exemplo\ifx\relax#1\relax\else: #1\fi}
 }
+
+% Diagrama de regra centralizado com legenda curta embaixo
+\newenvironment{diagrama}[1]{%
+  \def\legendadiagrama{#1}\par\medskip\noindent\begin{minipage}{\linewidth}\centering\begin{tikzpicture}[v44]}{%
+  \end{tikzpicture}\par\vspace{3pt}{\footnotesize\itshape\color{cinzachumbo}\legendadiagrama\par}\end{minipage}\par\medskip}
+\newcommand{\escala}[1]{% escala de 10cm com canto esquerdo em #1
+  \draw[cinzachumbo,line width=1pt] (#1) -- ++(2,0);
+  \foreach \t in {0,1,2} \draw[cinzachumbo] ($(#1)+(\t,-0.1)$) -- ++(0,0.2);
+  \node[font=\sffamily\scriptsize,above] at ($(#1)+(1,0.05)$) {10cm na mesa};}
 
 \newcommand{\vsection}[1]{\section{#1}}
 

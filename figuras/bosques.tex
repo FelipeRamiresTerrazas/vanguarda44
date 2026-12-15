@@ -1,0 +1,21 @@
+% Bosques e Linha de Visao: ate 10cm de bosque nao bloqueia
+\fill[mesa] (-0.5,-0.6) rectangle (14.5,5.6);
+\path[mato] (5.0,0.9) .. controls (4.6,2.6) and (5.4,4.4) .. (7.2,4.5)
+  .. controls (9.0,4.6) and (9.6,3.0) .. (9.3,1.6)
+  .. controls (9.0,0.4) and (6.0,0.2) .. cycle;
+\node[rot] at (7.2,2.6) {\textbf{Bosque}};
+\node[fuz] (a) at (1.0,2.6) {};
+\node[rot,anchor=north] at (1.0,2.2) {Atirador};
+\node[ini] (b1) at (13.0,4.6) {};
+\node[ini] (b2) at (13.0,1.0) {};
+\node[rot,anchor=west] at (13.35,4.6) {A};
+\node[rot,anchor=west] at (13.35,1.0) {B};
+\draw[visao] (a) -- (b1);
+\draw[bloqueada,line width=1pt] (a) -- (b2);
+\node[cinzachumbo,font=\bfseries] at (b2) [left=4mm] {$\times$};
+\draw[medida] (5.3,3.95) -- (6.45,4.3) node[midway,above left=1pt,rot,draw=laranja,text=laranja!70!black] {6cm};
+\draw[medida] (5.05,2.05) -- (9.35,1.33) node[pos=0.55,below=3pt,rot,draw=laranja,text=laranja!70!black] {22cm};
+\node[rot,anchor=west,text width=4.2cm] at (9.8,3.2) {\raggedright A linha até \textbf{A} cruza 6cm de bosque: há visão, e \textbf{A} está em Cobertura Leve.};
+\node[rot,anchor=west,text width=4.2cm] at (2.2,0.2) {\raggedright A linha até \textbf{B} cruza 22cm de bosque (mais de 10cm): \textbf{sem visão}.};
+\draw[moldura] (-0.5,-0.6) rectangle (14.5,5.6);
+\escala{11.8,-0.35}

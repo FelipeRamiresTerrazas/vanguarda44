@@ -1,12 +1,22 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{estilo/vanguarda44}[2026/07/13 Estilo Vanguarda 44]
 
-% Nota: o pacote babel com suporte a portugues/brazilian nao esta disponivel
-% neste ambiente de compilacao (falta o pacote babel-portuges do CTAN).
-% Usamos apenas inputenc/fontenc para acentuacao; a hifenizacao correta em
-% portugues pode ser adicionada depois instalando babel-portuges via tlmgr.
+% Fontes vetoriais (Latin Modern) com mapa Unicode, para que o PDF imprima
+% sem serrilhado e permita copiar e buscar texto (inclusive ligaduras "fi").
+\input{glyphtounicode}
+\pdfgentounicode=1
 \RequirePackage[utf8]{inputenc}
 \RequirePackage[T1]{fontenc}
+\RequirePackage{lmodern}
+% Hifenizacao em portugues quando o babel-portuges estiver instalado
+% (pacote texlive-lang-portuguese). Sem ele, o documento ainda compila.
+\IfFileExists{brazil.ldf}{%
+  \RequirePackage[brazil]{babel}%
+}{}
+\AtBeginDocument{%
+  \renewcommand{\contentsname}{Sumário}%
+  \renewcommand{\partname}{Parte}%
+}
 \RequirePackage[a4paper,margin=2.4cm]{geometry}
 \RequirePackage{xcolor}
 \RequirePackage{booktabs}
@@ -16,6 +26,8 @@
 \RequirePackage{titlesec}
 \RequirePackage{tcolorbox}
 \tcbuselibrary{skins,breakable}
+\RequirePackage{tikz}
+\usetikzlibrary{decorations.pathmorphing,patterns,arrows.meta,calc,shapes.geometric}
 \RequirePackage{hyperref}
 \RequirePackage{fancyhdr}
 
@@ -25,6 +37,32 @@
 \definecolor{laranja}{RGB}{201,106,32}
 \definecolor{cinzachumbo}{RGB}{45,45,48}
 \definecolor{papel}{RGB}{250,248,242}
+
+% Cores e estilos dos diagramas de regra (vista de cima, 1cm no papel = 5cm na mesa)
+\definecolor{grama}{RGB}{214,222,190}
+\definecolor{bosque}{RGB}{120,150,95}
+\definecolor{aliado}{RGB}{70,95,60}
+\definecolor{inimigo}{RGB}{110,110,120}
+\tikzset{
+  v44/.style={x=1cm,y=1cm,font=\sffamily\small},
+  mesa/.style={fill=grama},
+  moldura/.style={draw=cinzachumbo,line width=0.8pt},
+  mini/.style={circle,draw=cinzachumbo,line width=0.5pt,minimum size=5mm,inner sep=0pt},
+  sgt/.style={mini,fill=aliado,draw=mostarda,line width=1.6pt},
+  fuz/.style={mini,fill=aliado},
+  ini/.style={mini,fill=inimigo},
+  isgt/.style={mini,fill=inimigo,draw=mostarda,line width=1.6pt},
+  fantasma/.style={mini,dashed,draw=aliado,fill=none},
+  rot/.style={fill=papel,draw=cinzachumbo,rounded corners=1pt,inner sep=2.5pt,font=\sffamily\footnotesize,align=left},
+  visao/.style={vinho,line width=0.6pt,-{Latex[length=1.8mm]}},
+  bloqueada/.style={cinzachumbo,line width=0.7pt,dashed},
+  medida/.style={laranja,line width=1.1pt,{Latex[length=2.2mm]}-{Latex[length=2.2mm]}},
+  movimento/.style={cinzachumbo,line width=1pt,-{Latex[length=2.2mm]}},
+  mato/.style={fill=bosque,fill opacity=0.55,draw=bosque!60!black,line width=0.8pt,decorate,decoration={random steps,segment length=5pt,amplitude=2pt}},
+  predio/.style={fill=cinzachumbo!30,draw=cinzachumbo,line width=1.2pt},
+  muro/.style={draw=cinzachumbo!80,line width=3pt},
+}
+
 
 % Formatacao de titulos de Parte / Secao
 \titleformat{\part}[block]
@@ -50,7 +88,7 @@
 
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\color{cinzachumbo}Vanguarda 44: O Wargame --- Livro de Regras}
+\fancyhead[L]{\small\color{cinzachumbo}Vanguarda 44: O Wargame \textbar{} Livro de Regras}
 \fancyhead[R]{\small\color{cinzachumbo}\thepage}
 \fancyfoot[C]{\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
@@ -66,6 +104,27 @@
   fonttitle=\bfseries,
   title=Nota
 }
+
+% Caixa de "Exemplo" para mostrar regras aplicadas na mesa
+\newtcolorbox{exemplo}[1][]{
+  breakable,
+  colback=papel,
+  colframe=vinho,
+  boxrule=0.6pt,
+  arc=1pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,
+  fonttitle=\bfseries,
+  title={Exemplo\ifx\relax#1\relax\else: #1\fi}
+}
+
+% Diagrama de regra centralizado com legenda curta embaixo
+\newenvironment{diagrama}[1]{%
+  \def\legendadiagrama{#1}\par\medskip\noindent\begin{minipage}{\linewidth}\centering\begin{tikzpicture}[v44]}{%
+  \end{tikzpicture}\par\vspace{3pt}{\footnotesize\itshape\color{cinzachumbo}\legendadiagrama\par}\end{minipage}\par\medskip}
+\newcommand{\escala}[1]{% escala de 10cm com canto esquerdo em #1
+  \draw[cinzachumbo,line width=1pt] (#1) -- ++(2,0);
+  \foreach \t in {0,1,2} \draw[cinzachumbo] ($(#1)+(\t,-0.1)$) -- ++(0,0.2);
+  \node[font=\sffamily\scriptsize,above] at ($(#1)+(1,0.05)$) {10cm na mesa};}
 
 \newcommand{\vsection}[1]{\section{#1}}
 

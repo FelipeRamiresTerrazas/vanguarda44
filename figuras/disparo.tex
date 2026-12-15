@@ -1,0 +1,41 @@
+% Sequencia de Disparo: exemplo da Parte III (escala 1cm = 5cm)
+\fill[mesa] (-1,-1.2) rectangle (13.6,7.4);
+\coordinate (O) at (1.6,1.2);
+\begin{scope}
+  \clip (-1,-1.2) rectangle (13.6,7.4);
+  \fill[mostarda,opacity=0.10] (-1,-1.2) rectangle (13.6,7.4);
+  \fill[grama] (O) circle (6);
+  \draw[mostarda!85!black,dashed,line width=0.9pt] (O) circle (6);
+\end{scope}
+\node[rot,anchor=west] at (4.9,6.95) {\textbf{30cm}: metade do alcance do Rifle (60cm).\\Além desta linha, o alvo está a Longa Distância (-1)};
+\path[mato] (4.6,4.3) .. controls (4.5,5.8) and (5.8,6.3) .. (6.8,5.9)
+  .. controls (7.6,5.5) and (7.7,4.0) .. (6.9,3.3)
+  .. controls (6.2,2.8) and (4.8,3.1) .. cycle;
+\node[rot,anchor=west] at (8.4,5.9) {\textbf{Bosque}: Cobertura Leve (-1)};
+\draw[cinzachumbo,-{Latex[length=2mm]}] (8.4,5.9) -- (7.25,5.4);
+\fill[predio] (2.0,2.6) rectangle (3.0,3.4);
+\fill[pattern=north east lines,pattern color=cinzachumbo!60] (2.0,2.6) rectangle (3.0,3.4);
+\node[rot] at (2.5,3.85) {\textbf{Edifício}};
+\node[ini] (a1) at (5.6,4.2) {};
+\foreach \p in {(5.35,4.82),(6.15,3.8),(6.0,4.88),(6.35,4.4)} \node[ini] at \p {};
+\node[isgt] at (5.5,5.45) {};
+\node[rot,anchor=west] at (8.4,4.65) {\textbf{Alvo}: esquadrão Regular,\\com a maioria dentro do bosque};
+\draw[cinzachumbo,-{Latex[length=2mm]}] (8.4,4.65) -- (6.65,4.45);
+\node[sgt] (s0) at (1.6,1.2) {};
+\foreach \x/\y [count=\i] in {0.9/0.85, 1.25/1.75, 0.65/2.05, 2.3/1.45, 2.75/0.9, 3.25/1.4, 2.05/0.6, 3.7/0.85}
+  \node[fuz] (f\i) at (\x,\y) {};
+\node[rot,anchor=north west] at (-0.8,0.1) {\textbf{Atirador}: Sargento com SMG (base mostarda)\\e 8 Fuzileiros, ordem Atirar};
+\foreach \i in {1,4,5,6,7,8} \draw[visao] (f\i) -- (a1);
+\draw[visao] (s0) -- (a1);
+\draw[bloqueada] (f2) -- (2.0,2.5);
+\draw[bloqueada] (f3) -- (2.0,2.5);
+\node[cinzachumbo,font=\bfseries] at (2.0,2.52) {$\times$};
+\node[rot,anchor=west] at (-0.9,3.0) {Sem visão:\\não atiram};
+\draw[medida] ($(s0)+(0.3,-0.3)$) -- ($(a1)+(0.3,-0.35)$)
+  node[pos=0.55,below right=1pt,rot,text=laranja!70!black,draw=laranja] {\textbf{25cm}};
+\node[rot,anchor=north west,text width=5.3cm] at (8.1,3.55)
+{\raggedright\textbf{\color{vinho}Passo A}: 7 miniaturas veem o alvo: Sargento (SMG, 2 dados) + 6 Rifles = 8 dados. Base 4+, -1 do bosque: precisa de \textbf{5+}. 25cm fica dentro dos 30cm: sem Longa Distância.\\[3pt]
+ \textbf{\color{vinho}Passo B}: os acertos rolam de novo contra 4+ (alvo Regular).\\[3pt]
+ \textbf{\color{vinho}Passo C}: remove as baixas e o alvo sobe 1 nível de Stress.};
+\draw[moldura] (-1,-1.2) rectangle (13.6,7.4);
+\escala{10.6,-0.85}

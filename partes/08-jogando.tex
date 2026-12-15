@@ -1,44 +1,141 @@
 % !TEX root = ../main.tex
 \part{Jogando}
+\label{part:jogando}
 
-Chegou a hora. Suas tropas estão montadas, pintadas e posicionadas; o terreno está pronto; os dados esperam no saco. Esta parte final reúne a sequência de turno e os cenários que transformam todas as regras anteriores em uma partida de verdade --- é aqui que a teoria vira batalha.
+Chegou a hora. Suas tropas estão montadas e pintadas, o terreno está pronto e os dados esperam no saco. Esta parte final reúne a preparação da partida, a sequência de turno e seis cenários prontos para jogar.
 
-\section{Sequência de Jogo}
-
-O jogo é dividido em turnos, que continuam até que um lado atinja as condições de vitória ou ambos os lados concordem em parar.
+\section{Preparando a Partida}
+\label{sec:pre-jogo}
 
 \begin{enumerate}[leftmargin=1.2cm]
-  \item \textbf{Fase de Sorteio de Dados de Ordem}: certifique-se de que cada unidade não fixada tenha um Dado de Ordem no saco.
-  \item \textbf{Fase de Ativação}: os jogadores se revezam, sorteando um Dado de Ordem e ativando a unidade correspondente.
-  \item \textbf{Fase de Fim de Turno}: remova todos os Dados de Ordem do campo de batalha (exceto os que estão na posição Abaixar) e prepare-se para o próximo turno.
+  \item \textbf{Escolham o cenário e o tamanho da partida} (400 ou 750 pontos por lado, ou o que o cenário indicar).
+  \item \textbf{Montem os pelotões} com a Tabela de Pontos (Parte~\ref{part:exercitos}).
+  \item \textbf{Definam a Qualidade de Tropa} de cada lado, conforme o cenário.
+  \item \textbf{Montem o terreno}: 6 a 8 peças numa mesa de 183cm x 122cm, alternando a colocação entre os jogadores, salvo indicação do cenário.
+  \item \textbf{Escolham os lados}: cada jogador rola 1D6; quem tirar mais escolhe o lado da mesa (ou o papel de Atacante/Defensor, quando o cenário não define).
+  \item \textbf{Implantem}: o jogador que escolheu o lado coloca a primeira unidade, e os dois alternam, uma unidade por vez, dentro das suas zonas de implantação.
+  \item \textbf{Coloquem os marcadores de objetivo} indicados pelo cenário.
 \end{enumerate}
 
-\section{Cenários e Objetivos}
+\section{Sequência de Turno}
 
-Os jogos são disputados em cenários que definem a configuração do terreno, a implantação e as condições de vitória.
+\begin{enumerate}[leftmargin=1.2cm]
+  \item \textbf{Início do Turno}: cada líder gera seus PC. Coloque no saco 1 Dado de Ordem por unidade em campo (exceto as que continuam em Emboscada).
+  \item \textbf{Ativações}: sorteie dados um a um e ative as unidades correspondentes (Parte~\ref{part:fundamentos}), até o saco ficar vazio.
+  \item \textbf{Fim do Turno}: PC não usados são perdidos. Recolha os Dados de Ordem da mesa, exceto os que estão em Abaixar ou Emboscada.
+\end{enumerate}
 
-\subsection{Cenário Introdutório: Batalha de Encontro}
+\section{Objetivos e Vitória}
+\label{sec:objetivos}
 
-\textbf{Objetivo}: destruir a força inimiga ou causar o máximo de baixas possível.
+\textbf{Controle de Objetivo}: um objetivo é controlado por um jogador se ele tiver pelo menos uma unidade com alguma miniatura a até 7,5cm do marcador e o adversário não tiver nenhuma. Unidades Abaixadas ou com Stress Nível 3 ou mais não controlam nem contestam objetivos.
 
-\textbf{Terreno}: uma área de jogo de 6' x 4' com cerca de 6 a 8 peças de terreno.
+\textbf{Controle de Zona}: quando o cenário usa zonas (um edifício, um quadrante da mesa), a zona é controlada por quem tiver mais unidades com a maioria das miniaturas dentro dela, contando só unidades que poderiam controlar um objetivo.
 
-\textbf{Implantação}: as forças se posicionam nas bordas opostas da mesa (60cm de distância).
+\begin{diagrama}{O raio de 7,5cm em volta do marcador decide quem controla o objetivo.}
+\input{figuras/objetivo}
+\end{diagrama}
 
-\textbf{Qualidade de Tropa}: definida pelos jogadores antes da partida, ou Regular como padrão se não especificado.
+\textbf{Fim da Partida}: a partida dura o número de turnos do cenário. Se nenhum for indicado, dura 6 turnos. Ela também termina se um lado não tiver mais unidades em campo.
 
-\subsection{Ideia de Cenário: O Caminho Seguro}
+\textbf{Pontos de Vitória (PV)}: quando o cenário usa PV, some-os no fim do último turno. Unidades destruídas incluem as que fugiram pelo Stress.
 
-Um cenário que exercita Engenheiros e cooperação de fogo:
+\section{Cenários}
 
-\textbf{Mapa}: 3 linhas de arame farpado e 2 campos minados no meio da mesa.
+Todos os cenários abaixo usam mesa de 183cm x 122cm. ``Borda longa'' é a borda de 183cm.
 
-\textbf{Objetivo}: a Squad Atacante precisa atravessar o mapa e colocar uma Carga de Demolição no Bunker Defensor no final da mesa.
+\subsection{Batalha de Encontro}
 
-\textbf{Desafio}: o Defensor tem uma LMG no Bunker; o Atacante precisa usar Engenheiros para cortar o arame enquanto o resto do esquadrão dá cobertura contra a LMG.
+\textbf{Forças}: Simétrico. Os dois lados com o mesmo número de pontos.
 
-\textbf{Qualidade de Tropa}: definida pelos jogadores antes da partida, ou Regular como padrão se não especificado.
+\textbf{Terreno}: 6 a 8 peças distribuídas pela mesa.
 
-\begin{nota}
-Cenários adicionais e tabelas de missões detalhadas podem ser expandidos em um apêndice futuro.
-\end{nota}
+\textbf{Implantação}: cada lado implanta a até 30cm da sua borda longa. Sobram 62cm entre as zonas.
+
+\textbf{Qualidade de Tropa}: Regular para os dois lados, salvo acordo entre os jogadores.
+
+\textbf{Regra Especial}: nenhuma. É o cenário ideal para aprender o jogo.
+
+\textbf{Objetivo e Condições de Vitória}: 1 PV por unidade inimiga destruída. Vence quem tiver mais PV.
+
+\textbf{Duração}: 6 turnos.
+
+\subsection{Captura de Objetivos}
+
+\textbf{Forças}: Simétrico.
+
+\textbf{Terreno}: 6 a 8 peças. Nenhum objetivo pode ficar dentro de um edifício.
+
+\textbf{Implantação}: a até 30cm da borda longa de cada lado.
+
+\textbf{Qualidade de Tropa}: Regular para os dois lados.
+
+\textbf{Regra Especial}: coloque 3 objetivos na linha central da mesa: um no centro e os outros dois a 45cm dele, para cada lado.
+
+\textbf{Objetivo e Condições de Vitória}: no fim da partida, 3 PV por objetivo controlado e 1 PV por unidade inimiga destruída.
+
+\textbf{Duração}: 6 turnos.
+
+\subsection{Defesa de Posição}
+
+\textbf{Forças}: Atacante vs. Defensor. O Atacante tem 25\% mais pontos (por exemplo, 750 contra 600).
+
+\textbf{Terreno}: um edifício ou posição fortificada no centro da metade do Defensor, cercado de cobertura leve.
+
+\textbf{Implantação}: o Defensor implanta primeiro, todo o pelotão, em qualquer lugar da sua metade da mesa. O Atacante implanta a até 30cm da sua borda longa.
+
+\textbf{Qualidade de Tropa}: Regular para os dois lados.
+
+\textbf{Regra Especial}: até metade das unidades do Defensor pode começar a partida em Emboscada.
+
+\textbf{Objetivo e Condições de Vitória}: um objetivo no centro da posição defendida. O Atacante vence se controlá-lo no fim da partida. Caso contrário, vence o Defensor.
+
+\textbf{Duração}: 7 turnos.
+
+\subsection{Romper a Linha}
+
+\textbf{Forças}: Atacante vs. Defensor, mesmos pontos.
+
+\textbf{Terreno}: obstáculos lineares (cercas, muros) cruzando a mesa no meio, com pelo menos 3 passagens.
+
+\textbf{Implantação}: o Defensor implanta a até 40cm da sua borda longa. O Atacante implanta a até 20cm da sua.
+
+\textbf{Qualidade de Tropa}: Regular para os dois lados.
+
+\textbf{Regra Especial}: uma unidade do Atacante que encostar na borda longa do Defensor com uma ordem Avançar ou Correr sai da mesa e conta como tendo rompido a linha.
+
+\textbf{Objetivo e Condições de Vitória}: o Atacante ganha 3 PV por unidade que rompeu a linha. O Defensor ganha 1 PV por unidade inimiga destruída. Vence quem tiver mais PV.
+
+\textbf{Duração}: 7 turnos.
+
+\subsection{Retirada}
+
+\textbf{Forças}: Retaguarda (Defensor) vs. Perseguidor (Atacante), mesmos pontos.
+
+\textbf{Terreno}: 6 a 8 peças, com pelo menos uma estrada atravessando a mesa no sentido da borda curta.
+
+\textbf{Implantação}: o Defensor implanta a até 30cm do centro da mesa. O Atacante implanta a até 20cm de uma borda curta, à sua escolha; o Defensor recua em direção à borda curta oposta.
+
+\textbf{Qualidade de Tropa}: Defensor Veterano, Atacante Regular. O Atacante recebe 15\% a mais de pontos.
+
+\textbf{Regra Especial}: unidades do Defensor que encostarem na borda curta de retirada com uma ordem Avançar ou Correr saem da mesa em segurança.
+
+\textbf{Objetivo e Condições de Vitória}: o Defensor ganha 2 PV por unidade que saiu em segurança. O Atacante ganha 1 PV por unidade inimiga destruída e 1 PV por unidade do Defensor ainda na mesa no fim da partida.
+
+\textbf{Duração}: 6 turnos.
+
+\subsection{O Caminho Seguro}
+
+\textbf{Forças}: Atacante (2 Esquadrões com pelo menos 2 Engenheiros no total, mais o QG) vs. Defensor (QG, 1 Esquadrão com LMG dentro de um Bunker e 1 Esquadrão em trincheira).
+
+\textbf{Terreno}: um Bunker no centro da metade do Defensor. Entre as zonas, 3 linhas de arame farpado cruzando a mesa e 2 campos minados de 15cm x 15cm.
+
+\textbf{Implantação}: o Defensor implanta primeiro, no Bunker e a até 20cm dele. O Atacante implanta a até 20cm da sua borda longa.
+
+\textbf{Qualidade de Tropa}: Regular para os dois lados.
+
+\textbf{Regra Especial}: o Bunker dá Cobertura de Bunker (-3) a quem estiver dentro.
+
+\textbf{Objetivo e Condições de Vitória}: o Atacante vence se um Engenheiro acertar uma Carga de Demolição no Bunker ou se o Atacante controlar o Bunker no fim da partida. Caso contrário, vence o Defensor.
+
+\textbf{Duração}: 8 turnos.

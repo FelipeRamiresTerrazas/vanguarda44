@@ -6,7 +6,7 @@ Este arquivo é lido automaticamente no início de cada sessão. Siga estas regr
 
 Vanguarda 44 é um wargame de miniaturas da Segunda Guerra Mundial, inspirado no Bolt Action. O repositório contém:
 
-- `main.tex` + `partes/00-introducao.tex` a `partes/08-jogando.tex` — o Livro de Regras completo.
+- `main.tex` + `partes/00-introducao.tex` a `partes/08-jogando.tex` (mais `partes/09-glossario.tex`) — o Livro de Regras completo.
 - `cartoes/main.tex` — 10 cartões de referência rápida (A6, 2x2 por folha A4, com marcas de corte).
 - `guia-rapido/main.tex` — guia de início rápido em prosa explicativa, layout de 2 colunas.
 - `expansoes/<nome-do-mini-livro>/main.tex` + `expansoes/<nome-do-mini-livro>/cartoes/main.tex` — mini-livros de expansão (cenários históricos + doutrinas nacionais novas), cada um em sua própria pasta.
@@ -17,7 +17,7 @@ Vanguarda 44 é um wargame de miniaturas da Segunda Guerra Mundial, inspirado no
 
 **Nunca escreva o caractere de travessão (—) nem a sequência `---` em nenhum texto novo, seja no corpo de um `.tex`, num arquivo `.md`, ou em qualquer resposta.** Isso vale para dois motivos:
 
-1. **Bug de renderização**: a fonte Carlito usada neste projeto, compilada via `pdflatex`, às vezes não tem glifo mapeado para o caractere de travessão unicode (—), o que gera um quadrado vazio no PDF final em vez do traço. Isso já aconteceu nos mini-livros de expansão e precisa ser evitado daqui pra frente.
+1. **Bug de renderização**: em versões anteriores do estilo, o caractere de travessão unicode (—) gerou um quadrado vazio no PDF final em vez do traço (aconteceu nos mini-livros de expansão). Hoje o estilo usa Latin Modern (`lmodern`), mas a regra continua valendo.
 2. **Estilo de escrita**: o uso excessivo de travessões é um dos sinais mais óbvios de texto gerado por IA. Queremos que o livro pareça escrito por uma pessoa, não por um modelo de linguagem.
 
 **Em vez de travessão, use:**
@@ -67,6 +67,9 @@ Cada cenário também deve gerar 1 cartão de referência correspondente (A6), n
 - **Perda do Assistente** (regra geral para LMG, Bazooka, HMG, Sniper, Morteiros): a arma nunca para de atirar, mas sofre -1 permanente no Acerto e perde o direito de usar a ordem Avançar.
 
 ## Processo de trabalho
+
+- Para compilar tudo, rode `./scripts/compilar.sh` na raiz (precisa de `texlive-latex-extra`, `texlive-lang-portuguese` e `lmodern`). O workflow `.github/workflows/pdfs.yml` faz o mesmo a cada push ou PR que mexe em `.tex`/`.sty`.
+- Caixas de exemplo de jogo usam o ambiente `exemplo` (`\begin{exemplo}[Título]`), definido no `.sty`.
 
 - Depois de qualquer criação ou edição, **sempre recompile** o(s) documento(s) afetado(s) e confirme que não há erros antes de reportar como concluído.
 - Sempre informe o número final de páginas do(s) PDF(s) afetado(s) ao concluir uma tarefa.

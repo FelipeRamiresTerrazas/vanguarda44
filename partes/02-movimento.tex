@@ -1,59 +1,80 @@
 % !TEX root = ../main.tex
 \part{Movimento e Terreno}
+\label{part:movimento}
 
-Nenhuma batalha acontece num vácuo. O chão que suas tropas pisam --- seja um campo aberto e traiçoeiro, um bosque denso que abriga uma emboscada, ou uma estrada rápida demais para ser segura --- molda cada decisão tática antes mesmo do primeiro tiro ser disparado. Esta parte descreve como o terreno afeta a velocidade e a sobrevivência das suas tropas.
+Nenhuma batalha acontece num vácuo. O chão que suas tropas pisam molda cada decisão tática antes mesmo do primeiro tiro: um campo aberto e traiçoeiro, um bosque denso que abriga uma emboscada, uma estrada rápida demais para ser segura. Esta parte descreve como o terreno afeta a velocidade e a sobrevivência das suas tropas.
 
 \section{Taxas de Movimento}
 
-Todas as distâncias são medidas em centímetros.
+Todas as distâncias são medidas em centímetros. Meça a partir da frente da base de cada miniatura. Você pode medir a qualquer momento.
 
 \begin{center}
 \begin{tabular}{lcc}
 \toprule
-Tipo de Unidade & Movimento Padrão & Movimento de Corrida \\
+Tipo de Unidade & Movimento Padrão (Avançar) & Movimento de Corrida (Correr) \\
 \midrule
 Infantaria & 15cm & 30cm \\
-Veículo Rodado & 25cm & 50cm \\
-Veículo de Esteira & 20cm & 40cm \\
 \bottomrule
 \end{tabular}
 \end{center}
 
+Cada miniatura move individualmente, mas a unidade precisa terminar o movimento em Coesão (Seção~\ref{sec:coesao}). Miniaturas não podem atravessar outras miniaturas nem terminar o movimento a menos de 2,5cm de um inimigo, exceto ao entrar em Corpo a Corpo.
+
+\begin{nota}
+As regras de veículos (movimento, blindagem e dano) serão publicadas em um mini-livro de expansão. O Livro de Regras cobre partidas só de infantaria, armas de apoio e morteiros.
+\end{nota}
+
 \section{Terrenos e Movimentação}
-
-O terreno afeta drasticamente a velocidade e a segurança das tropas.
-
-\subsection{Categorias de Terreno}
+\label{sec:terreno}
 
 \begin{center}
-\begin{tabular}{p{2.6cm}p{3.4cm}p{4.2cm}p{4.4cm}}
+\begin{tabular}{p{3.2cm}p{4.4cm}p{7.2cm}}
 \toprule
-Categoria & Exemplos & Infantaria & Veículos \\
+Categoria & Exemplos & Efeito na Infantaria \\
 \midrule
-Aberto & Grama, ruas pavimentadas & Move ou Corre normalmente & Move normalmente \\
-Difícil & Bosques densos, lama, escombros & NÃO pode Correr (máx. 15cm) & Rodas não entram. Lagartas não correm; role 1D6 ao mover --- em um resultado de 1, o veículo atola e perde o turno \\
-Estradas & Estradas de terra ou asfalto & +5cm na Corrida (total 35cm) & Movimento dobrado \\
-Obstáculos Lineares & Cercas, muros baixos & Perde 5cm de movimento para atravessar & Tanques destroem muros de pedra; outros veículos passam por cercas de madeira sem penalidade \\
+Aberto & Grama, campo, ruas & Move e Corre normalmente \\
+Difícil & Bosques, lama, escombros, arame farpado & Não pode Correr (máximo 15cm) \\
+Estrada & Estradas de terra ou asfalto & +5cm na Corrida (total 35cm) se todo o movimento for na estrada \\
+Obstáculo Linear & Cercas, muros baixos & Perde 5cm de movimento para atravessar \\
+Intransponível & Rios fundos, penhascos, campos alagados & Não pode entrar \\
 \bottomrule
 \end{tabular}
 \end{center}
 
 \begin{nota}
-A Regra da Estrada tem um preço: unidades nela nunca contam como estando em cobertura, mesmo que haja muros baixos ao lado --- é a ``zona de matança''.
+A estrada tem um preço: unidades nela nunca contam como estando em cobertura, mesmo que haja muros baixos ao lado. É a ``zona de matança''.
 \end{nota}
 
-\section{Tabela de Cobertura}
+\subsection{Edifícios}
 
-O terreno não afeta apenas o movimento, mas também a proteção contra balas, penalizando o Teste de Acerto do atacante (veja Parte III, Sequência de Disparo).
+Entrar ou sair de um edifício por uma porta ou janela custa 5cm de movimento, como um Obstáculo Linear. Dentro do edifício, a infantaria move normalmente. Subir ou descer um andar custa 5cm.
+
+\subsection{Elevações}
+
+Colinas e elevações não alteram o movimento, a menos que o cenário as marque como Terreno Difícil. Uma unidade numa elevação enxerga por cima de muros baixos e cercas (mas não de bosques ou edifícios).
+
+\section{Bosques e Linha de Visão}
+\label{sec:bosques}
+
+Bosques são Terreno Difícil e dão Cobertura Leve. Eles não bloqueiam totalmente a visão: uma unidade pode ver e ser vista através de até 10cm de bosque. Se a linha entre o atirador e o alvo atravessar mais de 10cm de bosque, a Linha de Visão está bloqueada.
+
+\begin{diagrama}{Até 10cm de bosque não bloqueia a visão, mas dá Cobertura Leve. Mais que isso, bloqueia.}
+\input{figuras/bosques}
+\end{diagrama}
+
+\section{Tabela de Cobertura}
+\label{sec:cobertura}
+
+O terreno também protege contra balas, penalizando o Teste de Acerto do atacante (Parte~\ref{part:combate}). Um alvo está em cobertura se a maioria das suas miniaturas estiver dentro do terreno ou parcialmente escondida atrás dele, do ponto de vista do atirador.
 
 \begin{center}
-\begin{tabular}{p{3.2cm}p{3.2cm}p{8.5cm}}
+\begin{tabular}{p{3.6cm}p{3cm}p{8cm}}
 \toprule
-Tipo de Terreno & Penalidade ao Atirador & Exemplos \\
+Tipo de Cobertura & Modificador & Exemplos \\
 \midrule
 Campo Aberto & 0 & Rua, gramado, estrada \\
-Cobertura Leve & -1 no Acerto & Cercas de madeira, arbustos, floresta, cratera rasa \\
-Cobertura Pesada & -2 no Acerto & Muros de pedra, ruínas de concreto, sacos de areia, dentro de casas \\
+Cobertura Leve & -1 no Acerto & Cercas de madeira, arbustos, bosques, cratera rasa \\
+Cobertura Pesada & -2 no Acerto & Muros de pedra, ruínas, sacos de areia, dentro de edifícios \\
 Bunker / Fortificação & -3 no Acerto & Casamatas de concreto reforçado \\
 \bottomrule
 \end{tabular}

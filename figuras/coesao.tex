@@ -1,0 +1,22 @@
+% Coesao: cada miniatura a ate 2,5cm de outra da mesma unidade
+\fill[mesa] (-0.6,-1.6) rectangle (14.4,2.4);
+\node[sgt] (c1) at (0.4,0.6) {};
+\node[fuz] (c2) at (1.4,0.9) {};
+\node[fuz] (c3) at (2.4,0.6) {};
+\node[fuz] (c4) at (3.35,1.0) {};
+\node[fuz] (c5) at (4.3,0.7) {};
+\node[fuz] (c6) at (5.3,1.0) {};
+\draw[medida,line width=0.9pt] ($(c2.east)+(0.02,0)$) -- ($(c3.west)+(-0.02,0)$);
+\node[rot,anchor=south,draw=laranja,text=laranja!70!black] at (1.9,1.45) {até 2,5cm};
+\draw[laranja,thin] (1.9,1.45) -- (1.9,0.8);
+\node[rot,anchor=north] at (2.85,-0.1) {\textbf{Em Coesão}: uma cadeia contínua};
+\node[sgt] (d1) at (8.0,0.6) {};
+\node[fuz] (d2) at (9.0,0.9) {};
+\node[fuz] (d3) at (10.0,0.6) {};
+\node[fuz] (d4) at (10.95,1.0) {};
+\node[fuz] (d5) at (13.4,0.8) {};
+\draw[vinho,line width=1pt,{Latex[length=2.2mm]}-{Latex[length=2.2mm]}] (d4.east) -- (d5.west) node[midway,above=2pt,rot,draw=vinho,text=vinho] {11cm};
+\node[vinho,font=\bfseries\large] at (13.4,0.1) {$\times$};
+\node[rot,anchor=north] at (10.7,-0.1) {\textbf{Fora de Coesão}: a última miniatura\\deve voltar no próximo movimento};
+\draw[moldura] (-0.6,-1.6) rectangle (14.4,2.4);
+\escala{0.0,-1.35}

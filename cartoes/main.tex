@@ -14,86 +14,83 @@
 \begin{cardpage}
 
 \cardcell{0}{297}{1}{TURNO \& ORDENS}{
-\textbf{Fase 1 -- Sorteio:} cada unidade não fixada tem 1 Dado de Ordem no saco.
+\textbf{Início:} líderes geram PC; 1 Dado de Ordem por unidade no saco (menos as em Emboscada).
 
-\textbf{Fase 2 -- Ativação:} sorteia 1 dado; aquele jogador ativa 1 unidade sua ainda sem ordem (1 PC = 1 ativação).
+\textbf{Ativação:} sorteie 1 dado; o dono ativa 1 unidade sua que ainda não agiu. Esquadrão e QG não gastam PC; Unidade de Suporte gasta 1 PC de Oficial ou age Autônoma.
 
-\textbf{Fase 3 -- Fim de Turno:} remove os dados de ordem (exceto os em Abaixar).
+\textbf{Fim:} PC não usados se perdem; recolha os dados (menos Abaixar e Emboscada).
 
 \textbf{Ordens:}
 \begin{itemize}
-\item \textbf{Avançar} -- move e atira com -1
-\item \textbf{Correr} -- move o dobro, não atira
-\item \textbf{Atirar} -- parado, força total
-\item \textbf{Reagrupar} -- não move/atira, 1D6 = níveis de Stress removidos
-\item \textbf{Emboscada} -- espera reação do inimigo
-\item \textbf{Abaixar} -- defesa máxima, não move/atira
+\item \textbf{Avançar}: move 15cm e atira com -1
+\item \textbf{Correr}: move 30cm, não atira; carga de CQC
+\item \textbf{Atirar}: parado, sem penalidade
+\item \textbf{Reagrupar}: não move/atira; -1D6 de Stress
+\item \textbf{Emboscada}: atira em reação a inimigo visível que moveu ou vai atirar, com +1
+\item \textbf{Abaixar}: não move/atira; -1 para quem atirar nela
 \end{itemize}
 
-\textbf{Teste de Ordem:} 1D6 $\geq$ TN (3+ base, fixo, não escala com Stress). Falha: vai para Abaixar, não ativa de novo neste turno.
+\textbf{Teste de Ordem (1D6):} Inexperiente 4+, Regular 3+, Veterana 2+. Sem Sargento: -1. Reagrupar e Abaixar passam sem teste. Falha: fica Abaixada e não age mais no turno.
 
-\textbf{Comando:}
-\begin{itemize}
-\item Mostarda = Sargento (1 PC)
-\item Vinho = Tenente (2 PC)
-\item Laranja = Capitão (3 PC)
-\item Major = 4 PC \quad General = 6 PC
-\end{itemize}
+\textbf{Comando:} Mostarda = Sargento (1 PC, só o próprio esquadrão). Vinho = Tenente (2 PC, raio 15cm). Laranja = Capitão (3 PC, raio 30cm).
 }
 
 \cardcell{105}{297}{2}{MOVIMENTO \& TERRENO}{
 \begin{tabular}{@{}lcc@{}}
 \toprule
-\textbf{Tipo} & \textbf{Avançar} & \textbf{Correr}\\
+\textbf{Unidade} & \textbf{Padrão} & \textbf{Corrida}\\
 \midrule
 Infantaria & 15cm & 30cm\\
-Veíc. Rodado & 25cm & 50cm\\
-Veíc. Esteira & 20cm & 40cm\\
 \bottomrule
 \end{tabular}
 
 \vspace{2pt}
+\textbf{Coesão:} cada miniatura a até 2,5cm de outra da unidade.
+
 \textbf{Terreno:}
 \begin{itemize}
-\item \textbf{Difícil} (bosque/lama) -- infantaria não corre (máx 15cm), veículo de rodas não entra, esteira não corre e rola 1D6 (1 = atola).
-\item \textbf{Estrada} -- infantaria +5cm na corrida, veículo dobra o movimento, mas nunca conta como cobertura (kill zone).
-\item \textbf{Obstáculo} (cerca/muro) -- infantaria perde 5cm para atravessar; tanques destroem muros, outros veículos passam cercas sem penalidade.
+\item \textbf{Difícil} (bosque, lama, escombros, arame): não pode Correr.
+\item \textbf{Estrada}: +5cm na Corrida, mas nunca conta como cobertura.
+\item \textbf{Obstáculo} (cerca, muro baixo): perde 5cm para atravessar.
+\item \textbf{Edifício}: entrar, sair ou mudar de andar custa 5cm.
+\item \textbf{Intransponível}: rio fundo, penhasco, campo alagado.
 \end{itemize}
+
+\textbf{Bosques:} Cobertura Leve. Mais de 10cm de bosque entre atirador e alvo bloqueia a visão.
+
+\textbf{Campo Minado:} 1D6 por miniatura que entrou; cada 1 = baixa; +1 Stress se houve baixa.
 }
 
 \cardcell{0}{149}{3}{SEQUÊNCIA DE DISPARO}{
-\textbf{Passo A -- Acerto (base 4+):}
+\textbf{Passo A, Acerto (base 4+):} dados por arma (Rifle 1, SMG 2, LMG 4, BAR 3).
 \begin{itemize}
-\item Campo Aberto: 0 (4+)
-\item Cobertura Leve: -1 (5+)
-\item Cobertura Pesada: -2 (6+)
-\item Bunker: -3
-\item Atirador moveu: -1
-\item Longa distância: -1 (cumulativos)
+\item Cobertura Leve -1; Pesada -2; Bunker -3
+\item Alvo Abaixado -1
+\item Longa Distância (mais da metade do alcance) -1
+\item Atirador usou Avançar -1 (SMG não sofre)
+\item Atirador com Stress 3 a 5: -1
+\item Emboscada +1
 \end{itemize}
-6 natural = acerto crítico (ignora mods). 1 natural = falha sempre.
+1 natural sempre erra. Acima de 6: tire 6 e confirme com 4+ (7+), 5+ (8+) ou 6 (9+).
 
-\textbf{Passo B -- Dano} (só quem acertou):
-Inexperiente 3+; Regular 4+; Veterano 5+.
+\textbf{Passo B, Dano} (só os acertos): Inexperiente 3+; Regular 4+; Veterana 5+.
 
-Veículo: D6 + Pen da arma - Prot do alvo $\geq$1 fere.
-
-\textbf{Passo C -- Stress:}
-1+ acerto de arma leve = sobe 1 nível no dado de Stress. Armas de Suporte/HE (LMG/HMG/explosivos) = sobe 2 níveis.
+\textbf{Passo C:} cada sucesso remove 1 miniatura (escolha do defensor). Médico a até 15cm: 5+ salva (não contra explosivos, Tiro Selecionado ou CQC). Se houve acerto, sobe Stress pela arma mais pesada.
 }
 
-\cardcell{105}{149}{4}{CQC \& MORAL (DADO DE STRESS)}{
-\textbf{Corpo a Corpo:} ambos rolam 2D6 + 1D6/modelo na unidade. Acerto 4+, ferimento direto, sem save. Quem causar mais ferimentos vence; perdedor destruído; vencedor consolida 2cm.
+\cardcell{105}{149}{4}{CORPO A CORPO \& STRESS}{
+\textbf{Carga:} ordem Correr até o contato. O alvo (se não Abaixado) faz Fogo de Reação com -1.
 
-\textbf{Recebendo Stress:} arma leve (rifle/pistola/SMG) com 1+ acerto = sobe 1 nível; LMG/HMG/HE (morteiro, tanque, bazuca) = sobe 2 níveis. Nível máx.\ 6. Veterano ignora o 1º nível que subiria a cada turno.
+\textbf{Combate:} os dois lados rolam 1D6 por miniatura contra o Dano do inimigo (3+/4+/5+). Sem cobertura nem Médico. Perdedor: +2 Stress e recua 10cm; perdeu por 3 ou mais, é destruído. Vencedor consolida 5cm. Empate: +1 Stress nos dois, atacante recua 5cm.
 
-\textbf{Efeitos por Nível:}
+\textbf{Recebendo Stress:} arma leve +1; LMG/BAR/HMG +2; Bazooka e Morteiro Pesado +2; Morteiro Leve +1; Granada +1D3; Carga de Demolição +3; perder CQC +2; Sargento morto +1. Máximo 6. Veterano ignora o 1º nível por turno.
+
+\textbf{Efeitos:}
 \begin{itemize}
-\item Nível 1-2: -5cm de movimento.
-\item Nível 3-5: -10cm de movimento, -1 no Acerto, -10cm de alcance.
-\item Nível 6: pânico, unidade removida da mesa (exceto doutrina Fallschirmjäger/SS).
+\item 1 a 2: -5cm de movimento.
+\item 3 a 5: -10cm, -1 no Acerto, sem Longa Distância, não controla objetivo.
+\item 6: pânico, a unidade foge e é removida.
 \end{itemize}
-Sem teste de ativação extra: efeitos acima aplicam direto.
 }
 
 \end{cardpage}
@@ -103,123 +100,111 @@ Sem teste de ativação extra: efeitos acima aplicam direto.
 % ------------------------------------------------------------------
 \begin{cardpage}
 
-\cardcell{0}{297}{5}{RECUPERAÇÃO DE STRESS}{
+\cardcell{0}{297}{5}{REAGRUPAR \& COMANDO}{
 \begin{itemize}
-\item \textbf{Ordem Recuperar (Rally):} custo 1 PC do Sargento (ou Tenente perto); não move/atira; role 1D6 e reduza o Nível de Stress nesse valor (mín.\ 0, remove o dado); sai do Abaixar.
-\item \textbf{Intervenção do Oficial:} Tenente gasta 1 PC para ordenar Recuperar em unidade a até 15cm; útil se o Sargento morreu.
+\item \textbf{Reagrupar:} não move nem atira; role 1D6 e reduza o Stress nesse valor (em 0, remova o dado). Passa sem Teste de Ordem.
+\item \textbf{Intervenção do Oficial:} 1 PC; uma unidade a até 15cm (Capitão 30cm) que se ativa passa automaticamente no Teste de Ordem.
+\item \textbf{Sargento morto:} +1 Stress, sem PC, -1 no Teste de Ordem.
+\item \textbf{Oficial morto:} perde os PC do posto. Sem Sargento de Pelotão, o Suporte só age Autônomo.
+\item \textbf{Nível 6 que fica em campo} (doutrina ou cenário): efeitos do Nível 3 a 5; só Atirar, Abaixar ou Reagrupar.
 \end{itemize}
+
+\textbf{Objetivos:} controla quem tem unidade a até 7,5cm e o inimigo não. Abaixada ou Stress 3+ não controla.
 }
 
-\cardcell{105}{297}{6}{ESQUADRÃO -- SLOTS (máx.\ 10)}{
-\textbf{Custo por arma:} Rifle/Pistola 1; SMG 2; LMG/BAR 4 (BAR 3).
+\cardcell{105}{297}{6}{ESQUADRÃO (10 SLOTS)}{
+\textbf{Slots:} Rifle/Pistola 1; SMG 2; LMG 4; BAR 3; Bazooka 2; Médico 1 (máx.\ 1); Engenheiro 2 (máx.\ 2). LMG, BAR e Bazooka exigem 1 Municiador (Rifle). Sargento obrigatório. Máximo 2 armas de suporte.
 
-\textbf{Estrutura padrão:} 1 Sargento (SMG, gera 1 PC) + 1 Equipe LMG (Atirador + Municiador) + 7 Fuzileiros (Rifle).
+\textbf{Estrutura padrão:} Sargento SMG (2) + Equipe LMG (4+1) + 3 Fuzileiros (3) = 6 homens, 10 slots.
 
-\textbf{Trocas táticas:}
+\textbf{Exemplos:}
 \begin{itemize}
-\item Bazooka (2H) -2 Fuzileiros | anti-tanque
-\item Médico (1H) -1 Fuzileiro, fora do limite de 10
-\item 2 Soldados de Assalto SMG -2 Fuzileiros | combate urbano
-\item até 2 Engenheiros substituem Fuzileiros
+\item Linha: Sargento SMG + 8 Fuzileiros (9 homens)
+\item Parede de Carne: Sargento Rifle + 9 Fuzileiros (10)
+\item Choque: Sargento SMG + 4 SMG (5)
+\item Base de Fogo: Sargento Rifle + Equipe LMG + 4 Fuzileiros (7)
+\item Caça-Bunker: Sargento SMG + Equipe Bazooka + 5 Fuzileiros (8)
 \end{itemize}
 
-\begin{tabular}{@{}lcc@{}}
-\toprule
- & \textbf{SMG} & \textbf{LMG/BAR}\\
-\midrule
-Alcance & 20cm & 60--80cm\\
-Ao mover & sem penal. & -1\\
-Stress causado & Sobe 1 & Sobe 2\\
-\bottomrule
-\end{tabular}
+\textbf{Médico:} -1 Stress no início de cada ativação do esquadrão; salva baixa com 5+ a até 15cm, 1 por turno.
 }
 
 \cardcell{0}{149}{7}{ARMAS DE SUPORTE}{
-\textbf{LMG/Bazooka integradas:} LMG parada = força total, moveu = -1. Bazooka não atira se a unidade se moveu (arma pesada); contra veículo usa Pen da arma menos Prot do alvo.
+\textbf{LMG/BAR:} parada força total; moveu -1.
 
-\textbf{Bazooka vs Infantaria:} 1D6 (4+ acerta) $\rightarrow$ 1D6 dano (1-3 mata 1 soldado; 4-6 mata 2 se houver 2º inimigo a até 5cm do alvo).
+\textbf{Bazooka} (Pesada): não atira se a unidade moveu. Perfil Explosivo: 1D6 acerta com 4+ (ignora cobertura); 1D6 dano: 1 a 3 mata 1, 4 a 6 mata 2 se houver 2º inimigo a até 5cm.
 
-\textbf{Granadas} (alcance 15cm, só vs Cobertura Pesada, 1/esquadrão/turno): mesmo perfil da Bazooka vs infantaria, e sempre sobe 1D3 níveis de Stress (1-2=sobe 1, 3-4=sobe 2, 5-6=sobe 3).
+\textbf{Granada} (15cm, só vs Cobertura Pesada, 1 por esquadrão): Perfil Explosivo e +1D3 Stress.
 
-\textbf{Morteiros (Ajuste de Mira):} 1º tiro precisa de 6, 2º de 5+, 3º+ de 4+ (reseta para 6 se o alvo se mover).
-\begin{itemize}
-\item Leve (2H): 1D3 acertos, sobe 1 nível de Stress.
-\item Pesado (3H): 1D6 acertos, sobe 2 níveis de Stress.
-\end{itemize}
-Sempre ignora cobertura.
+\textbf{Morteiros} (Tiro Indireto, basta um aliado ver o alvo): 1º tiro 6, 2º 5+, 3º+ 4+; recomeça se o alvo mover. Sem modificadores. Leve: 1D3 acertos, +1 Stress. Pesado: 1D6 acertos, +2 Stress. Acertos vão ao Passo B sem cobertura. Fumaça 1 vez por partida.
+
+\textbf{Fogo Dividido} (1 PC): cada arma de suporte escolhe seu alvo; o resto atira junto.
+
+\textbf{Fogo e Movimento} (1 PC): Base atira parada; Manobra move 15cm e atira com -1. Elástico de 15cm no fim.
 }
 
 \cardcell{105}{149}{8}{SNIPER \& HMG}{
-\textbf{Regra Geral -- Perda do Assistente} (LMG, Bazooka, HMG, Sniper, Morteiros): a arma nunca para de atirar, mas sofre -1 permanente no Acerto e perde a ordem Avançar (só Atirar parado ou Correr sem atirar). Habilidades do assistente (reroll, ajuste de mira facilitado etc.) somem.
+\textbf{Perda do Assistente} (LMG, BAR, Bazooka, HMG, Sniper, Morteiros): a arma nunca para de atirar, mas sofre -1 permanente e não pode mover e atirar no mesmo turno. Habilidades do assistente somem.
 
-\textbf{HMG:} equipe de 2 (Atirador + Municiador), unidade de Suporte independente. Poder de Negação: acerto = sobe 2 níveis no dado de Stress automaticamente. Arco de Fogo 45°; girar além custa +1 PC (Reposicionar). Sem PC de oficial: Autônoma, -1 no Acerto.
+\textbf{HMG} (Unidade de Suporte, 2 homens, Pesada): 5 dados, 90cm. Arco de Fogo 45°; girar mais custa +1 PC. Qualquer acerto: +2 Stress.
 
-\textbf{Sniper:} 2 homens (Atirador + Observador). Alcance 100cm, ignora penal.\ de longa distância. Se mover, -2 no Acerto.
+\textbf{Sniper} (Unidade de Suporte, 2 homens): 100cm, ignora Longa Distância. Se moveu: -2.
 \begin{itemize}
-\item \textbf{Tiro Normal:} sequência padrão, 1 dado.
-\item \textbf{Tiro Selecionado:} qualquer miniatura visível, precisa 5+, morte instantânea, ignora save do Médico.
+\item \textbf{Tiro Normal:} 1 dado, sequência padrão.
+\item \textbf{Tiro Selecionado:} qualquer miniatura visível; 5+ com modificadores; morte direta, sem Passo B nem Médico.
 \end{itemize}
-Observador vivo a até 2,5cm: 1 reroll de Acerto/turno. Observador morto: Regra Geral acima.
+Observador vivo a até 2,5cm: rerrola 1 dado de Acerto por turno.
+
+\textbf{Ativar Suporte:} 1 PC de Oficial no raio (ou Sargento de Pelotão a 15cm), ou Autônoma: só Atirar ou Abaixar, -1 no Acerto.
 }
 
 \end{cardpage}
 
 % ------------------------------------------------------------------
-% Folha 3 -- Cartao 9
+% Folha 3 -- Cartoes 9 e 10
 % ------------------------------------------------------------------
 \begin{cardpage}
 
-\cardcell{0}{297}{9}{COMANDO \& DOUTRINAS}{
-\textbf{Ativando Unidades de Suporte:} com PC de Oficial (Tenente 15cm / Capitão 30cm), ação normal (4+); sem PC, atira Autônoma (-1 no Acerto, não move).
+\cardcell{0}{297}{9}{QG \& DOUTRINAS}{
+\textbf{QG:} Oficial + até 2 auxiliares; gera PC pelo posto. Escudo de Estado-Maior: unidade amiga a até 5cm e mais perto do atirador pode ser alvejada no lugar do QG (exceto Tiro Selecionado). Rádio vivo + Equipamento de Rádio no Suporte: PC sem limite de distância.
 
-\textbf{QG (Oficial + Rádio/Ajudante):} gera PC pelo posto do Oficial sempre. Escudo de Estado-Maior: unidade amiga mais exposta a até 5cm pode ser alvejada no lugar do QG (exceto Sniper com Tiro Selecionado). Rádio morto = rede cai. Ajudante morto = Regra Geral do Assistente.
+\textbf{EUA:} Fuzileiros (Rifle) sem -1 ao Avançar. \emph{Regular:} Rádio gratuito; 1 rerrolagem de Acerto de morteiro por turno. \emph{Airborne:} ignora 1 nível de Stress por turno (soma com Veterano).
 
-\textbf{Rádio:} Oficial com Operador de Rádio vivo ignora o raio de comando (alcance infinito); se o operador morrer, a rede cai.
-
-\textbf{EUA (Fogo Superior e Mobilidade):} Rifles não sofrem -1 ao Avançar. Regular: Rádio grátis para o Tenente + re-rola Ajuste de Mira "1". Airborne: ignora os 2 primeiros níveis de Stress por turno (1 de Veterano + 1 da doutrina).
-
-\textbf{Alemanha (A Máquina de Serrar):} LMG/HMG recebem +1 dado; Municiador morto = -2 no Acerto (em vez de -1). Heer: perda do Sargento não sobe o dado de Stress (promoção automática). Fallschirmjäger/SS: ao chegar no Nível 6, role 1D6 -- com 4+ a unidade permanece em campo (sofrendo as penalidades do Nível 6) em vez de ser removida, até reduzir ao menos 1 nível.
+\textbf{Alemanha:} LMG/HMG +1 dado; Operação Solo -2. \emph{Heer:} Sargento morto não dá Stress nem -1, e o esquadrão mantém 1 PC. \emph{Fallschirmjäger:} ao chegar no Nível 6, role 4+ para ficar em campo.
 }
 
-\cardcell{105}{297}{10}{ALCANCES \& MODIFICADORES}{
-\textbf{Alcance das Armas:}
-
-\begin{tabular}{@{}lc@{}}
+\cardcell{105}{297}{10}{ALCANCES \& PONTOS}{
+\begin{tabular}{@{}lcc@{}}
 \toprule
-\textbf{Arma} & \textbf{Alcance}\\
+\textbf{Arma} & \textbf{Dados} & \textbf{Alcance}\\
 \midrule
-SMG & 20cm\\
-Rifle & 60cm\\
-LMG/BAR & 60--80cm\\
-Granada & 15cm (só Cob. Pesada)\\
-Bazooka vs Infantaria & Curto/Contato\\
-Sniper & 100cm (ignora LD)\\
-Morteiro Leve & 30--60cm\\
-Morteiro Pesado & 50cm--Infinito\\
+Pistola & 1 & 10cm\\
+SMG & 2 & 20cm\\
+Rifle & 1 & 60cm\\
+LMG / BAR & 4 / 3 & 75cm\\
+HMG & 5 & 90cm\\
+Sniper & 1 & 100cm\\
+Bazooka & Esp. & 30cm\\
+Granada & Esp. & 15cm\\
+Morteiro Leve & 1D3 & 30 a 60cm\\
+Morteiro Pesado & 1D6 & 50cm ou mais\\
 \bottomrule
 \end{tabular}
 
 \vspace{3pt}
-\textbf{Modificadores de Disparo:}
-
-\begin{tabular}{@{}p{3.4cm}p{2.4cm}@{}}
+\begin{tabular}{@{}lr@{}}
 \toprule
-\textbf{Situação} & \textbf{Mod.}\\
+\textbf{Unidade} & \textbf{Pontos}\\
 \midrule
-Campo Aberto & 0\\
-Cobertura Leve & -1\\
-Cobertura Pesada & -2\\
-Bunker/Fortificação & -3\\
-Atirador moveu & -1\\
-Longa distância & -1\\
-Alvo Abaixar (novo) & -1\\
-Ocup.\ parcial, maioria dentro & Cob.\ Pesada (-2)\\
-Ocup.\ parcial, maioria fora & Cob.\ Leve/Aberto\\
+QG (Tenente) / Capitão & 70 / +30\\
+Sargento de Pelotão & 25\\
+Esquadrão (2 a 6) & 65\\
+HMG (0 a 2) & 50\\
+Sniper (0 a 1) & 60\\
+Morteiro Leve / Pesado & 45 / 70\\
+Equipamento de Rádio & +10\\
 \bottomrule
 \end{tabular}
-
-\vspace{3pt}
-6 natural sempre acerta; 1 natural sempre erra. Modificadores cumulativos entre si.
 }
 
 \end{cardpage}

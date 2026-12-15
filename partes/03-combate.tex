@@ -1,113 +1,186 @@
 % !TEX root = ../main.tex
 \part{Combate}
+\label{part:combate}
 
-É na Parte III que a batalha realmente ganha vida. Aqui é onde suas tropas trocam tiros através de ruas em ruínas, onde uma emboscada bem posicionada pode decidir o destino de um esquadrão inteiro, e onde a diferença entre avançar com cautela ou expor seus homens em campo aberto se traduz em vidas perdidas ou objetivos conquistados. Esta parte cobre a Sequência de Disparo, o Combate Corpo a Corpo, e o Sistema de Moral e Stress --- as regras que transformam posicionamento tático em resultado no campo de batalha.
+É aqui que a batalha ganha vida. Suas tropas trocam tiros através de ruas em ruínas, uma emboscada bem posicionada decide o destino de um esquadrão, e a diferença entre avançar com cautela ou expor seus homens em campo aberto vira vidas perdidas ou objetivos conquistados. Esta parte cobre o Disparo, o Corpo a Corpo e o Sistema de Stress.
 
 \section{Sequência de Disparo}
+\label{sec:disparo}
 
-O combate à distância é resolvido inteiramente pelo jogador Atacante em duas etapas rápidas. O Defensor não realiza jogadas de ``esquiva'', confiando apenas em sua Cobertura e no Treinamento de suas tropas --- o mesmo princípio usado no Bolt Action.
+O disparo é resolvido inteiramente pelo atacante, em três passos. O defensor não rola para se esquivar: ele confia na cobertura e no treinamento das suas tropas.
 
-Para que uma unidade possa atirar em um alvo, é necessário ter Linha de Visão --- ao menos uma miniatura da unidade atacante deve conseguir enxergar ao menos uma miniatura do alvo, sem terreno ou outras unidades bloqueando completamente a visão entre elas. Terreno como florestas densas, edifícios e elevações bloqueiam Linha de Visão; veja também a Parte V, Combate em Edificações, para casos específicos de janelas e esquinas.
+\subsection{Linha de Visão e Alcance}
 
-\subsection{Passo A: Jogada de Acerto (Balística)}
+Para atirar, a unidade escolhe uma unidade inimiga como alvo. Só atiram as miniaturas que:
 
-O atacante reúne seu Pool de Dados e rola. O valor base para acertar é 4+. Aplique os modificadores abaixo --- todos são cumulativos entre si. Uma unidade em estado Abaixar (Down) concede -1 adicional a quem atira nela, empilhando com a cobertura do terreno que ela já tiver.
+\begin{itemize}[leftmargin=1.2cm]
+  \item enxergam ao menos uma miniatura do alvo (abaixe-se e olhe do ponto de vista da miniatura); e
+  \item têm o alvo dentro do alcance da sua arma (Tabela de Armas, Seção~\ref{sec:tabela-armas}).
+\end{itemize}
+
+Edifícios, colinas e mais de 10cm de bosque (Seção~\ref{sec:bosques}) bloqueiam a Linha de Visão. Outras unidades, amigas ou inimigas, não bloqueiam a visão, mas um alvo parcialmente escondido por elas conta como em Cobertura Leve. Unidades de infantaria enxergam em todas as direções; só armas com Arco de Fogo (como a HMG) têm restrição de direção.
+
+Se a distância até a miniatura mais próxima do alvo for maior que a metade do alcance da arma, o alvo está a \textbf{Longa Distância}.
+
+\subsection{Passo A: Teste de Acerto}
+\label{sec:passo-a}
+
+Reúna o pool de dados: cada miniatura que pode atirar rola o número de dados da sua arma (Rifle 1, Pistola 1, SMG 2, LMG 4, BAR 3; veja a Tabela de Armas). O número base para acertar é \textbf{4+}. Aplique os modificadores abaixo, todos cumulativos:
 
 \begin{center}
-\begin{tabular}{p{7cm}p{6.3cm}}
+\begin{tabular}{p{8cm}p{5.3cm}}
 \toprule
 Situação & Modificador \\
 \midrule
-Campo Aberto & 0 (permanece 4+) \\
-Cobertura Leve (arbustos, cercas, floresta) & -1 (precisa de 5+) \\
-Cobertura Pesada (muros, ruínas, dentro de casas) & -2 (precisa de 6+) \\
-Bunker / Fortificação & -3 \\
-Atirador se moveu (ordem Avançar) & -1 na dificuldade \\
-Alvo a Longa Distância (> metade do alcance) & -1 na dificuldade \\
-Alvo em estado Abaixar (Down) & -1 na dificuldade \\
-Ocupação Parcial de Edifício, maioria dentro & Conta como Cobertura Pesada (-2) \\
-Ocupação Parcial de Edifício, maioria fora & Conta como Cobertura Leve ou Aberto (defensor escolhe em empate) \\
+Alvo em Campo Aberto & 0 \\
+Alvo em Cobertura Leve & -1 \\
+Alvo em Cobertura Pesada & -2 \\
+Alvo em Bunker / Fortificação & -3 \\
+Alvo Abaixado & -1 \\
+Alvo a Longa Distância & -1 \\
+Atirador executou Avançar (exceto SMG) & -1 \\
+Atirador com Stress Nível 3 a 5 & -1 \\
+Atirador em Emboscada & +1 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Um 1 natural sempre erra. Se o número necessário passar de 6, o atirador precisa de um 6 natural e, para cada 6, rola um dado de confirmação:
+
+\begin{center}
+\begin{tabular}{lc}
+\toprule
+Número necessário & Confirmação do 6 \\
+\midrule
+7+ & 4+ \\
+8+ & 5+ \\
+9+ ou mais & 6 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Passo B: Teste de Dano}
+\label{sec:passo-b}
+
+Role de novo os dados que acertaram. O número necessário depende da Qualidade de Tropa do alvo:
+
+\begin{center}
+\begin{tabular}{lc}
+\toprule
+Qualidade do Alvo & Causa Baixa com \\
+\midrule
+Inexperiente & 3+ \\
+Regular & 4+ \\
+Veterana & 5+ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Passo C: Baixas e Stress}
+\label{sec:passo-c}
+
+\textbf{Baixas}: para cada sucesso no Passo B, o defensor remove uma miniatura do alvo, à sua escolha, entre as que estão no alcance e na visão do atirador. Se nenhuma estiver, ele escolhe qualquer uma. Algumas regras alteram essa escolha (o Médico, a Ocupação Parcial e o Tiro Selecionado do Sniper).
+
+\textbf{Médico}: se houver um Médico a até 15cm, ele pode tentar salvar uma baixa agora (Parte~\ref{part:esquadrao}).
+
+\textbf{Stress}: se o alvo sofreu pelo menos 1 acerto no Passo A, mesmo sem baixas, ele sobe no Dado de Stress de acordo com a arma mais pesada que o acertou (Seção~\ref{sec:stress}).
+
+\begin{exemplo}[Um disparo completo]
+Oito fuzileiros Regulares usam Atirar contra um esquadrão Regular em Cobertura Leve, a 25cm. O alcance do Rifle é 60cm, então 25cm não é Longa Distância. O número necessário é 4+ com -1 da cobertura: 5+. Eles rolam 8 dados e acertam 3.
+
+No Passo B, os 3 dados são rolados de novo contra 4+ (alvo Regular): 1 sucesso. O defensor remove 1 miniatura. Como houve acerto de arma leve, o alvo sobe 1 nível no Dado de Stress.
+\end{exemplo}
+
+\section{Corpo a Corpo (CQC)}
+\label{sec:cqc}
+
+\subsection{Carga}
+
+Uma unidade entra em Corpo a Corpo com a ordem \textbf{Correr}: declare o alvo antes de mover. O alvo precisa estar visível e dentro do Movimento de Corrida da unidade (já descontado o Stress). Mova as miniaturas para contato de base com o alvo; as que não alcançarem ficam a até 2,5cm de uma amiga em contato.
+
+\textbf{Fogo de Reação}: se o alvo não estiver Abaixado, ele pode atirar na unidade que carrega assim que o movimento for declarado, com todas as suas miniaturas, contando como Atirar com -1 (tiro apressado). Baixas do Fogo de Reação são removidas antes do combate. Se o fogo levar o atacante ao Nível 6 de Stress, a carga falha.
+
+\subsection{Resolução}
+
+Os dois lados rolam ao mesmo tempo \textbf{1D6 por miniatura} em contato ou a até 2,5cm de uma amiga em contato. Cada dado que igualar ou superar o número de Dano do inimigo (Inexperiente 3+, Regular 4+, Veterana 5+) causa 1 baixa. Não há cobertura nem Médico no Corpo a Corpo.
+
+\textbf{Resultado}: vence o lado que causou mais baixas.
+
+\begin{itemize}[leftmargin=1.2cm]
+  \item O perdedor sobe 2 níveis de Stress e recua 10cm, afastando-se do vencedor. Se perdeu por 3 baixas ou mais, ou se não pode recuar, é destruído.
+  \item O vencedor pode consolidar: mover até 5cm.
+  \item \textbf{Empate}: os dois lados sobem 1 nível de Stress, e o atacante recua 5cm.
+\end{itemize}
+
+Se uma carga atingir uma unidade que já está em Corpo a Corpo, resolva tudo como um único combate, somando as miniaturas de cada lado.
+
+\begin{exemplo}[Um Corpo a Corpo]
+Um Esquadrão de Choque americano (5 homens, Regular) usa Correr contra 4 alemães Regulares atrás de um muro, a 22cm. O alvo não está Abaixado e faz Fogo de Reação: 4 dados com -1 (tiro apressado). Como os americanos estão em campo aberto, os alemães precisam de 5+. Acertam 1 e, no Passo B, causam 1 baixa. Restam 4 americanos.
+
+No combate, os americanos rolam 4 dados contra 4+ (alvo Regular) e causam 3 baixas. Os alemães rolam 4 dados e causam 1. Os americanos vencem por 2: o alemão sobrevivente recua 10cm e sobe 2 níveis de Stress. Se a diferença tivesse sido 3, a unidade alemã teria sido destruída.
+\end{exemplo}
+
+\section{Moral e Stress (o Dado Vermelho)}
+\label{sec:stress}
+
+O medo de morrer é representado por um único d6 vermelho ao lado de cada unidade sob pressão, mostrando seu Nível de Stress (1 a 6). Uma unidade sem stress não tem dado.
+
+\subsection{Recebendo Stress}
+
+\begin{center}
+\begin{tabular}{p{8.4cm}c}
+\toprule
+Causa & Níveis \\
+\midrule
+Acerto de Arma Leve (Pistola, Rifle, SMG, Sniper) & +1 \\
+Acerto de Arma de Suporte (LMG, BAR, HMG) & +2 \\
+Acerto de Arma Explosiva (Bazooka, Morteiro Pesado) & +2 \\
+Acerto de Morteiro Leve & +1 \\
+Granada de Mão & +1D3 \\
+Carga de Demolição & +3 \\
+Perder um Corpo a Corpo & +2 \\
+Morte do Sargento do esquadrão & +1 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{itemize}[leftmargin=1.2cm]
+  \item Cada ataque causa Stress uma vez só, pela arma mais pesada que acertou.
+  \item O nível nunca passa de 6.
+  \item \textbf{Veteranos} ignoram o 1º nível de Stress que receberiam a cada turno.
+\end{itemize}
+
+\subsection{Efeitos por Nível}
+
+\begin{center}
+\begin{tabular}{lp{11cm}}
+\toprule
+Nível & Efeito \\
+\midrule
+1 a 2 & -5cm no movimento (Padrão e Corrida) \\
+3 a 5 & -10cm no movimento, -1 no Teste de Acerto, não pode atirar a Longa Distância e não controla objetivos \\
+6 & Pânico: a unidade foge e é removida do jogo. Conta como destruída \\
 \bottomrule
 \end{tabular}
 \end{center}
 
 \begin{nota}
-Um resultado natural de 6 no dado é sempre um acerto crítico, ignorando modificadores. Um resultado natural de 1 é sempre falha. Todos os modificadores acima são cumulativos entre si --- por exemplo, um alvo em Cobertura Leve, a Longa Distância e em Abaixar soma -3 (precisa de 7+, ou seja, só acerta com 6 natural).
+Algumas regras de doutrina e de cenário permitem que uma unidade continue em campo no Nível 6. Nesse caso ela sofre os efeitos do Nível 3 a 5 e, além disso, só pode receber as ordens Atirar, Abaixar ou Reagrupar.
 \end{nota}
 
-\begin{nota}
-Os alcances específicos de cada arma (Rifle, SMG, LMG, etc.) estão consolidados na Parte V, Armas Especiais e Equipes de Suporte, na tabela de referência de alcances.
-\end{nota}
+\section{Reagrupar}
+\label{sec:reagrupar}
 
-\subsection{Passo B: Jogada de Dano (Letalidade)}
-
-Separe os dados que conseguiram acertar no Passo A. Role-os novamente para determinar o efeito. O valor necessário depende da qualidade da tropa alvo:
-
-\begin{itemize}[leftmargin=1.2cm]
-  \item \textbf{Alvo Inexperiente (Conscript)}: sofre baixa com 3+.
-  \item \textbf{Alvo Regular (Soldado Padrão)}: sofre baixa com 4+.
-  \item \textbf{Alvo Veterano (Elite/Oficiais)}: sofre baixa com 5+.
-\end{itemize}
-
-Contra veículos, o TN de dano depende do valor de Penetração (Pen) da arma versus o valor de Proteção (Prot) do alvo: role 1D6, some o Pen da arma e subtraia o Prot do veículo. Um resultado de 1 ou mais é um ferimento.
-
-\subsection{Passo C: Resolução}
-
-\textbf{Baixas}: para cada sucesso no Passo B, o defensor remove uma miniatura (sua escolha).
-
-\textbf{Médico}: se houver um médico na unidade ou próximo dela, tente o salvamento agora (veja Parte IV, Médico de Combate).
-
-\textbf{Aplicação de Stress}: se a unidade sofreu pelo menos 1 acerto de Arma Leve (mesmo sem causar baixa), ela sobe 1 nível no dado de Stress. Armas de Suporte (LMG/HMG) ou Armas Explosivas (HE) sobem 2 níveis (veja Parte III, Moral e Stress).
-
-\section{Combate Corpo a Corpo (CQC)}
-
-O CQC ocorre quando uma unidade executa uma ordem Avançar ou Correr bem-sucedida para entrar em contato base a base com uma unidade inimiga.
-
-\textbf{Ataque}: ambos os lados rolam 2D6 mais um D6 para cada modelo na unidade.
-
-\textbf{Acertos}: o número base necessário para um acerto é 4+.
-
-\textbf{Ferimentos}: os acertos são imediatamente aplicados como ferimentos. Não há defesas no CQC.
-
-\textbf{Resultado}: o lado que causou mais ferimentos vence o combate. O lado perdedor é destruído, e o vencedor pode consolidar 2cm.
-
-\section{Moral e Stress (Sistema do Dado Vermelho)}
-
-O medo de morrer é representado por um único dado d6 vermelho colocado ao lado de cada unidade sob pressão, mostrando seu Nível de Stress atual (1 a 6). Uma unidade sem stress não tem dado nenhum ao seu lado.
-
-\subsection{Recebendo Stress}
-
-\begin{itemize}[leftmargin=1.2cm]
-  \item \textbf{Armas Leves} (Rifles, Pistolas, SMG) com pelo menos 1 acerto: sobe 1 nível.
-  \item \textbf{Armas de Suporte} (LMG, HMG) ou \textbf{Armas Explosivas} (HE --- tanques, bazucas, morteiros): sobe 2 níveis.
-  \item O nível nunca ultrapassa 6.
-  \item \textbf{Veteranos} ignoram o 1º nível de Stress que receberiam a cada turno (a primeira vez que subiria o dado naquele turno, simplesmente não sobe).
-\end{itemize}
-
-\subsection{Efeitos por Nível}
-
-\begin{itemize}[leftmargin=1.2cm]
-  \item \textbf{Nível 1-2}: -5cm no movimento (Padrão e Corrida).
-  \item \textbf{Nível 3-5}: -10cm no movimento (em vez de -5cm), -1 no Teste de Acerto, e -10cm no alcance efetivo (perde a faixa de Longo Alcance).
-  \item \textbf{Nível 6}: a unidade entra em pânico, bate em retirada para fora da mesa e é removida do jogo (ver exceção da doutrina Fallschirmjäger/SS, Parte VII).
-\end{itemize}
-
-\begin{nota}
-Não há mais teste de ativação para unidades com Stress --- os efeitos acima são aplicados diretamente, sem rolagem adicional.
-\end{nota}
-
-\section{Recuperação de Stress}
-
-Existem duas maneiras de uma unidade reduzir seu Nível de Stress.
-
-\subsection{A Ordem ``Recuperar'' (Rally)}
-
-\textbf{Custo}: 1 PC do Sargento (ou de um Tenente próximo).
-
-\textbf{Ação}: a unidade NÃO se move e NÃO atira neste turno.
-
-\textbf{Resolução}: role 1D6 e reduza o Nível de Stress nesse valor (mínimo 0 --- remova o dado da mesa se chegar a 0).
+\textbf{Ordem Reagrupar}: a unidade não move nem atira. Role 1D6 e reduza o Nível de Stress nesse valor. Se chegar a 0, remova o dado vermelho. Reagrupar passa automaticamente no Teste de Ordem.
 
 \subsection{Intervenção do Oficial}
+\label{sec:intervencao}
 
-O Tenente pode gastar 1 PC para ordenar ``Recuperar'' em uma unidade a até 15cm, seguindo as mesmas regras acima. Útil quando o Sargento da unidade morreu.
+Quando uma unidade amiga a até 15cm de um Tenente (30cm de um Capitão) se ativar, o Oficial pode gastar 1 PC para que ela passe automaticamente no Teste de Ordem. É assim que um esquadrão sem Sargento ou muito pressionado volta a funcionar.
+
+\section{Baixas de Líderes}
+\label{sec:perda-lider}
+
+\textbf{Sargento}: quando o Sargento de um esquadrão morre, o esquadrão sobe 1 nível de Stress, deixa de gerar PC e passa a sofrer -1 no Teste de Ordem até o fim da partida.
+
+\textbf{Oficial}: quando o Oficial de um QG morre, o pelotão perde imediatamente os PC daquele posto. Se houver um Sargento de Pelotão em campo, ele continua ativando Unidades de Suporte (Parte~\ref{part:comando}). Caso contrário, as Unidades de Suporte só podem agir de forma Autônoma.

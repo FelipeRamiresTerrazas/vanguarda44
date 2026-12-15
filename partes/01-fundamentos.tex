@@ -1,81 +1,124 @@
 % !TEX root = ../main.tex
 \part{Fundamentos}
+\label{part:fundamentos}
 
-Antes de qualquer tiro ser disparado, é preciso entender a espinha dorsal que sustenta cada decisão em Vanguarda 44: como as ordens são dadas, quem manda em quem, e o que significa, na prática, ativar uma unidade em pleno caos de batalha. Esta parte estabelece as regras fundamentais --- os alicerces sobre os quais tudo o mais no livro é construído.
+Antes de qualquer tiro ser disparado, é preciso entender a espinha dorsal de cada decisão em Vanguarda 44: como as ordens são dadas, quem manda em quem e o que significa, na prática, ativar uma unidade em pleno caos de batalha.
 
-\section{Mecânica Básica}
+\section{Unidades e Líderes}
+\label{sec:unidades}
 
-Vanguarda 44 utiliza rolagens de dados d6 para quase todas as ações do jogo. O mecanismo central está centrado nos Pontos de Comando (PC).
+Toda miniatura pertence a uma \textbf{unidade}. As unidades do jogo são de três tipos:
 
-\subsection{Pontos de Comando}
+\begin{itemize}[leftmargin=1.2cm]
+  \item \textbf{Esquadrão de Infantaria}: 6 a 10 homens, sempre liderados por um Sargento (Parte~\ref{part:esquadrao}).
+  \item \textbf{QG de Pelotão}: o Oficial (Tenente ou Capitão) e até 2 auxiliares (Parte~\ref{part:comando}).
+  \item \textbf{Unidade de Suporte}: equipes pequenas sem líder próprio, como Metralhadora Pesada, Sniper e Morteiros (Parte~\ref{part:suporte}).
+\end{itemize}
 
-Cada NCO (sargento) ou oficial de campo (tenente, capitão ou major) no campo de batalha representa uma fonte de Pontos de Comando, que variam de acordo com o posto militar:
+Sargentos e Oficiais são \textbf{líderes}. Cada líder gera Pontos de Comando (PC) de acordo com seu posto e é identificado pela cor do suporte da base, igual para todos os exércitos:
 
 \begin{center}
 \begin{tabular}{lcc}
 \toprule
-Posto & Suporte de Base & PC Gerados \\
+Posto & Cor do Suporte de Base & PC por Turno \\
 \midrule
-Sargento / Líder de Esquadrão & Amarelo Ocre (Mostarda) & 1 \\
+Sargento (Líder de Esquadrão) & Amarelo Ocre (Mostarda) & 1 \\
 Tenente & Vermelho Escuro (Vinho) & 2 \\
 Capitão & Laranja & 3 \\
-Major & --- & 4 \\
-General & --- & 6 \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\begin{nota}
-Nem todo esquadrão possui um sargento ou oficial de campo com PC. Times sem líder próprio (como uma equipe de Metralhadora Pesada) precisam que um oficial gaste 1 PC extra para ativá-los --- veja a Parte VI, Estrutura de Comando.
-\end{nota}
+Mesmo com uniformes diferentes, um suporte vinho é sempre um Tenente e um suporte mostarda é sempre um Sargento. Os dois jogadores leem a mesa sem consultar fichas.
 
-A identificação visual por cores dos suportes de base é universal entre os exércitos: mesmo que cada nação tenha uniformes diferentes, um suporte vinho é sempre um Tenente (2 PC) e um suporte mostarda é sempre um Sargento (1 PC). Isso permite que ambos os jogadores leiam a mesa rapidamente sem precisar consultar fichas.
+\section{Dados de Ordem e Pontos de Comando}
+\label{sec:ativacao}
 
-\subsection{Saco de Dados de Ordem e Ativação}
+\subsection{O Saco de Dados de Ordem}
 
-\textbf{Saco de Dados de Ordem}: um saco ou recipiente contém um Dado de Ordem para cada unidade no campo de batalha.
+No início de cada turno, coloque no saco 1 Dado de Ordem para cada unidade em campo, na cor do seu exército. Unidades que ainda estão em Emboscada desde o turno anterior não recebem dado novo (Seção~\ref{sec:ordens}).
 
-\textbf{Ativação}: os jogadores se revezam sorteando um único Dado de Ordem do saco. O jogador cuja cor é sorteada ativa uma de suas unidades que ainda não recebeu ordem.
+\subsection{Ativação}
+\label{sec:ativacao-passos}
 
-Cada Ponto de Comando disponível pode ser usado para ativar um esquadrão em campo.
+Um jogador sorteia um dado do saco. O dono daquela cor ativa \textbf{uma} de suas unidades que ainda não recebeu ordem neste turno, seguindo estes passos:
 
-\subsection{Ordens}
+\begin{enumerate}[leftmargin=1.2cm]
+  \item \textbf{Escolha a unidade} e a ordem que ela vai tentar executar. Coloque o Dado de Ordem ao lado dela, com a face da ordem para cima (ou um marcador da ordem).
+  \item \textbf{Pague o comando, se necessário.} Esquadrões e QGs têm líder próprio e se ativam sem gastar PC. Unidades de Suporte precisam de 1 PC de um Oficial dentro do Raio de Comando, ou agem de forma Autônoma (Seção~\ref{sec:cabo-especialista}).
+  \item \textbf{Faça o Teste de Ordem} (Seção~\ref{sec:teste-ordem}).
+  \item \textbf{Execute a ordem.}
+\end{enumerate}
 
-Quando ativada, uma unidade tenta executar uma das seguintes ordens:
+Depois disso, o próximo dado é sorteado. O turno termina quando o saco fica vazio. Cada unidade se ativa no máximo uma vez por turno.
+
+\subsection{Pontos de Comando}
+\label{sec:pc}
+
+Cada líder gera seus PC no início do turno. PC não usados são perdidos no fim do turno e não podem ser guardados.
 
 \begin{itemize}[leftmargin=1.2cm]
-  \item \textbf{Avançar}: mover e depois atirar com eficácia reduzida (-1 para acertar).
-  \item \textbf{Correr}: mover o dobro da distância, mas não pode atirar.
-  \item \textbf{Atirar}: ficar parado ou pivotar e atirar com eficácia total.
-  \item \textbf{Reagrupar (Rally)}: tentar reduzir o Nível de Stress (veja Parte III, Moral e Stress).
-  \item \textbf{Emboscada (Ambush)}: esperar que uma unidade inimiga se mova ou atire para então reagir.
-  \item \textbf{Abaixar (Down)}: ficar prostrado para defesa máxima. Uma unidade em Abaixar concede -1 adicional no dado de quem atira nela, empilhando com a cobertura do terreno que ela já tiver (veja Parte III, Sequência de Disparo).
+  \item \textbf{PC do Sargento} (1 por turno): só pode ser gasto pelo próprio esquadrão, para pagar uma ordem especial (Fogo Dividido, Fogo e Movimento ou Engenharia).
+  \item \textbf{PC do Oficial} (2 ou 3 por turno): pode ser gasto em qualquer unidade amiga dentro do Raio de Comando (15cm para Tenente, 30cm para Capitão), para ativar uma Unidade de Suporte, pagar uma ordem especial de um esquadrão ou fazer uma Intervenção do Oficial (Seção~\ref{sec:intervencao}).
 \end{itemize}
 
 \begin{nota}
-Ao receber a ordem Emboscada (mesmo custo de PC e Teste de Ordem das demais ordens), a unidade permanece parada --- não move nem atira neste turno --- e fica ``Em Emboscada'' até sua próxima ativação. Na sua próxima ativação, se a unidade decidir Atirar, ela recebe +1 no Teste de Acerto (representando a posição preparada e o elemento surpresa).
+Gastar PC não consome Dados de Ordem: o dado sorteado decide \emph{quando} você age; o PC decide \emph{o que} sua cadeia de comando consegue coordenar naquele turno.
 \end{nota}
 
-\subsection{Teste de Ordem}
+\section{Ordens}
+\label{sec:ordens}
 
-Para executar uma ordem com sucesso, a unidade deve passar em um Teste de Ordem: role 1D6 contra um Número Alvo (TN).
+Quando ativada, uma unidade tenta executar uma destas seis ordens:
 
-\textbf{TN base}: 3+ para qualquer unidade, independentemente do seu Nível de Stress.
+\begin{itemize}[leftmargin=1.2cm]
+  \item \textbf{Avançar}: move até o Movimento Padrão e depois atira com -1 no Teste de Acerto.
+  \item \textbf{Correr}: move até o Movimento de Corrida e não atira. É a ordem usada para entrar em Corpo a Corpo.
+  \item \textbf{Atirar}: fica parada (pode girar no lugar) e atira sem penalidade de movimento.
+  \item \textbf{Reagrupar}: não move nem atira e reduz o Nível de Stress (Seção~\ref{sec:reagrupar}).
+  \item \textbf{Emboscada}: não move nem atira agora, e fica pronta para atirar em reação a um inimigo.
+  \item \textbf{Abaixar}: a unidade se joga no chão. Não move nem atira, e quem atirar nela sofre -1 no Teste de Acerto (empilha com a cobertura).
+\end{itemize}
 
-\textbf{Resultado}: se a rolagem atingir ou exceder o TN, a ordem é executada. Se falhar, o dado da unidade é imediatamente colocado na posição Abaixar, e a unidade não pode ser ativada novamente neste turno.
+\subsection{Emboscada}
+
+Deixe o Dado de Ordem da unidade na face Emboscada. A qualquer momento, depois que uma unidade inimiga visível terminar o movimento de uma ordem Avançar ou Correr, ou antes de ela atirar, você pode declarar o disparo da Emboscada: a unidade atira imediatamente com as regras da ordem Atirar e +1 no Teste de Acerto (posição preparada). Depois do disparo, a Emboscada termina.
+
+Se a unidade não disparar até o fim do turno, ela continua em Emboscada no turno seguinte: o dado fica na mesa e não entra no saco. No turno seguinte, ela pode disparar a Emboscada normalmente ou, quando o dono quiser, trocar a Emboscada por qualquer outra ordem como sua ativação daquele turno (sem novo Teste de Ordem).
+
+\subsection{Abaixar}
+
+O dado fica na face Abaixar até a próxima ativação da unidade. Enquanto estiver Abaixada, a unidade concede -1 no Teste de Acerto a quem atira nela e não conta como controlando objetivos. Na próxima ativação, ela recebe qualquer ordem normalmente e deixa de estar Abaixada.
+
+\section{Teste de Ordem}
+\label{sec:teste-ordem}
+
+Para executar a ordem, role 1D6. O número necessário depende da Qualidade de Tropa da unidade, definida pelo cenário:
+
+\begin{center}
+\begin{tabular}{lc}
+\toprule
+Qualidade de Tropa & Teste de Ordem \\
+\midrule
+Inexperiente & 4+ \\
+Regular & 3+ \\
+Veterana & 2+ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{itemize}[leftmargin=1.2cm]
+  \item Um esquadrão cujo Sargento morreu sofre -1 neste teste (Seção~\ref{sec:perda-lider}).
+  \item As ordens Abaixar e Reagrupar passam automaticamente, sem teste.
+  \item \textbf{Falha}: a unidade não executa a ordem e fica Abaixada (vire o dado para a face Abaixar). Ela não se ativa de novo neste turno.
+\end{itemize}
 
 \begin{nota}
-Os efeitos do Stress (movimento, precisão e alcance) são aplicados diretamente conforme o Nível do dado vermelho --- veja Parte III, Moral e Stress --- e não alteram este teste.
+O Nível de Stress não altera o Teste de Ordem. Os efeitos do Stress (movimento, precisão e alcance) se aplicam diretamente, conforme o Nível do dado vermelho (Parte~\ref{part:combate}).
 \end{nota}
 
-\section{Identificação de Comando (Suportes de Base)}
+\begin{exemplo}[Um turno de ativação]
+Ana sorteia um dado verde (o seu). Ela escolhe o 1º Esquadrão, Regular, e declara Avançar. Como o esquadrão tem Sargento, não gasta PC. Ela rola 1D6 e tira 3: o teste passa (Regular precisa de 3+). O esquadrão move 15cm e atira com -1.
 
-Para garantir a fluidez do jogo e evitar confusões no caos do campo de batalha, Vanguarda 44 utiliza um sistema de identificação visual por cores nos suportes das bases. Embora cada exército possua seus próprios uniformes e insígnias, as cores dos suportes de comando são universais, permitindo que ambos os jogadores identifiquem instantaneamente as fontes de Pontos de Comando na mesa.
-
-\textbf{Vermelho Escuro (Vinho)}: identifica o Tenente (Oficial) --- gera 2 PC por turno.
-
-\textbf{Amarelo Ocre (Mostarda)}: identifica os Sargentos (NCOs) de esquadrão --- gera 1 PC por turno.
-
-\textbf{Laranja}: identifica o Capitão --- gera 3 PC por turno.
-
-Essa padronização visual é fundamental para a leitura da mesa, permitindo que os jogadores foquem nas decisões estratégicas sem interromper o adversário para identificar quem é o líder de cada unidade.
+O próximo dado sorteado é cinza, de Bruno. Ele quer que sua Metralhadora Pesada atire. O Tenente está a 12cm, então Bruno gasta 1 dos 2 PC do Tenente para ativá-la. O teste dá 1 e falha: a HMG fica Abaixada e não age mais neste turno. O PC foi gasto mesmo assim.
+\end{exemplo}

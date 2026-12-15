@@ -1,12 +1,22 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{estilo/vanguarda44}[2026/07/13 Estilo Vanguarda 44]
 
-% Nota: o pacote babel com suporte a portugues/brazilian nao esta disponivel
-% neste ambiente de compilacao (falta o pacote babel-portuges do CTAN).
-% Usamos apenas inputenc/fontenc para acentuacao; a hifenizacao correta em
-% portugues pode ser adicionada depois instalando babel-portuges via tlmgr.
+% Fontes vetoriais (Latin Modern) com mapa Unicode, para que o PDF imprima
+% sem serrilhado e permita copiar e buscar texto (inclusive ligaduras "fi").
+\input{glyphtounicode}
+\pdfgentounicode=1
 \RequirePackage[utf8]{inputenc}
 \RequirePackage[T1]{fontenc}
+\RequirePackage{lmodern}
+% Hifenizacao em portugues quando o babel-portuges estiver instalado
+% (pacote texlive-lang-portuguese). Sem ele, o documento ainda compila.
+\IfFileExists{brazil.ldf}{%
+  \RequirePackage[brazil]{babel}%
+}{}
+\AtBeginDocument{%
+  \renewcommand{\contentsname}{Sumário}%
+  \renewcommand{\partname}{Parte}%
+}
 \RequirePackage[a4paper,margin=2.4cm]{geometry}
 \RequirePackage{xcolor}
 \RequirePackage{booktabs}
@@ -16,6 +26,7 @@
 \RequirePackage{titlesec}
 \RequirePackage{tcolorbox}
 \tcbuselibrary{skins,breakable}
+\RequirePackage{tikz}
 \RequirePackage{hyperref}
 \RequirePackage{fancyhdr}
 
@@ -50,7 +61,7 @@
 
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\color{cinzachumbo}Vanguarda 44: O Wargame --- Livro de Regras}
+\fancyhead[L]{\small\color{cinzachumbo}Vanguarda 44: O Wargame \textbar{} Livro de Regras}
 \fancyhead[R]{\small\color{cinzachumbo}\thepage}
 \fancyfoot[C]{\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
@@ -65,6 +76,18 @@
   left=6pt,right=6pt,top=4pt,bottom=4pt,
   fonttitle=\bfseries,
   title=Nota
+}
+
+% Caixa de "Exemplo" para mostrar regras aplicadas na mesa
+\newtcolorbox{exemplo}[1][]{
+  breakable,
+  colback=papel,
+  colframe=vinho,
+  boxrule=0.6pt,
+  arc=1pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,
+  fonttitle=\bfseries,
+  title={Exemplo\ifx\relax#1\relax\else: #1\fi}
 }
 
 \newcommand{\vsection}[1]{\section{#1}}

@@ -1,0 +1,34 @@
+name: Compilar PDFs
+
+on:
+  push:
+    branches: ["main"]
+    paths: ["**.tex", "**.sty", "scripts/compilar.sh", ".github/workflows/pdfs.yml"]
+  pull_request:
+    paths: ["**.tex", "**.sty", "scripts/compilar.sh", ".github/workflows/pdfs.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compilar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar LaTeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-lang-portuguese lmodern poppler-utils
+      - name: Compilar
+        run: ./scripts/compilar.sh
+      - name: Publicar PDFs como artefato
+        uses: actions/upload-artifact@v4
+        with:
+          name: vanguarda44-pdfs
+          path: |
+            main.pdf
+            guia-rapido/Vanguarda_44_Guia_Rapido.pdf
+            cartoes/Vanguarda_44_Cartoes_Referencia.pdf
+            expansoes/*/main.pdf
+            expansoes/*/cartoes/main.pdf

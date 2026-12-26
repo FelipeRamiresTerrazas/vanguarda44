@@ -24,7 +24,7 @@
 \node[sgt] (s0) at (1.6,1.2) {};
 \foreach \x/\y [count=\i] in {0.9/0.85, 1.25/1.75, 0.65/2.05, 2.3/1.45, 2.75/0.9, 3.25/1.4, 2.05/0.6, 3.7/0.85}
   \node[fuz] (f\i) at (\x,\y) {};
-\node[rot,anchor=north west] at (-0.8,0.1) {\textbf{Atirador}: Sargento com SMG (base mostarda)\\e 8 Fuzileiros, ordem Atirar};
+\node[rot,anchor=north west] at (-0.8,0.1) {\textbf{Atirador}: Sargento (base mostarda) e\\8 Fuzileiros, todos com Rifle, ordem Atirar};
 \foreach \i in {1,4,5,6,7,8} \draw[visao] (f\i) -- (a1);
 \draw[visao] (s0) -- (a1);
 \draw[bloqueada] (f2) -- (2.0,2.5);
@@ -34,7 +34,7 @@
 \draw[medida] ($(s0)+(0.3,-0.3)$) -- ($(a1)+(0.3,-0.35)$)
   node[pos=0.55,below right=1pt,rot,text=laranja!70!black,draw=laranja] {\textbf{25cm}};
 \node[rot,anchor=north west,text width=5.3cm] at (8.1,3.55)
-{\raggedright\textbf{\color{vinho}Passo A}: 7 miniaturas veem o alvo: Sargento (SMG, 2 dados) + 6 Rifles = 8 dados. Base 4+, -1 do bosque: precisa de \textbf{5+}. 25cm fica dentro dos 30cm: sem Longa Distância.\\[3pt]
+{\raggedright\textbf{\color{vinho}Passo A}: 7 dos 9 homens veem o alvo: 7 Rifles = 7 dados. Base 4+, -1 do bosque: precisa de \textbf{5+}. 25cm fica dentro dos 30cm: sem Longa Distância.\\[3pt]
  \textbf{\color{vinho}Passo B}: os acertos rolam de novo contra 4+ (alvo Regular).\\[3pt]
  \textbf{\color{vinho}Passo C}: remove as baixas e o alvo sobe 1 nível de Stress.};
 \draw[moldura] (-1,-1.2) rectangle (13.6,7.4);

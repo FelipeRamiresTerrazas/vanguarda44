@@ -1,4 +1,5 @@
 % !TEX root = ../main.tex
+\clearpage
 \part{Fundamentos}
 \label{part:fundamentos}
 
@@ -10,7 +11,7 @@ Antes de qualquer tiro ser disparado, é preciso entender a espinha dorsal de ca
 Toda miniatura pertence a uma \textbf{unidade}. As unidades do jogo são de três tipos:
 
 \begin{itemize}[leftmargin=1.2cm]
-  \item \textbf{Esquadrão de Infantaria}: 6 a 10 homens, sempre liderados por um Sargento (Parte~\ref{part:esquadrao}).
+  \item \textbf{Esquadrão de Infantaria}: 5 a 10 homens, sempre liderados por um Sargento (Parte~\ref{part:esquadrao}).
   \item \textbf{QG de Pelotão}: o Oficial (Tenente ou Capitão) e até 2 auxiliares (Parte~\ref{part:comando}).
   \item \textbf{Unidade de Suporte}: equipes pequenas sem líder próprio, como Metralhadora Pesada, Sniper e Morteiros (Parte~\ref{part:suporte}).
 \end{itemize}
@@ -36,7 +37,21 @@ Mesmo com uniformes diferentes, um suporte vinho é sempre um Tenente e um supor
 
 \subsection{O Saco de Dados de Ordem}
 
-No início de cada turno, coloque no saco 1 Dado de Ordem para cada unidade em campo, na cor do seu exército. Unidades que ainda estão em Emboscada desde o turno anterior não recebem dado novo (Seção~\ref{sec:ordens}).
+No início de cada turno, coloque no saco 1 Dado de Ordem para cada unidade em campo, na cor do seu exército.
+
+O Dado de Ordem é um d6 comum, e cada face é uma ordem (Seção~\ref{sec:ordens}):
+
+\begin{center}
+\begin{tabular}{cccccc}
+\toprule
+1 & 2 & 3 & 4 & 5 & 6 \\
+\midrule
+Avançar & Correr & Atirar & Reagrupar & Emboscada & Abaixar \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Unidade destruída}: se uma unidade é destruída antes de agir no turno, retire do saco 1 dado da cor dela.
 
 \subsection{Ativação}
 \label{sec:ativacao-passos}
@@ -84,11 +99,16 @@ Quando ativada, uma unidade tenta executar uma destas seis ordens:
 
 Deixe o Dado de Ordem da unidade na face Emboscada. A qualquer momento, depois que uma unidade inimiga visível terminar o movimento de uma ordem Avançar ou Correr, ou antes de ela atirar, você pode declarar o disparo da Emboscada: a unidade atira imediatamente com as regras da ordem Atirar e +1 no Teste de Acerto (posição preparada). Depois do disparo, a Emboscada termina.
 
-Se a unidade não disparar até o fim do turno, ela continua em Emboscada no turno seguinte: o dado fica na mesa e não entra no saco. No turno seguinte, ela pode disparar a Emboscada normalmente ou, quando o dono quiser, trocar a Emboscada por qualquer outra ordem como sua ativação daquele turno (sem novo Teste de Ordem).
+Se a unidade não disparar até o fim do turno, a Emboscada é mantida: troque o dado por um marcador e devolva o dado ao saco. No turno seguinte, até ser ativada, ela continua em Emboscada.
+
+\begin{itemize}[leftmargin=1.2cm]
+  \item \textbf{Se disparar antes de ser ativada}, o disparo é a ação dela naquele turno: retire do saco 1 dado da cor dela.
+  \item \textbf{Se for ativada antes de disparar}, a Emboscada termina e ela recebe uma ordem como qualquer outra unidade, com Teste de Ordem. Pode ser Emboscada de novo.
+\end{itemize}
 
 \subsection{Abaixar}
 
-O dado fica na face Abaixar até a próxima ativação da unidade. Enquanto estiver Abaixada, a unidade concede -1 no Teste de Acerto a quem atira nela e não conta como controlando objetivos. Na próxima ativação, ela recebe qualquer ordem normalmente e deixa de estar Abaixada.
+A unidade fica Abaixada até a sua próxima ativação. No fim do turno, troque o dado de quem está Abaixado por um marcador e devolva o dado ao saco. Enquanto estiver Abaixada, a unidade concede -1 no Teste de Acerto a quem atira nela e não conta como controlando objetivos. Na próxima ativação, ela recebe qualquer ordem normalmente e deixa de estar Abaixada.
 
 \section{Teste de Ordem}
 \label{sec:teste-ordem}

@@ -10,6 +10,7 @@ Vanguarda 44 é um wargame de miniaturas da Segunda Guerra Mundial, inspirado no
 - `cartoes/main.tex` — 10 cartões de referência rápida (A6, 2x2 por folha A4, com marcas de corte).
 - `guia-rapido/main.tex` — guia de início rápido em prosa explicativa, layout de 2 colunas.
 - `expansoes/<nome-do-mini-livro>/main.tex` + `expansoes/<nome-do-mini-livro>/cartoes/main.tex` — mini-livros de expansão (cenários históricos + doutrinas nacionais novas), cada um em sua própria pasta.
+- `simulador/`: programa em Python que joga partidas com as regras do livro (veja `simulador/README.md`). Quando uma regra ou um cenário mudar no livro, mude aqui também.
 - `estilo/vanguarda44.sty` — estilo compartilhado por TODOS os documentos acima (cores `vinho`, `mostarda`, `laranja`, `cinzachumbo`, `papel`; ambiente `nota`; cabeçalho/rodapé). Mudanças aqui afetam todos os documentos — só edite este arquivo quando o usuário pedir uma mudança explicitamente global.
 - `estilo/cartoes.sty` — ajustes de layout específicos dos cartões (A6, marcas de corte). Não altera o estilo do livro.
 

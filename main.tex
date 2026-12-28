@@ -1,5 +1,24 @@
 \documentclass[11pt,twoside]{article}
 \usepackage{estilo/vanguarda44}
+\usepackage{etoolbox}
+\usepackage{multicol}
+\usepackage{needspace}
+
+% A quebra de pagina de cada Parte vem antes do comando \part (nos arquivos de
+% partes/), e nao dentro do titulo como no estilo comum. Com ela dentro do
+% titulo, o Sumario registrava todas as Partes uma pagina antes.
+\titleformat{\part}[block]
+  {\centering\bfseries\color{vinho}\Huge}
+  {\color{mostarda}\Large PARTE \thepart\\[6pt]}
+  {0pt}
+  {}
+\raggedbottom
+% Sumario mais compacto: menos espaco antes de cada secao
+\makeatletter
+\patchcmd{\l@section}{1.0em}{0.35em}{}{}
+\patchcmd{\l@part}{2.25em}{0.9em}{}{}
+\makeatother
+\setlist{itemsep=2pt,topsep=4pt,parsep=0pt}
 
 \title{\bfseries\color{vinho}\Huge VANGUARDA 44: O WARGAME}
 \author{}
@@ -8,16 +27,8 @@
 \begin{document}
 
 \begin{titlepage}
-\centering
-\vspace*{3cm}
-{\Huge\bfseries\color{vinho} VANGUARDA 44: O WARGAME \par}
-\vspace{0.5cm}
-{\Large\color{mostarda} Livro de Regras \par}
-\vspace{2cm}
-{\large Um wargame de escaramuças da Segunda Guerra Mundial \par}
-\vspace{0.3cm}
-{\large\itshape Criado por Felipe Ramires Terrazas \par}
-\vfill
+\input{figuras/capa}
+\null
 \end{titlepage}
 
 \thispagestyle{empty}
@@ -28,12 +39,13 @@
 Livro de Regras\\[6pt]
 Criação, regras e texto: Felipe Ramires Terrazas\\[6pt]
 \copyright\ 2026 Felipe Ramires Terrazas. Todos os direitos reservados.\\[6pt]
-É permitido imprimir os Cartões de Referência, o Guia Rápido e as fichas deste livro para uso pessoal em partidas. Qualquer outra reprodução ou venda depende de autorização do autor.\\[6pt]
+É permitido imprimir os Cartões de Referência e o Guia Rápido para uso pessoal em partidas. Qualquer outra reprodução ou venda depende de autorização do autor.\\[6pt]
 Vanguarda 44 é um jogo independente, inspirado na tradição dos wargames de escaramuça da Segunda Guerra Mundial. Não tem relação com nenhuma editora de outros jogos. Todas as marcas citadas pertencem a seus respectivos donos.
 \end{flushleft}
 \clearpage
 
-\tableofcontents
+\setcounter{tocdepth}{2}
+{\small\tableofcontents}
 
 \input{partes/00-introducao}
 \input{partes/01-fundamentos}

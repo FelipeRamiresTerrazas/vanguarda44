@@ -1,4 +1,5 @@
 % !TEX root = ../main.tex
+\clearpage
 \part{Movimento e Terreno}
 \label{part:movimento}
 
@@ -33,7 +34,7 @@ As regras de veículos (movimento, blindagem e dano) serão publicadas em um min
 Categoria & Exemplos & Efeito na Infantaria \\
 \midrule
 Aberto & Grama, campo, ruas & Move e Corre normalmente \\
-Difícil & Bosques, lama, escombros, arame farpado & Não pode Correr (máximo 15cm) \\
+Difícil & Bosques, lama, escombros, arame farpado & Não pode Correr (máximo 15cm). Uma carga pode cruzá-lo, com limite (Seção~\ref{sec:cqc}) \\
 Estrada & Estradas de terra ou asfalto & +5cm na Corrida (total 35cm) se todo o movimento for na estrada \\
 Obstáculo Linear & Cercas, muros baixos & Perde 5cm de movimento para atravessar \\
 Intransponível & Rios fundos, penhascos, campos alagados & Não pode entrar \\
@@ -65,7 +66,7 @@ Bosques são Terreno Difícil e dão Cobertura Leve. Eles não bloqueiam totalme
 \section{Tabela de Cobertura}
 \label{sec:cobertura}
 
-O terreno também protege contra balas, penalizando o Teste de Acerto do atacante (Parte~\ref{part:combate}). Um alvo está em cobertura se a maioria das suas miniaturas estiver dentro do terreno ou parcialmente escondida atrás dele, do ponto de vista do atirador.
+O terreno também protege contra balas, penalizando o Teste de Acerto do atacante (Parte~\ref{part:combate}). Um alvo está em cobertura se a maioria das suas miniaturas estiver dentro do terreno ou parcialmente escondida atrás dele, do ponto de vista do atirador. Muros e cercas protegem quem está a até 5cm deles, do lado oposto ao atirador.
 
 \begin{center}
 \begin{tabular}{p{3.6cm}p{3cm}p{8cm}}
@@ -74,7 +75,7 @@ Tipo de Cobertura & Modificador & Exemplos \\
 \midrule
 Campo Aberto & 0 & Rua, gramado, estrada \\
 Cobertura Leve & -1 no Acerto & Cercas de madeira, arbustos, bosques, cratera rasa \\
-Cobertura Pesada & -2 no Acerto & Muros de pedra, ruínas, sacos de areia, dentro de edifícios \\
+Cobertura Pesada & -2 no Acerto & Muros de pedra, ruínas, trincheiras, sacos de areia, dentro de edifícios \\
 Bunker / Fortificação & -3 no Acerto & Casamatas de concreto reforçado \\
 \bottomrule
 \end{tabular}

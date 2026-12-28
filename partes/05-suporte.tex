@@ -1,4 +1,5 @@
 % !TEX root = ../main.tex
+\clearpage
 \part{Armas de Suporte e Táticas Avançadas}
 \label{part:suporte}
 
@@ -9,7 +10,7 @@ Rifles e metralhadoras vencem guerras de atrito, mas são os especialistas que d
 
 \begin{center}
 \small
-\begin{tabular}{p{3.3cm}p{1.2cm}p{2.2cm}p{1.2cm}p{6.4cm}}
+\begin{tabular}{p{3.3cm}p{1.2cm}p{2.2cm}p{1.2cm}p{6.1cm}}
 \toprule
 Arma & Dados & Alcance & Stress & Regras \\
 \midrule
@@ -57,13 +58,15 @@ O Perfil Explosivo é mais letal e mais aleatório que o tiro de fuzil. Ele repr
 
 Muitas armas são operadas por equipes de 2 ou 3 homens: o Operador (quem dispara) e os Assistentes (Municiador, Observador, Carregador). Esta regra vale para LMG, BAR, Bazooka, HMG, Sniper e Morteiros.
 
+\textbf{Morte do Operador}: se o Operador morre (pelo Tiro Selecionado de um Sniper, por exemplo), um Assistente assume a arma. Se ele era o último Assistente, a equipe passa à Operação Solo.
+
 Quando todos os Assistentes de uma arma forem removidos, restando só o Operador, aplique a \textbf{Operação Solo} enquanto a equipe estiver incompleta:
 
 \begin{itemize}[leftmargin=1.2cm]
   \item \textbf{A arma nunca para de atirar} por falta de tripulação.
   \item \textbf{-1 permanente} no Teste de Acerto dessa arma (empilha com as outras penalidades).
   \item \textbf{Sem Avançar}: a arma não pode mais mover e atirar no mesmo turno. Numa Unidade de Suporte, isso significa que a unidade não recebe Avançar. Num esquadrão, o esquadrão ainda pode Avançar, mas essa arma não atira quando ele o faz. Armas Pesadas já seguiam essa restrição.
-  \item \textbf{Habilidades do Assistente} (o rerrolamento do Observador do Sniper, por exemplo) deixam de funcionar.
+  \item \textbf{Habilidades do Assistente} (rolar de novo o dado do Observador do Sniper, por exemplo) deixam de funcionar.
 \end{itemize}
 
 \begin{nota}
@@ -71,6 +74,7 @@ Escolher como baixa um Assistente em vez de um Fuzileiro é decisão do defensor
 \end{nota}
 
 \section{Unidades de Suporte}
+\label{sec:unidades-suporte}
 
 Unidades de Suporte não têm líder próprio. Para se ativar, precisam de 1 PC de um Oficial dentro do Raio de Comando, ou agem de forma Autônoma (Parte~\ref{part:comando}).
 
@@ -97,7 +101,7 @@ Equipe de 2 homens: o Atirador (fuzil de precisão) e o Observador. Alcance de 1
 \textbf{O Observador}: enquanto o Observador estiver vivo e a até 2,5cm do Atirador, a equipe pode rolar de novo 1 dado de Acerto que falhou, uma vez por turno.
 
 \begin{nota}
-Um Sniper com Observador mirando um Sargento em Cobertura Pesada precisa de 5+2 = 7: um 6 natural confirmado com 4+, com direito ao rerrolamento. É difícil por design. O valor do Sniper está em escolher o alvo certo, não em acertar sempre.
+Um Sniper com Observador mirando um Sargento em Cobertura Pesada precisa de 5+2 = 7: um 6 natural confirmado com 4+, com direito a rolar de novo. É difícil por design. O valor do Sniper está em escolher o alvo certo, não em acertar sempre.
 \end{nota}
 
 \subsection{Morteiros}
@@ -167,6 +171,8 @@ Esquadrões treinados coordenam suas ações para que uma parte dê cobertura en
   \item A Manobra atira, como em Avançar (-1, exceto SMG).
 \end{enumerate}
 
+\textbf{Ordem e Stress}: Fogo e Movimento conta como Avançar e faz o Teste de Ordem. Se os dois elementos atiram no mesmo alvo, contam como um só ataque para o Stress.
+
 \textbf{A Regra do Elástico}: no fim da ativação, a miniatura mais avançada da Base de Fogo e a mais recuada da Manobra não podem estar a mais de 15cm uma da outra. Cada elemento deve manter sua própria coesão.
 
 \begin{nota}
@@ -203,6 +209,16 @@ Uma miniatura a até 2,5cm de uma abertura (porta, janela) ou de uma esquina de 
 \begin{diagrama}{Ocupação Parcial e Aresta de Disparo num mesmo edifício.}
 \input{figuras/edificio}
 \end{diagrama}
+
+\subsection{Assalto a Edifício}
+\label{sec:assalto-edificio}
+
+Uma unidade carrega contra um edifício entrando por uma porta ou janela, ao custo normal de 5cm. Todos os homens dos dois lados naquele andar lutam, mesmo sem contato de base.
+
+\begin{itemize}[leftmargin=1.2cm]
+  \item \textbf{Se o defensor perde}, sai pela abertura mais distante do vencedor e completa o recuo do lado de fora. Se não houver outra abertura, não pode recuar e é destruído.
+  \item \textbf{Se o atacante perde ou empata}, recua para fora por onde entrou.
+\end{itemize}
 
 \subsection{Ponto Cego}
 

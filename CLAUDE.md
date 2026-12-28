@@ -64,6 +64,7 @@ Cada cenário também deve gerar 1 cartão de referência correspondente (A6), n
 - **Esquadrão de Infantaria sempre ocupa exatamente 10 espaços de dado**, nunca mais, nunca menos. O número de homens varia conforme o equipamento escolhido, mas o total de slots é sempre 10.
 - **Sistema de Stress usa um único dado d6 vermelho por unidade** (Nível de Stress de 1 a 6), não marcadores empilhados. Veteranos ignoram o 1º nível de Stress recebido por turno.
 - **Sequência de Disparo**: Passo A (Acerto, base 4+) seguido do Passo B (Dano, TN por qualidade de tropa) seguido do Passo C (Stress). Bazooka contra infantaria e Granadas usam um perfil simplificado à parte (1D6 acerto + 1D6 dano), documentado na Parte V do livro principal.
+- **O jogo não usa pontos.** O tamanho da força vem da Estrutura de Força escolhida (Seção e Pelotão com Tenente, Pelotão Reforçado com Capitão), com Escolhas de Apoio. Cenários desequilibrados dão Reforços (cada um é 1 Escolha de Apoio a mais), nunca pontos ou porcentagens.
 - **Perda do Assistente** (regra geral para LMG, Bazooka, HMG, Sniper, Morteiros): a arma nunca para de atirar, mas sofre -1 permanente no Acerto e perde o direito de usar a ordem Avançar.
 
 ## Processo de trabalho

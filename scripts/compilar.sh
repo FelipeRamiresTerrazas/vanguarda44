@@ -6,7 +6,8 @@ cd "$(dirname "$0")/.."
 RAIZ="$(pwd)"
 latex() { pdflatex -interaction=nonstopmode -halt-on-error "$@" > /dev/null; }
 
-latex main.tex && latex main.tex
+# 3 passadas: so na terceira o Sumario sai com as paginas certas
+latex main.tex && latex main.tex && latex main.tex
 latex -jobname=Vanguarda_44_Guia_Rapido -output-directory=guia-rapido guia-rapido/main.tex
 latex -jobname=Vanguarda_44_Guia_Rapido -output-directory=guia-rapido guia-rapido/main.tex
 latex -jobname=Vanguarda_44_Cartoes_Referencia -output-directory=cartoes cartoes/main.tex

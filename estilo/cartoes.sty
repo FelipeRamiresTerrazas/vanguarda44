@@ -26,6 +26,9 @@
 \newlength{\cardh}\setlength{\cardh}{148mm}
 \newlength{\cardpad}\setlength{\cardpad}{3.2mm}
 
+% Corpo do texto dos cartoes. Cada documento pode redefinir com \renewcommand.
+\newcommand{\cartafonte}{\fontsize{7.1}{8.2}\selectfont}
+
 % Caixa visual de um cartao: borda vinho, barra de titulo vinho, fundo papel
 \newtcolorbox{cartaobox}[1]{
   enhanced,
@@ -41,9 +44,10 @@
   coltitle=papel,
   colbacktitle=vinho,
   title={#1},
-  fontupper=\fontsize{7.1}{8.2}\selectfont,
+  fontupper=\cartafonte,
   boxsep=0pt,
   top=1.6mm,
+  toptitle=0.9mm,bottomtitle=0.9mm,
 }
 
 % Uma celula de cartao posicionada na folha.
@@ -55,6 +59,7 @@
 \newcommand{\cardcell}[5]{%
   \node[anchor=north west,inner sep=0pt] at (#1,#2) {%
     \begin{minipage}[t][\cardh][t]{\cardw}
+      \vspace*{\cardpad}%
       \centering
       \begin{cartaobox}{#3.\ #4}
       #5

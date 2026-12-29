@@ -1,0 +1,16 @@
+% Romper a Linha
+\begin{scope}[mapa]
+\mesaMapa
+\fill[zonaA] (0,0) rectangle (183,20);
+\fill[zonaD] (0,82) rectangle (183,122);
+\foreach \a/\b in {0/30,42/80,92/130,142/183} \draw[muro] (\a,61) -- (\b,61);
+\foreach \x in {36,86,136} \draw[movimento,vinho,line width=1.2pt] (\x,48) -- (\x,76);
+\bosqueMapa{40}{94}{12}\bosqueMapa{61}{34}{12}
+\casaMapa{110}{92}{15}{10}\casaMapa{150}{34}{15}{10}
+\cercaMapa{(150,80)}{(166,80)}\muroMapa{(98,38)}{(114,38)}
+\node[letreiro] at (91.5,9) {\textbf{Atacante}: até 20cm da borda};
+\node[letreiro] at (91.5,110) {\textbf{Defensor}: até 40cm da borda};
+\node[letreiro,fill=vinho,text=white,draw=vinho] at (91.5,121) {Borda de saída do Atacante};
+\draw[cota] (80,55) -- (92,55); \node[numcota] at (102,55) {12cm};
+\molduraMapa
+\end{scope}

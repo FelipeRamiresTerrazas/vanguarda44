@@ -10,13 +10,14 @@
 \foreach \p in {(12.9,2.9),(12.95,1.95),(13.4,2.45)} \node[ini] at \p {};
 \node[rot,anchor=north] at (12.9,1.4) {\textbf{Alvo}};
 \node[draw=vinho,line width=1pt,fill=papel,minimum size=3.5mm,inner sep=0pt] (mk) at (11.6,3.25) {\tiny\bfseries\color{vinho}1};
-\node[rot,anchor=south] at (11.6,3.55) {Marcador de Mira};
+\node[rot,anchor=north west,align=left] (mm) at (9.45,2.6) {Marcador\\de Mira};
+\draw[cinzachumbo] (mk) -- (mm.north east);
 \node[sgt] (ob) at (9.8,5.3) {};
 \node[fuz] at (9.2,5.45) {};
-\node[rot,anchor=west] at (10.3,5.25) {Observador (unidade amiga)};
+\node[rot,anchor=east] at (8.85,5.45) {Observador (unidade amiga)};
 \draw[visao] (ob) -- (t);
 \draw[bloqueada] (m) -- (5.75,2.6);
-\node[rot,anchor=north,text width=3.0cm] at (3.7,2.4) {\raggedright O morteiro não vê o alvo};
+\node[rot,anchor=south] at (3.75,2.75) {O morteiro não vê o alvo};
 \draw[laranja,line width=1.1pt,dashed,-{Latex[length=2.4mm]}] (m) .. controls (4.6,8.6) and (9.8,8.6) .. ($(t)+(-0.2,0.25)$);
 \node[rot,anchor=south] at (7.0,6.55) {\textbf{Tiro Indireto}, com Ajuste de Mira: 1º tiro 6, 2º tiro 5+, depois 4+};
 \draw[medida] (1.4,-0.35) -- (12.4,-0.35) node[midway,below=1pt,rot,draw=laranja,text=laranja!70!black] {55cm: entre 30cm e 60cm};

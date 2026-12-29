@@ -1,0 +1,14 @@
+% Batalha de Encontro
+\begin{scope}[mapa]
+\mesaMapa
+\fill[zonaA] (0,0) rectangle (183,30);
+\fill[zonaD] (0,92) rectangle (183,122);
+\bosqueMapa{34}{40}{13}\bosqueMapa{148}{84}{13}\bosqueMapa{92}{61}{12}
+\casaMapa{62}{80}{15}{10}\casaMapa{121}{42}{15}{10}
+\muroMapa{(22,72)}{(40,72)}\muroMapa{(143,50)}{(161,50)}
+\cercaMapa{(82,34)}{(100,34)}
+\node[letreiro] at (91.5,12) {\textbf{Zona de um lado}: até 30cm da borda};
+\node[letreiro] at (91.5,110) {\textbf{Zona do outro lado}: até 30cm da borda};
+\draw[cota] (174,30) -- (174,92) node[midway,numcota] {62cm};
+\molduraMapa
+\end{scope}

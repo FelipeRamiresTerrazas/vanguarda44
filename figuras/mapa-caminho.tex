@@ -1,0 +1,29 @@
+% O Caminho Seguro. As medidas sao as mesmas do simulador (simulador/cenarios.py)
+\begin{scope}[mapa,x=0.6mm,y=0.6mm]
+\mesaMapa
+\fill[zonaA] (0,0) rectangle (183,30);
+\begin{scope}\clip (0,0) rectangle (183,122);
+\draw[zonaD,draw=inimigo,densely dashed,draw opacity=1,rounded corners=12mm] (64,66.5) rectangle (119,116.5);\end{scope}
+\bosqueMapa{61.5}{28}{9}\bosqueMapa{121.5}{28}{9}
+\crateraMapa{91.5}{30}\crateraMapa{76.5}{47.5}\crateraMapa{111.5}{47.5}\crateraMapa{91.5}{62.5}\crateraMapa{106.5}{78}
+\foreach \x in {61.5,91.5} {\draw[fill=vinho!18,draw=vinho,line width=0.6pt] ({\x-7.5},40) rectangle ({\x+7.5},55);
+  \foreach \a/\b in {-4/-4,4/-4,-4/4,4/4,0/0} \fill[vinho] ({\x+\a},{47.5+\b}) circle (0.9);}
+\foreach \y in {40,55,70} \draw[arame] (0,\y) -- (183,\y);
+\draw[fill=mostarda!60!cinzachumbo!60,draw=cinzachumbo] (64,82.5) rectangle (79,87.5);
+\draw[predio,fill=cinzachumbo!55] (84,86.5) rectangle (99,96.5);
+\draw[papel,line width=2pt] (86.5,86.5) -- (96.5,86.5);
+\draw[papel,line width=2pt] (89.7,96.5) -- (93.3,96.5);
+\node[objetivo,minimum size=3mm] at (91.5,91.5) {};
+\node[letreiro] at (91.5,9) {\textbf{Atacante}: até 30cm da borda};
+\node[letreiro] (bk) at (146,100) {\textbf{Bunker}: fenda na frente,\\porta atrás};
+\draw[cinzachumbo] (bk.west) -- (99,93);
+\node[letreiro] (tr) at (32,100) {\textbf{Trincheira}\\15cm x 5cm};
+\draw[cinzachumbo] (tr.south) -- (64,85);
+\node[letreiro] at (24,47.5) {\textbf{Campos minados}};
+\draw[cinzachumbo] (40,47.5) -- (54,47.5);
+\node[letreiro] at (146,62.5) {\textbf{Arame farpado}, 3 linhas};
+\node[letreiro] at (91.5,114.5) {\textbf{Defensor}: no Bunker e a até 20cm dele};
+\foreach \a/\b in {0/40,40/55,55/70} \draw[cota] (176,\a) -- (176,\b);
+\node[numcota] at (176,20) {40}; \node[numcota] at (176,47.5) {15}; \node[numcota] at (176,62.5) {15};
+\molduraMapa
+\end{scope}

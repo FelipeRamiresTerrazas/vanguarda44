@@ -1,0 +1,19 @@
+% Retirada
+\begin{scope}[mapa]
+\mesaMapa
+\fill[mostarda!30!papel] (0,56) rectangle (183,66);
+\draw[cinzachumbo!50,dashed] (0,61) -- (183,61);
+\fill[zonaA] (0,0) rectangle (20,122);
+\fill[zonaD] (61.5,0) rectangle (91.5,122);
+\bosqueMapa{42}{96}{12}\bosqueMapa{112}{28}{13}\bosqueMapa{146}{94}{12}
+\casaMapa{76}{78}{15}{10}\casaMapa{128}{76}{15}{10}
+\muroMapa{(68,48)}{(86,48)}\cercaMapa{(150,44)}{(150,28)}\cercaMapa{(40,22)}{(40,38)}
+\node[letreiro,rotate=90] at (10,61) {\textbf{Atacante}: até 20cm da borda};
+\node[letreiro] at (76.5,14) {\textbf{Defensor}};
+\draw[cota] (61.5,106) -- (91.5,106) node[midway,numcota] {30cm};
+\draw[cinzachumbo,densely dotted,line width=0.8pt] (91.5,0) -- (91.5,122);
+\node[letreiro] at (111,114) {Centro da mesa};
+\draw[movimento,vinho,line width=1.2pt] (100,61) -- (165,61);
+\node[letreiro,fill=vinho,text=white,draw=vinho,rotate=90] at (180,61) {Borda de retirada};
+\molduraMapa
+\end{scope}

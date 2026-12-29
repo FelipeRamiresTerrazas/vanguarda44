@@ -174,7 +174,7 @@ def defesa(jogo, F):
     """Defesa de Posição (Livro de Regras)."""
     o = (91.5, 91.5)
     jogo.objs = [o]
-    jogo.maxturn = 7
+    jogo.maxturn = 7 if any(u.cap for u in F[1]) else 6
     jogo.maioria = True
     jogo.ter = [
         Ter("bld", *o, 10),
@@ -199,7 +199,7 @@ def defesa(jogo, F):
     jogo.goal = lambda jogo, u: (
         o
         if u.type == "squad"
-        and (u.side == 0 or math.hypot(u.pos[0] - o[0], u.pos[1] - o[1]) > 30 or jogo.turn >= 6)
+        and (u.side == 0 or math.hypot(u.pos[0] - o[0], u.pos[1] - o[1]) > 30 or jogo.turn >= jogo.maxturn - 1)
         else None
     )
     jogo.finish = lambda jogo: setattr(jogo, "over", 0 if jogo.control(o) == 0 else 1)
@@ -245,23 +245,35 @@ def retirada(jogo, F):
     jogo.finish = fin
 
 
+# Bosques e crateras do mapa do Caminho Seguro: tipo, x, y e raio
+CAMINHO = [
+    ("wood", 61.5, 28, 9),
+    ("wood", 121.5, 28, 9),
+    ("crater", 91.5, 30, 7.5),
+    ("crater", 76.5, 47.5, 7.5),
+    ("crater", 111.5, 47.5, 7.5),
+    ("crater", 91.5, 62.5, 7.5),
+    ("crater", 106.5, 78, 7.5),
+]
+
+
 def caminho(jogo, F):
     """O Caminho Seguro (Livro de Regras)."""
     o = (91.5, 91.5)
     jogo.objs = [o]
-    jogo.maxturn = 8
+    jogo.maxturn = 9
     jogo.maioria = True
-    jogo.ter = [Ter("bunker", *o, 8), Ter("trench", 70, 85, 8)]
-    scatter(jogo, [("wood", 10), ("fence", 8)], y1=40)
+    jogo.ter = [Ter("bunker", *o, 8), Ter("trench", 71.5, 85, 8)]
+    jogo.ter += [Ter(*t) for t in CAMINHO]
     jogo.barr = [(40, 0, 183, "wire"), (55, 0, 183, "wire"), (70, 0, 183, "wire")]
-    jogo.mines = [Ter("mine", 91.5, 62, 7.5), Ter("mine", 70, 62, 7.5)]
+    jogo.mines = [Ter("mine", 91.5, 47.5, 7.5), Ter("mine", 61.5, 47.5, 7.5)]
     sq = [u for u in F[1] if u.type == "squad"]
     hq = [u for u in F[1] if u.type == "hq"][0]
     sq[0].pos = (91.5, 90)
-    sq[1].pos = (70, 85)
+    sq[1].pos = (71.5, 85)
     hq.pos = (91.5, 108)
     jogo.units += F[1]
-    deploy(jogo, F[0], 2, 20, 60, 125)
+    deploy(jogo, F[0], 2, 30, 60, 125)
     jogo.goal = lambda jogo, u: (
         (o[0] + (18 if u.pos[1] < 80 else 0), o[1] - 10) if u.side == 0 and u.type == "squad" else None
     )
@@ -286,7 +298,7 @@ def caminho(jogo, F):
                     return
 
     jogo.post = post
-    jogo.finish = lambda jogo: setattr(jogo, "over", 0 if jogo.over == 0 or jogo.control(o) == 0 else 1)
+    jogo.finish = lambda jogo: setattr(jogo, "over", 0 if jogo.over == 0 or jogo.control(o, 1) == 0 else 1)
 
 
 def omaha(jogo, F):

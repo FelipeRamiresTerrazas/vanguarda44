@@ -63,7 +63,7 @@ O Perfil Explosivo é mais letal e mais aleatório que o tiro de fuzil. Ele repr
 
 Muitas armas são operadas por equipes de 2 ou 3 homens: o Operador (quem dispara) e os Assistentes (Municiador, Observador, Carregador). Esta regra vale para LMG, BAR, Bazooka, HMG, Sniper e Morteiros.
 
-\textbf{Morte do Operador}: se o Operador morre (pelo Tiro Selecionado de um Sniper, por exemplo), um Assistente assume a arma. Se ele era o último Assistente, a equipe passa à Operação Solo.
+\textbf{Morte do Operador}: se o Operador morre (pelo Tiro Selecionado de um Sniper, por exemplo), um Assistente assume a arma. Se ele era o último Assistente, a equipe passa à Operação Solo. Outros homens do esquadrão não assumem: se todos da equipe morrem, a arma está perdida.
 
 Quando todos os Assistentes de uma arma forem removidos, restando só o Operador, aplique a \textbf{Operação Solo} enquanto a equipe estiver incompleta:
 
@@ -75,7 +75,7 @@ Quando todos os Assistentes de uma arma forem removidos, restando só o Operador
 \end{itemize}
 
 \begin{nota}
-Escolher como baixa um Assistente em vez de um Fuzileiro é decisão do defensor. Proteger a tripulação custa homens; protegê-los custa eficiência da arma.
+Escolher como baixa um Assistente em vez de um Fuzileiro é decisão do defensor. Poupar a tripulação custa Fuzileiros. Poupar os Fuzileiros custa a eficiência da arma.
 \end{nota}
 
 \section{Unidades de Suporte}
@@ -106,7 +106,7 @@ Equipe de 2 homens: o Atirador (fuzil de precisão) e o Observador. Alcance de 1
 \textbf{O Observador}: enquanto o Observador estiver vivo e a até 2,5cm do Atirador, a equipe pode rolar de novo 1 dado de Acerto que falhou, uma vez por turno.
 
 \begin{nota}
-Um Sniper com Observador mirando um Sargento em Cobertura Pesada precisa de 5+2 = 7: um 6 natural confirmado com 4+, com direito a rolar de novo. É difícil por design. O valor do Sniper está em escolher o alvo certo, não em acertar sempre.
+Um Sniper com Observador mirando um Sargento em Cobertura Pesada precisa de 5+2 = 7: um 6 natural confirmado com 4+, com direito a rolar de novo. É difícil de propósito. O valor do Sniper está em escolher o alvo certo, não em acertar sempre.
 \end{nota}
 
 \subsection{Morteiros}
@@ -128,7 +128,7 @@ Morteiros disparam em arco alto e atingem inimigos escondidos atrás de prédios
   \item \textbf{3º disparo em diante}: precisa de 4+.
 \end{itemize}
 
-Se o alvo se mover, ou se o morteiro atirar em outro alvo, o marcador sai e o ajuste recomeça. Morteiros não sofrem modificadores de cobertura, Abaixar ou Longa Distância.
+Se o alvo se mover, ou se o morteiro atirar em outro alvo, o marcador sai e o ajuste recomeça. Morteiros não sofrem modificadores de cobertura, Abaixar ou Longa Distância. Por isso atiram mesmo com Stress Nível 3 a 5, só com o -1 no Acerto.
 
 \textbf{Dano}: se acertar, o alvo sofre o número de acertos da tabela (1D3 para o Leve, 1D6 para o Pesado). Esses acertos vão direto ao Passo B, ignorando a cobertura.
 
@@ -137,13 +137,13 @@ Se o alvo se mover, ou se o morteiro atirar em outro alvo, o marcador sai e o aj
 \toprule
 Tipo & Tripulação & Alcance & Movimento \\
 \midrule
-Morteiro Leve & 2 homens & 30cm a 60cm & Pode Avançar e atirar; o primeiro disparo após mover sofre -1 \\
+Morteiro Leve & 2 homens & 30cm a 60cm & Pode Avançar e atirar, com o -1 normal. O ajuste não se perde \\
 Morteiro Pesado & 3 homens & a partir de 50cm & Pesado: se mover, não atira \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\textbf{Fumaça}: uma vez por partida, um morteiro pode disparar fumaça em vez de explosivos. Escolha um ponto na mesa que alguma unidade amiga veja e role 1D6, sem Ajuste de Mira. Com 4+, coloque um marcador de fumaça de 10cm de diâmetro: nenhuma Linha de Visão passa por ele até o fim do turno seguinte. Se errar, o disparo se perde, mas a fumaça não: o morteiro pode tentar de novo em outro turno.
+\textbf{Fumaça}: uma vez por partida, um morteiro pode disparar fumaça em vez de explosivos. Escolha um ponto na mesa que alguma unidade amiga veja e role 1D6, sem Ajuste de Mira nem modificadores. Com 4+, coloque um marcador de fumaça de 10cm de diâmetro: nenhuma Linha de Visão passa por ele, entra nele ou sai dele até o fim do turno seguinte. Se errar, o disparo se perde, mas a fumaça não: o morteiro pode tentar de novo em outro turno.
 
 \section{Fogo Dividido}
 \label{sec:fogo-dividido}
@@ -176,11 +176,9 @@ Esquadrões treinados coordenam suas ações para que uma parte dê cobertura en
 
 \textbf{Ordem e Stress}: Fogo e Movimento conta como Avançar e faz o Teste de Ordem. Se os dois elementos atiram no mesmo alvo, contam como um só ataque para o Stress.
 
-\textbf{A Regra do Elástico}: no fim da ativação, a miniatura mais avançada da Base de Fogo e a mais recuada da Manobra não podem estar a mais de 15cm uma da outra. Cada elemento deve manter sua própria coesão.
+\textbf{A Regra do Elástico}: no fim da ativação, a miniatura mais avançada da Base de Fogo e a mais recuada da Manobra precisam estar a até 15cm uma da outra. Cada elemento mantém sua própria Coesão. Na próxima vez que o esquadrão se mover, os dois se juntam de novo.
 
-\begin{nota}
-Se o esquadrão terminar mais espalhado do que isso, ele perde a comunicação: sobe 1 nível de Stress, e na sua próxima ativação precisa usar Avançar ou Correr para voltar à Coesão normal.
-\end{nota}
+Se baixas durante a ativação deixarem os dois mais longe do que isso, o esquadrão perde a comunicação: sobe 1 nível de Stress, e na próxima ativação precisa usar Avançar ou Correr para voltar à Coesão normal.
 
 \begin{diagrama}{Fogo e Movimento: a Base de Fogo atira parada, a Manobra avança, e as duas partes terminam a até 15cm.}
 \input{figuras/fogo-movimento}
@@ -190,7 +188,7 @@ Se o esquadrão terminar mais espalhado do que isso, ele perde a comunicação: 
 
 Granadas desalojam inimigos entrincheirados, combinando dano de área com forte supressão.
 
-\textbf{Uso}: 1 miniatura por esquadrão pode lançar uma granada por ativação, no lugar do seu tiro. Alcance de 15cm. Só pode ser lançada contra inimigos em Cobertura Pesada (edifícios, muros, trincheiras) ou num Bunker.
+\textbf{Uso}: 1 miniatura por esquadrão pode lançar uma granada por ativação, no lugar do seu tiro. Alcance de 15cm. Só pode ser lançada contra inimigos em Cobertura Pesada (edifícios, muros, trincheiras) ou num Bunker, com Atirar, Avançar ou um disparo de Emboscada.
 
 \textbf{Resolução}: use o Perfil Explosivo da Bazooka (1D6 para acertar com 4+, ignorando cobertura; 1D6 de dano). Se acertar, o alvo sobe 1D3 níveis de Stress (role 1D6: 1 ou 2 sobe 1, 3 ou 4 sobe 2, 5 ou 6 sobe 3), mesmo sem baixas.
 
@@ -209,6 +207,10 @@ Um esquadrão pode estar dividido entre o interior e o exterior de um edifício.
 
 Uma miniatura a até 2,5cm de uma abertura (porta, janela) ou de uma esquina de parede tem Linha de Visão através dela. Meça a visão e o alcance a partir da abertura ou da esquina.
 
+\textbf{Quantos atiram}: por uma porta ou janela atiram até 4 homens da unidade em cada disparo. Se ela tem visão do alvo por duas aberturas, são 4 por cada uma.
+
+\textbf{Quem atira de fora}: se você vê uma porta ou janela do andar em que o inimigo está, pode atirar na unidade inteira, em Cobertura Pesada, mesmo que nenhum homem esteja junto à abertura. A mesma visão serve para declarar uma carga.
+
 \begin{diagrama}{Ocupação Parcial e Aresta de Disparo num mesmo edifício.}
 \input{figuras/edificio}
 \end{diagrama}
@@ -216,12 +218,14 @@ Uma miniatura a até 2,5cm de uma abertura (porta, janela) ou de uma esquina de 
 \subsection{Assalto a Edifício}
 \label{sec:assalto-edificio}
 
-Uma unidade carrega contra um edifício entrando por uma porta ou janela, ao custo normal de 5cm. Todos os homens dos dois lados naquele andar lutam, mesmo sem contato de base.
+Uma unidade carrega contra um edifício entrando por uma porta ou janela, ao custo normal de 5cm. A carga contra um andar é \textbf{contra todas as unidades inimigas nele}. Cada uma que não estiver Abaixada pode fazer Fogo de Reação, e todos os homens dos dois lados naquele andar lutam, mesmo sem contato de base. Some as baixas de cada lado. O dono reparte as dele entre as suas unidades, e o resultado vale para todas elas.
 
 \begin{itemize}[leftmargin=1.2cm]
   \item \textbf{Se o defensor perde}, sai pela abertura mais distante do vencedor e completa o recuo do lado de fora. Se não houver outra abertura, não pode recuar e é destruído.
   \item \textbf{Se o atacante perde ou empata}, recua para fora por onde entrou.
 \end{itemize}
+
+\textbf{Outro andar}: quem já está dentro pode carregar contra o andar vizinho pela escada, ao custo de 5cm, sem precisar ver o alvo. A escada é a única entrada e a única saída de um andar de cima: ninguém entra nem sai pelas janelas dele. Quem perde lá em cima para um inimigo que veio pela escada não pode recuar.
 
 \subsection{Ponto Cego}
 

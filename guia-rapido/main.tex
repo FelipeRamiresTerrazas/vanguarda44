@@ -61,15 +61,15 @@ Capitão & Laranja & 3 \\
 
 PC são gerados no início do turno e perdidos no fim. O PC do Sargento só serve ao seu esquadrão, para ordens especiais como Fogo Dividido. O PC do Oficial serve a qualquer unidade no seu raio.
 
-Quando ativada, a unidade escolhe uma de seis ordens, na sequência das faces do dado (1 a 6): \textbf{Avançar} (move 15cm e atira com -1), \textbf{Correr} (move o dobro, não atira, e é como se entra em corpo a corpo), \textbf{Atirar} (parada, sem penalidade), \textbf{Reagrupar} (só com Stress: reduz o Nível em 1D6), \textbf{Emboscada} (espera e atira, com +1, num inimigo visível que acabou de se mover ou que vai atirar) ou \textbf{Abaixar} (se joga no chão: -1 para quem atirar nela).
+Quando ativada, a unidade escolhe uma de seis ordens, na sequência das faces do dado (1 a 6): \textbf{Avançar} (move 15cm e atira com -1), \textbf{Correr} (move o dobro, não atira, e é como se entra em corpo a corpo), \textbf{Atirar} (parada, sem penalidade), \textbf{Reagrupar} (só com Stress: reduz o Nível em 1D6), \textbf{Emboscada} (espera e atira, com +1, num inimigo visível que acabou de se mover ou que vai atirar; um disparo de reação nunca provoca outro) ou \textbf{Abaixar} (se joga no chão: -1 para quem atirar nela).
 
-Para executar a ordem, role 1D6 no \textbf{Teste de Ordem}: 4+ para tropas Inexperientes, 3+ para Regulares e 2+ para Veteranas. Reagrupar e Abaixar passam sem teste. Se falhar, a unidade fica Abaixada e não age mais neste turno. No fim do turno todos os dados voltam ao saco, e quem está Abaixado ou em Emboscada fica com um marcador. Se uma unidade for destruída, ou disparar uma Emboscada mantida, antes de ser ativada no turno, retire do saco 1 dado da cor dela.
+Para executar a ordem, role 1D6 no \textbf{Teste de Ordem}: 4+ para tropas Inexperientes, 3+ para Regulares e 2+ para Veteranas. Reagrupar e Abaixar passam sem teste. Se falhar, a unidade fica Abaixada e não age mais neste turno. No fim do turno todos os dados voltam ao saco, e quem está Abaixado ou em Emboscada fica com um marcador. Se uma unidade for destruída, ou disparar uma Emboscada mantida, antes de ser ativada no turno, retire do saco 1 dado da cor dela. Um esquadrão cujo Sargento morreu testa com -1.
 
 \section{Movimento e Terreno}
 
 A infantaria move 15cm com Avançar e 30cm com Correr. Ao fim do movimento, cada miniatura precisa estar a até 2,5cm de outra da mesma unidade (Coesão).
 
-Em Terreno Difícil (bosques, lama, escombros), a infantaria não pode Correr (uma carga pode cruzá-lo com no máximo 15cm, menos arame farpado). Estradas dão +5cm na corrida, mas quem está nelas nunca conta como em cobertura. Cercas e muros baixos custam 5cm para atravessar e protegem quem está a até 5cm deles, do lado oposto ao atirador. Bosques dão Cobertura Leve, e mais de 10cm de bosque bloqueia a visão. Entrar ou sair de uma casa por porta ou janela custa 5cm, e dentro dela a cobertura é Pesada.
+Em Terreno Difícil (bosques, lama, escombros), a infantaria não pode Correr (uma carga pode cruzá-lo com no máximo 15cm, menos arame farpado). Estradas dão +5cm na corrida, mas quem está nelas nunca conta como em cobertura. Cercas (Cobertura Leve) e muros de pedra (Pesada) custam 5cm para atravessar e protegem quem está a até 5cm deles, do lado oposto ao atirador. Bosques dão Cobertura Leve, e mais de 10cm de bosque bloqueia a visão. Entrar ou sair de uma casa por porta ou janela custa 5cm, e dentro dela a cobertura é Pesada. Por uma porta ou janela atiram até 4 homens da unidade.
 
 \section{Disparo}
 
@@ -106,7 +106,7 @@ No \textbf{Passo C}, cada sucesso remove 1 miniatura. Se houve ao menos 1 acerto
 
 \section{Corpo a Corpo}
 
-Para atacar corpo a corpo, use Correr e mova até o contato. O alvo, se não estiver Abaixado, pode fazer Fogo de Reação antes, com -1. Depois, os dois lados rolam 1D6 por miniatura (2 dados para quem tem SMG), ao mesmo tempo, contra o número de Dano do inimigo. Quem causar mais baixas vence. O perdedor recua 10cm e sobe 2 níveis de Stress; se perdeu por 3 ou mais, é destruído. No empate, os dois sobem 1 nível e o atacante recua 5cm. Se só um lado ainda tem homens de pé, ele vence, seja qual for a conta, e não recua.
+Para atacar corpo a corpo, use Correr e mova até o contato. O alvo, se não estiver Abaixado, pode fazer Fogo de Reação antes, com -1: atira quem vê o caminho da carga, menos Bazooka e granadas. Uma carga contra um edifício é contra todas as unidades inimigas daquele andar. Depois, os dois lados rolam 1D6 por miniatura (2 dados para quem tem SMG), ao mesmo tempo, contra o número de Dano do inimigo. Quem causar mais baixas vence. O perdedor recua 10cm e sobe 2 níveis de Stress; se perdeu por 3 ou mais, é destruído. No empate, os dois sobem 1 nível e o atacante recua 5cm. Se só um lado ainda tem homens de pé, ele vence, seja qual for a conta, e não recua.
 
 Quando a maioria dos que carregam tem SMG, é um \textbf{Assalto}: o Fogo de Reação sofre -2 em vez de -1, e cada SMG deles rola 3 dados.
 
@@ -134,11 +134,11 @@ Para reduzir o Stress, use a ordem Reagrupar: a unidade não move nem atira e re
 
 \section{Controlando um Objetivo}
 
-Você controla um objetivo se tem uma unidade com alguma miniatura a até 7,5cm do marcador e o inimigo não tem nenhuma. Unidades Abaixadas ou com Stress 3 ou mais não contam. Na Captura de Objetivos, uma boa primeira partida, há 3 marcadores na linha central: um no meio da mesa e um a 45cm para cada lado. No fim do turno 6, cada um vale 3 pontos, e cada unidade inimiga destruída vale 1.
+Você controla um objetivo se tem uma unidade com alguma miniatura a até 7,5cm do marcador e o inimigo não tem nenhuma. Unidades Abaixadas ou com Stress 3 ou mais não contam. Na Captura de Objetivos, uma boa primeira partida, há 3 marcadores na linha central: um no meio da mesa e um a 45cm para cada lado. No fim do turno 6, cada um vale 3 pontos, e cada unidade inimiga destruída vale 1. Se todas as unidades de um lado forem destruídas, o outro vence na hora.
 
 \section{Montando seu Esquadrão}
 
-Cada Esquadrão de Infantaria tem exatamente 10 Slots de Dado. Cada arma ou especialista ocupa um número de slots.
+Cada Esquadrão de Infantaria tem exatamente 10 Slots de Dado. Cada arma ou especialista ocupa um número de slots. Cabem no máximo 2 armas de suporte (LMG, BAR ou Bazooka), e só 1 LMG.
 
 \begin{center}
 \footnotesize
@@ -162,7 +162,7 @@ A formação padrão é 1 Sargento com SMG (2), 1 Equipe de LMG com Operador e M
 
 Quantos esquadrões e armas de apoio você leva depende do comandante: uma Seção (Tenente, 2 esquadrões, 1 apoio), um Pelotão (Tenente, 3 esquadrões, 2 apoios) ou um Pelotão Reforçado (Capitão, 5 esquadrões, 4 apoios).
 
-Para a primeira partida, usem estas duas forças prontas, com tropas Regulares:
+Para a primeira partida, usem uma mesa de 183cm x 122cm com 6 a 8 peças de terreno e estas duas forças prontas, com tropas Regulares. Cada lado coloca suas unidades a até 30cm da sua borda longa, uma por vez, alternando:
 
 \begin{itemize}[leftmargin=0.5cm,topsep=3pt,itemsep=2pt]
   \item \textbf{Estados Unidos}: QG com Tenente, Operador de Rádio e Ajudante. 1º Esquadrão com Sargento SMG, BAR com Municiador e 4 Fuzileiros. 2º Esquadrão com Sargento SMG, Médico e 7 Fuzileiros. Apoio: HMG com Equipamento de Rádio.

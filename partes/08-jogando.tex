@@ -15,7 +15,7 @@ Chegou a hora. Suas tropas estão montadas e pintadas, o terreno está pronto e 
   \item \textbf{Montem o terreno}: 6 a 8 peças (Regra~\ref{sec:pecas}) numa mesa de 183cm x 122cm, alternando a colocação entre os jogadores, salvo indicação do cenário.
   \item \textbf{Coloquem os marcadores de objetivo} indicados pelo cenário.
   \item \textbf{Escolham os lados}: cada jogador rola 1D6; quem tirar mais escolhe o lado da mesa (ou o papel de Atacante/Defensor, quando o cenário não define).
-  \item \textbf{Implantem}: o jogador que escolheu o lado coloca a primeira unidade, e os dois alternam, uma unidade por vez, dentro das suas zonas de implantação.
+  \item \textbf{Implantem}: o jogador que escolheu o lado coloca a primeira unidade, e os dois alternam, uma unidade por vez, dentro das suas zonas de implantação. Nos cenários com Atacante e Defensor, o Defensor implanta primeiro, a força inteira, e depois o Atacante.
 \end{enumerate}
 
 \subsection{Que Tamanho Têm as Peças}
@@ -30,15 +30,17 @@ Use o terreno que você tem. Se for montar ou combinar peças, estas medidas fun
 Peça & Tamanho & Combinem antes da partida \\
 \midrule
 Bosque & 20 a 25cm de largura & A beira é a borda da base da peça, não as árvores \\
-Casa pequena & 15cm x 10cm, 1 andar & 1 porta e 2 janelas, em paredes diferentes \\
+Casa pequena & 15cm x 10cm, 1 andar & 1 porta e 2 janelas, em paredes diferentes. Digam quais \\
 Casa grande & 20cm x 15cm, 2 andares & 2 portas opostas e 1 janela por parede em cada andar \\
-Muro ou cerca & Trechos de 15 a 20cm & Qual é alto demais para atirar por cima \\
+Muro ou cerca & Trechos de 15 a 20cm & Qual é alto demais para ver por cima. Os outros são baixos \\
 Cratera & 10 a 15cm de diâmetro & Cobertura Leve para quem está dentro. Não custa movimento \\
-Bunker & 15cm x 10cm & Fenda de tiro na frente e porta atrás \\
+Bunker & 15cm x 10cm & Fenda de tiro na frente, para até 6 homens, e porta atrás \\
 Trincheira & 15cm x 5cm & Cobertura Pesada para quem está dentro \\
 \bottomrule
 \end{tabular}
 \end{center}
+
+Os mapas dos cenários não mostram portas nem janelas. Antes de implantar, combinem em que parede de cada edifício elas ficam.
 
 \section{Modo Rápido}
 \label{sec:modo-rapido}
@@ -46,14 +48,15 @@ Trincheira & 15cm x 5cm & Cobertura Pesada para quem está dentro \\
 Para ensinar o jogo a alguém, ou quando o tempo é curto, usem uma Seção por lado e troquem estas regras. Cada disparo passa a ter uma rolagem só:
 
 \begin{itemize}[leftmargin=1.2cm]
-  \item \textbf{Disparo}: no lugar da Sequência de Disparo, cada miniatura que pode atirar rola os dados da sua arma (Rifle 1, SMG 2, BAR 3, LMG 4, HMG 5). Cada 5 ou 6 é uma baixa, ou só cada 6 se o alvo estiver em cobertura ou Abaixado. Não há outros modificadores. O alvo que sofrer baixas sobe Stress pela arma mais pesada que atirou.
+  \item \textbf{Disparo}: no lugar da Sequência de Disparo, cada miniatura que pode atirar rola os dados da sua arma (Rifle, Pistola e Sniper 1, SMG 2, BAR 3, LMG 4, HMG 5). Cada 5 ou 6 é uma baixa, ou só cada 6 se o alvo estiver em cobertura ou Abaixado. Não há outros modificadores. O alvo que sofrer baixas sobe Stress pela arma mais pesada que atirou.
   \item \textbf{Morteiros}: disparam sem Ajuste de Mira, acertam sempre com 5+ e seguem para o Teste de Dano normal. Bazooka e granada usam o Perfil Explosivo de sempre.
-  \item \textbf{Ordens especiais}: não usem Fogo Dividido nem Fogo e Movimento.
+  \item \textbf{Ordens especiais}: não usem Fogo Dividido, Fogo e Movimento nem o Tiro Selecionado do Sniper.
   \item \textbf{Stress}: ignorem as exceções de Doutrina ao Nível 6. Toda unidade que chegar lá foge.
   \item \textbf{Vitória}: a partida dura 6 turnos. Usem a Captura de Objetivos. Vence quem controlar mais objetivos ou, em empate, quem tiver menos baixas.
 \end{itemize}
 
 \section{Sequência de Turno}
+\label{sec:sequencia-turno}
 
 \begin{enumerate}[leftmargin=1.2cm]
   \item \textbf{Início do Turno}: cada líder gera seus PC. Coloque no saco 1 Dado de Ordem por unidade em campo.
@@ -91,15 +94,19 @@ Ana joga com a força pronta dos Estados Unidos e Bruno com a da Alemanha, na Ca
 
 \textbf{Controle de Zona}: quando o cenário usa zonas (um edifício, um quadrante da mesa), a zona é controlada por quem tiver mais unidades com a maioria das miniaturas dentro dela, contando só unidades que poderiam controlar um objetivo.
 
+\textbf{Dentro de um edifício}: só controla ou contesta o marcador quem está no andar dele ou do lado de fora, a até 7,5cm. As paredes não atrapalham a medida.
+
 \begin{diagrama}{O raio de 7,5cm em volta do marcador decide quem controla o objetivo.}
 \input{figuras/objetivo}
 \end{diagrama}
 
 \textbf{Fim da Partida}: a partida dura o número de turnos do cenário. Se nenhum for indicado, dura 6 turnos. Ela também termina se um lado não tiver mais unidades em campo.
 
+\textbf{Força destruída}: se todas as unidades de um lado foram destruídas, o outro vence na hora, seja qual for o placar. Esta regra vem antes das condições de vitória do cenário. Se alguma unidade saiu da mesa pela regra do cenário, a força não foi destruída: contem os PV.
+
 \textbf{Pontos de Vitória (PV)}: quando o cenário usa PV, some-os no fim do último turno. Unidades destruídas incluem as que fugiram pelo Stress.
 
-\textbf{Empate}: se os PV empatam, vence quem perdeu menos unidades. Persistindo, é empate.
+\textbf{Empate}: se os PV empatam, vence quem perdeu menos unidades (as que saíram da mesa pelo cenário não contam como perdidas). Persistindo, é empate.
 
 \section{Cenários}
 \label{sec:cenarios}
@@ -175,7 +182,7 @@ As cenas que abrem cada cenário acompanham o pelotão do tenente Harlan e os al
 
 \textbf{Qualidade de Tropa}: Regular para os dois lados.
 
-\textbf{Regra Especial}: até metade das unidades do Defensor pode começar a partida em Emboscada. Neste cenário, controla o objetivo quem tiver mais unidades a até 7,5cm dele, contando só as que poderiam controlá-lo.
+\textbf{Regra Especial}: até metade das unidades do Defensor pode começar a partida em Emboscada, com um marcador. Neste cenário, controla o objetivo quem tiver mais unidades a até 7,5cm dele, contando só as que poderiam controlá-lo.
 
 \textbf{Objetivo e Condições de Vitória}: um objetivo no centro da posição defendida. O Atacante vence se controlá-lo no fim da partida. Caso contrário, vence o Defensor.
 
@@ -198,7 +205,7 @@ As cenas que abrem cada cenário acompanham o pelotão do tenente Harlan e os al
 
 \textbf{Qualidade de Tropa}: Regular para os dois lados.
 
-\textbf{Regra Especial}: uma unidade do Atacante que encostar na borda longa do Defensor com uma ordem Avançar ou Correr sai da mesa e conta como tendo rompido a linha.
+\textbf{Regra Especial}: uma unidade do Atacante que encostar na borda longa do Defensor com uma ordem Avançar ou Correr sai da mesa e conta como tendo rompido a linha. Basta uma miniatura encostar para a unidade inteira sair. Uma Emboscada inimiga pode disparar antes disso.
 
 \textbf{Objetivo e Condições de Vitória}: o Atacante ganha 3 PV por unidade que rompeu a linha. O Defensor ganha 1 PV por unidade inimiga destruída. Vence quem tiver mais PV.
 
@@ -221,7 +228,7 @@ As cenas que abrem cada cenário acompanham o pelotão do tenente Harlan e os al
 
 \textbf{Qualidade de Tropa}: Defensor Veterano, Atacante Regular. O Atacante recebe 1 Reforço.
 
-\textbf{Regra Especial}: unidades do Defensor que encostarem na borda curta de retirada com uma ordem Avançar ou Correr saem da mesa em segurança.
+\textbf{Regra Especial}: unidades do Defensor que encostarem na borda curta de retirada com uma ordem Avançar ou Correr saem da mesa em segurança. Basta uma miniatura encostar para a unidade inteira sair. Uma Emboscada inimiga pode disparar antes disso.
 
 \textbf{Objetivo e Condições de Vitória}: o Defensor ganha 2 PV por unidade que saiu em segurança. O Atacante ganha 1 PV por unidade inimiga destruída e 1 PV por unidade do Defensor ainda na mesa no fim da partida.
 
@@ -236,12 +243,12 @@ As cenas que abrem cada cenário acompanham o pelotão do tenente Harlan e os al
 \input{figuras/mapa-caminho}
 \end{diagrama}
 
-\textbf{Forças}: Atacante (QG com Tenente, 4 Esquadrões, dos quais 2 com 2 Engenheiros cada, 1 HMG e 1 Morteiro Leve) vs. Defensor (QG com Tenente, 1 Esquadrão com LMG dentro de um Bunker e 1 Esquadrão em trincheira).
+\textbf{Forças}: Atacante (QG com Tenente, 4 Esquadrões, dos quais 2 com 2 Engenheiros cada, 1 HMG e 1 Morteiro Leve) vs. Defensor (QG com Tenente, 1 Esquadrão com LMG dentro de um Bunker e 1 Esquadrão em trincheira, com as armas que quiser).
 
 \textbf{Terreno}: monte como no mapa. As distâncias são contadas a partir da borda longa do Atacante, e ``esquerda'' e ``direita'' são as dele.
 
 \begin{itemize}[leftmargin=1.2cm]
-  \item \textbf{Bunker}: 15cm x 10cm, com o centro a 91,5cm da borda, no meio da mesa. Só se vê para fora pela fenda da frente, de 10cm, por onde atiram até 6 homens, ou pela porta de trás.
+  \item \textbf{Bunker}: 15cm x 10cm, com o centro a 91,5cm da borda, no meio da mesa. Só se vê para fora pela fenda da frente, de 10cm, por onde atiram até 6 homens em duas fileiras, ou pela porta de trás.
   \item \textbf{Trincheira}: 15cm x 5cm, 5cm à esquerda do Bunker, com a frente a 82,5cm da borda.
   \item \textbf{Arame farpado}: 3 linhas, a 40cm, 55cm e 70cm, de um lado ao outro da mesa.
   \item \textbf{Campos minados}: 2, de 15cm x 15cm, entre a primeira e a segunda linha. Um no meio da mesa, o outro 30cm à esquerda, de centro a centro.
@@ -249,7 +256,7 @@ As cenas que abrem cada cenário acompanham o pelotão do tenente Harlan e os al
   \item \textbf{Bosques}: 2, de uns 18cm, a 28cm da borda e 30cm para cada lado do meio.
 \end{itemize}
 
-\textbf{Implantação}: o Defensor implanta primeiro, com o esquadrão da LMG no Bunker, o outro na trincheira e o QG a até 20cm do Bunker. O Atacante implanta a até 30cm da sua borda.
+\textbf{Implantação}: o Defensor implanta primeiro, com o esquadrão da LMG no Bunker, o outro na trincheira e o QG a até 20cm do Bunker, dentro ou fora dele. O Atacante implanta a até 30cm da sua borda.
 
 \textbf{Qualidade de Tropa}: Regular para os dois lados.
 

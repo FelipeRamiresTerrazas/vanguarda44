@@ -65,7 +65,7 @@ Um jogador sorteia um dado do saco. O dono daquela cor ativa \textbf{uma} de sua
   \item \textbf{Execute a ordem.}
 \end{enumerate}
 
-Depois disso, o próximo dado é sorteado. O turno termina quando o saco fica vazio. Cada unidade se ativa no máximo uma vez por turno.
+Depois disso, o próximo dado é sorteado. O turno termina quando o saco fica vazio. Cada unidade se ativa no máximo uma vez por turno, e ninguém passa a vez: se saiu um dado da sua cor, uma unidade sua recebe uma ordem. Um PC gasto não volta se o Teste de Ordem falhar.
 
 \subsection{Pontos de Comando}
 \label{sec:pc}
@@ -97,11 +97,15 @@ Quando ativada, uma unidade tenta executar uma destas seis ordens:
 
 \subsection{Emboscada}
 
-Deixe o Dado de Ordem da unidade na face Emboscada. Ela dispara contra uma unidade inimiga visível que acabou de se mover com Avançar ou Correr, ou que vai atirar, mesmo parada. Você decide se e quando disparar.
+Deixe o Dado de Ordem da unidade na face Emboscada. Ela dispara contra uma unidade inimiga visível que acabou de se mover com Avançar ou Correr, ou que vai atirar, mesmo parada. Granada e Carga de Demolição contam como tiro. Você decide se e quando disparar, medindo até onde o inimigo parou.
 
 O disparo interrompe o inimigo e é resolvido na hora, com as regras da ordem Atirar e +1 no Teste de Acerto (posição preparada). Se o alvo sobreviver, ele termina a sua ação. Depois do disparo, a Emboscada acaba.
 
-Se a unidade não disparar até o fim do turno, a Emboscada é mantida: troque o dado por um marcador e devolva o dado ao saco. No turno seguinte, até ser ativada, ela continua em Emboscada.
+\textbf{Uma reação de cada vez}: um disparo de reação (Emboscada ou Fogo de Reação) não provoca outra reação. Se várias unidades querem reagir ao mesmo inimigo, resolva uma de cada vez, na ordem que o dono delas escolher. Ele vê o resultado de uma antes de decidir a próxima.
+
+\textbf{Contra uma carga}: a Emboscada dispara quando a carga é declarada, e não no fim do movimento. Meça como no Fogo de Reação (Regra~\ref{sec:fogo-reacao}).
+
+Se a unidade não disparar até o fim do turno, a Emboscada é mantida: troque o dado por um marcador e devolva o dado ao saco. No turno seguinte, até ser ativada, ela continua em Emboscada. Stress e baixas não cancelam a Emboscada, mas lutar um Corpo a Corpo cancela.
 
 \begin{itemize}[leftmargin=1.2cm]
   \item \textbf{Se disparar antes de ser ativada}, o disparo é a ação dela naquele turno: retire do saco 1 dado da cor dela.

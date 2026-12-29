@@ -64,6 +64,10 @@ REGRAS = dict(
     arame_encerra=True,  # cruzar o arame farpado encerra o movimento
     beira_livre=True,  # quem atira a até 5cm da beira do bosque não dá cobertura ao alvo no aberto
     reagrupar_livre=False,  # quem está sem Stress também pode Reagrupar
+    homens_por_abertura=4,  # quantos atiram por uma porta ou janela (99: todos)
+    homens_na_fenda=6,  # quantos atiram pela fenda da frente de um Bunker
+    andar_inteiro=True,  # a carga contra um edifício é contra todas as unidades inimigas dentro dele
+    destruido_perde=True,  # quem perde todas as unidades perde a partida, seja qual for o cenário
 )
 
 # Tipos de terreno e a cobertura que cada um dá
@@ -325,6 +329,13 @@ class Game:
                     c = max(c, 1)
         return c
 
+    def cobre_carga(self, p, q):
+        """Cobertura de quem carrega de q até p, no ponto do caminho mais perto de p."""
+        L = math.hypot(q[0] - p[0], q[1] - p[1]) or 1
+        x = (p[0] + (q[0] - p[0]) / L * BASE, p[1] + (q[1] - p[1]) / L * BASE)
+        # muro, trincheira ou parede do alvo não protege quem chega nele
+        return max((COVER[t.k] for t in self.ter if t.k in ("wood", "ruin", "crater") and t.has(x)), default=0)
+
     def los(self, p, q):
         """Existe Linha de Visão entre p e q?"""
         k = (round(p[0]), round(p[1]), round(q[0]), round(q[1]))
@@ -334,7 +345,12 @@ class Game:
             v = True
             for t in self.ter:
                 if t.k in ("bld", "bunker"):
-                    if not t.has(p) and (not t.has(q)) and (chord(t, p, q) > 1):
+                    dp, dq = t.has(p), t.has(q)
+                    if not dp and not dq and chord(t, p, q) > 1:
+                        v = False
+                        break
+                    # o Bunker só vê e é visto pela frente e pelos fundos
+                    if t.k == "bunker" and dp != dq and abs((q if dp else p)[1] - t.y) < 5:
                         v = False
                         break
                 elif t.k == "wood":
@@ -383,7 +399,7 @@ class Game:
                     else:
                         cost += 5
         if diff and run:
-            M = min(M, 15) if M > 15 else M
+            M = max(0, M - 15)  # 15cm no máximo, menos o desconto do Stress
         M -= cost
         if M <= 0:
             return p
@@ -411,7 +427,29 @@ class Game:
         """Unidades amigas em campo."""
         return [u for u in self.units if u.alive and u.side == side]
 
-    def groups(self, u, mode, d):
+    def predio(self, u):
+        """O edifício ou Bunker em que a unidade está, se houver."""
+        return next((t for t in self.ter if t.k in ("bld", "bunker") and t.has(u.pos)), None)
+
+    def atiradores(self, u, d, apos, tpos):
+        """Quem consegue atirar: pelas aberturas de um edifício só cabem alguns homens."""
+        t = next((t for t in self.ter if t.k in ("bld", "bunker") and t.has(apos)), None)
+        n = self.R["homens_por_abertura"]
+        if n is None or t is None or t.has(tpos):
+            return u.men
+        if t.k == "bunker" and tpos[1] < t.y:
+            n = self.R["homens_na_fenda"]
+        armas = any(m in ("lmg", "bar") for m in u.men)
+
+        def forca(m):
+            w = WEAP[m]
+            if w is None or d > RANGE[w] or (m == "ast" and armas):
+                return 0
+            return self.R.get("dados_" + w, DICE[w])
+
+        return sorted(u.men, key=forca, reverse=True)[:n]
+
+    def groups(self, u, mode, d, apos=None, tpos=None):
         """Dados e modificadores de cada arma que alcança o alvo.
 
         mode: 'fire' Atirar, 'adv' Avançar, 'fm' Fogo e Movimento, 'react' Fogo de Reação, 'amb' Emboscada."""
@@ -421,7 +459,7 @@ class Game:
         solo = not any((m in ("ast", "hast", "obs") for m in u.men))
         assists = sum((m == "ast" for m in u.men))
         guns = sum((m in ("lmg", "bar") for m in u.men))
-        for m in u.men:
+        for m in u.men if tpos is None else self.atiradores(u, d, apos or u.pos, tpos):
             w = WEAP[m]
             if w is None:
                 continue
@@ -521,13 +559,13 @@ class Game:
             return (0, 0, 0)
         if not self.los(apos, tpos):
             return (0, 0, 0)
-        cov = self.cover(tpos, apos) + (1 if t.down else 0)
+        cov = (self.cobre_carga(apos, tpos) if mode == "react" else self.cover(tpos, apos)) + (1 if t.down else 0)
         ex = self.extra(a, t, mode) - (1 if auto else 0)
         pk = (7 - DMG[t.q]) / 6
         e = 0
         miss = 1
         hv = False
-        for n, w, mod in self.groups(a, mode, d):
+        for n, w, mod in self.groups(a, mode, d, apos, tpos):
             if w == "sniper":
                 p = phit(5 + cov - mod - ex)
                 p = p + (1 - p) * p if "obs" in a.men else p
@@ -646,11 +684,11 @@ class Game:
     def fire(self, a, t, mode, auto=False):
         """Resolve um disparo inteiro (Passos A, B e C)."""
         d = self.dist(a.pos, t.pos)
-        cov = self.cover(t.pos, a.pos) + (1 if t.down else 0)
+        cov = (self.cobre_carga(a.pos, t.pos) if mode == "react" else self.cover(t.pos, a.pos)) + (1 if t.down else 0)
         ex = self.extra(a, t, mode) - (1 if auto else 0)
         tag = {"react": "reação", "amb": "emboscada"}.get(mode, "")
         if a.type == "sniper":
-            mod = [g for g in self.groups(a, mode, d)]
+            mod = [g for g in self.groups(a, mode, d, a.pos, t.pos)]
             if not mod:
                 return
             need = 5 + cov - mod[0][2] - ex
@@ -669,7 +707,7 @@ class Game:
             return
         hits = {}
         tot = 0
-        for n, w, mod in self.groups(a, mode, d):
+        for n, w, mod in self.groups(a, mode, d, a.pos, t.pos):
             need = 4 + cov - mod - ex
             h = sum((roll_hit(self.r, need) for _ in range(n)))
             tot += n
@@ -730,23 +768,31 @@ class Game:
         """Resolve uma carga: Fogo de Reação, combate e recuo."""
         self.stats["charges"] += 1
         self.say(f"   {a.name} carrega {t.name}")
-        if t.alive and (not t.down):
-            self.fire(t, a, "react")
-            if not a.alive:
-                return
+        casa = self.predio(t) if self.R["andar_inteiro"] else None
+        alvos = [t] + [x for x in self.al(t.side) if casa and x is not t and casa.has(x.pos)]
+        for x in alvos:
+            if not x.down and a.alive:
+                self.fire(x, a, "react")
+        if not a.alive:
+            return
+        na, nd = len(a.men), sum(len(x.men) for x in alvos)
         ka = sum((self.r.randint(1, 6) >= 7 - self.p6(a, t) for _ in range(self.cdice(a, True))))
-        kd = sum((self.r.randint(1, 6) >= 7 - self.p6(t, a) for _ in range(self.cdice(t))))
-        na, nd = (len(a.men), len(t.men))
+        kd = sum((self.r.randint(1, 6) >= 7 - self.p6(x, a) for x in alvos for _ in range(self.cdice(x))))
         ka = min(ka, nd)
         kd = min(kd, na)
-        self.say(f"   Corpo a corpo: {a.name} causa {ka}, {t.name} causa {kd}")
-        a0 = a.pos
+        self.say(f"   Corpo a corpo: {a.name} causa {ka}, {' e '.join(x.name for x in alvos)} causa {kd}")
         v = (t.pos[0] - a.pos[0], t.pos[1] - a.pos[1])
         L = math.hypot(*v) or 1
         v = (v[0] / L, v[1] / L)
         a.pos = (t.pos[0] - v[0] * BASE, t.pos[1] - v[1] * BASE)
-        self.wound(t, ka, "cqc", False)
+        falta = ka
+        for x in alvos:  # o dono reparte as baixas
+            k = min(falta, len(x.men))
+            falta -= k
+            if k:
+                self.wound(x, k, "cqc", False)
         self.wound(a, kd, "cqc", False)
+        vivos = [x for x in alvos if x.alive]
 
         def back(u, sg, n):
             p = (u.pos[0] + sg * v[0] * n, u.pos[1] + sg * v[1] * n)
@@ -755,19 +801,19 @@ class Game:
                 return
             u.pos = p
 
-        if self.R["aniquilar_vence"] and a.alive != t.alive:
+        if self.R["aniquilar_vence"] and a.alive != bool(vivos):
             if a.alive:
                 self.stats["chwin"] += 1
                 a.pos = t.pos
         elif ka > kd:
             self.stats["chwin"] += 1
-            if t.alive:
+            for x in vivos:
                 if ka - kd >= self.R["diferenca_que_destroi"]:
-                    self.kill(t, "cqc")
+                    self.kill(x, "cqc")
                 else:
-                    back(t, 1, 10)
-                    self.addstress(t, 2, "cqc")
-            if a.alive and (not t.alive):
+                    back(x, 1, 10)
+                    self.addstress(x, 2, "cqc")
+            if a.alive and not any(x.alive for x in alvos):
                 a.pos = t.pos
         elif kd > ka:
             if a.alive:
@@ -780,8 +826,11 @@ class Game:
             if a.alive:
                 back(a, -1, 5)
                 self.addstress(a, 1, "cqc")
-            if t.alive:
-                self.addstress(t, 1, "cqc")
+            for x in vivos:
+                self.addstress(x, 1, "cqc")
+        for x in alvos:
+            x.amb = False
+            self.resetaim(x)
 
     def incoming(self, u, pos, down=False):
         """Perigo esperado de ficar numa posição."""
@@ -1298,6 +1347,11 @@ class Game:
             if not self.al(0) or not self.al(1):
                 break
         self.finish(self)
+        if self.R["destruido_perde"]:
+            for side in (0, 1):
+                # quem saiu da mesa pela regra do cenário não conta como destruído
+                if all(not u.alive and not u.out for u in self.units if u.side == side) and self.al(1 - side):
+                    self.over = 1 - side
         self.stats["turns"] = self.turn
         return self
 

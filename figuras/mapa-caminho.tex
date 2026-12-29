@@ -1,5 +1,5 @@
 % O Caminho Seguro. As medidas sao as mesmas do simulador (simulador/cenarios.py)
-\begin{scope}[mapa,x=0.6mm,y=0.6mm]
+\begin{scope}[mapa,x=0.52mm,y=0.52mm]
 \mesaMapa
 \fill[zonaA] (0,0) rectangle (183,30);
 \begin{scope}\clip (0,0) rectangle (183,122);
@@ -19,9 +19,9 @@
 \draw[cinzachumbo] (bk.west) -- (99,93);
 \node[letreiro] (tr) at (32,100) {\textbf{Trincheira}\\15cm x 5cm};
 \draw[cinzachumbo] (tr.south) -- (64,85);
-\node[letreiro] at (24,47.5) {\textbf{Campos minados}};
-\draw[cinzachumbo] (40,47.5) -- (54,47.5);
-\node[letreiro] at (146,62.5) {\textbf{Arame farpado}, 3 linhas};
+\node[letreiro] (cm) at (24,47.5) {\textbf{Campos minados}};
+\draw[cinzachumbo] (cm.east) -- (54,47.5);
+\node[letreiro] at (143,62.5) {\textbf{Arame}, 3 linhas};
 \node[letreiro] at (91.5,114.5) {\textbf{Defensor}: no Bunker e a até 20cm dele};
 \foreach \a/\b in {0/40,40/55,55/70} \draw[cota] (176,\a) -- (176,\b);
 \node[numcota] at (176,20) {40}; \node[numcota] at (176,47.5) {15}; \node[numcota] at (176,62.5) {15};

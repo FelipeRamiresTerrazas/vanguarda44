@@ -19,14 +19,14 @@ Para atirar, a unidade escolhe uma unidade inimiga como alvo. Só atiram as mini
   \item têm o alvo dentro do alcance da sua arma (Tabela de Armas, Regra~\ref{sec:tabela-armas}).
 \end{itemize}
 
-Edifícios, colinas e mais de 10cm de bosque (Regra~\ref{sec:bosques}) bloqueiam a Linha de Visão. Outras unidades, amigas ou inimigas, não bloqueiam a visão, mas um alvo parcialmente escondido por elas conta como em Cobertura Leve. Unidades de infantaria enxergam em todas as direções; só armas com Arco de Fogo (como a HMG) têm restrição de direção.
+Edifícios, colinas, muros altos e mais de 10cm de bosque (Regra~\ref{sec:bosques}) bloqueiam a Linha de Visão. Outras unidades, amigas ou inimigas, não bloqueiam a visão, mas um alvo parcialmente escondido por elas conta como em Cobertura Leve. Unidades de infantaria enxergam em todas as direções; só armas com Arco de Fogo (como a HMG) têm restrição de direção.
 
-Se a distância até a miniatura mais próxima do alvo for maior que a metade do alcance da arma, o alvo está a \textbf{Longa Distância}.
+Cada atirador usa a sua própria distância, visão e cobertura até o alvo. Se a distância for maior que a metade do alcance da arma dele, o alvo está a \textbf{Longa Distância}.
 
 \subsection{Passo A: Teste de Acerto}
 \label{sec:passo-a}
 
-Reúna o pool de dados: cada miniatura que pode atirar rola o número de dados da sua arma (Rifle 1, Pistola 1, SMG 2, LMG 4, BAR 3; veja a Tabela de Armas). O Municiador de uma arma que está atirando não rola dado (Regra~\ref{sec:municiador}). O número base para acertar é \textbf{4+}. Aplique os modificadores abaixo, todos cumulativos:
+Junte os dados: cada miniatura que pode atirar rola o número de dados da sua arma (Rifle 1, Pistola 1, SMG 2, LMG 4, BAR 3; veja a Tabela de Armas). O Municiador de uma arma que está atirando não rola dado (Regra~\ref{sec:municiador}). O número base para acertar é \textbf{4+}. Aplique os modificadores abaixo, todos cumulativos:
 
 \begin{center}
 \begin{tabular}{p{8cm}p{5.3cm}}
@@ -53,12 +53,14 @@ Um 1 natural sempre erra. Se o número necessário passar de 6, o atirador preci
 \toprule
 Número necessário & Confirmação do 6 \\
 \midrule
-7+ & 4+ \\
-8+ & 5+ \\
-9+ ou mais & 6 \\
+7 & 4+ \\
+8 & 5+ \\
+9 ou mais & 6 \\
 \bottomrule
 \end{tabular}
 \end{center}
+
+Um 6 que não se confirma é um dado que falhou, e pode ser rolado de novo por quem tem uma regra que permita.
 
 \subsection{Passo B: Teste de Dano}
 \label{sec:passo-b}
@@ -80,7 +82,7 @@ Veterana & 5+ \\
 \subsection{Passo C: Baixas e Stress}
 \label{sec:passo-c}
 
-\textbf{Baixas}: para cada sucesso no Passo B, o defensor remove uma miniatura do alvo, à sua escolha, entre as que estão no alcance e na visão do atirador. Se nenhuma estiver, ele escolhe qualquer uma. Algumas regras alteram essa escolha (o Médico, a Ocupação Parcial e o Tiro Selecionado do Sniper).
+\textbf{Baixas}: para cada sucesso no Passo B, o defensor remove uma miniatura do alvo, à sua escolha, entre as que estão no alcance e na visão do atirador. Quando essas acabam, ele escolhe qualquer uma. Algumas regras alteram essa escolha (o Médico, a Ocupação Parcial e o Tiro Selecionado do Sniper).
 
 \textbf{Médico}: se houver um Médico a até 15cm, ele pode tentar salvar uma baixa agora (Parte~\ref{part:esquadrao}).
 
@@ -92,7 +94,7 @@ Ana tem nove homens com Rifle, Regulares, e usa Atirar contra um esquadrão Regu
 No Passo B, os 3 dados são rolados de novo contra 4+ (alvo Regular): 1 sucesso. Bruno remove 1 miniatura. Como houve acerto de arma leve, o alvo sobe 1 nível no Dado de Stress.
 \end{exemplo}
 
-\begin{diagrama}{O exemplo acima na mesa. Escala: 1cm no desenho equivale a 5cm na mesa.}
+\begin{diagrama}{O exemplo do disparo na mesa. Escala: 1cm no desenho equivale a 5cm na mesa.}
 \input{figuras/disparo}
 \end{diagrama}
 
@@ -102,15 +104,20 @@ No Passo B, os 3 dados são rolados de novo contra 4+ (alvo Regular): 1 sucesso.
 
 \subsection{Carga}
 
-Uma unidade entra em Corpo a Corpo com a ordem \textbf{Correr}: declare o alvo antes de mover. O alvo precisa estar visível e dentro do Movimento de Corrida da unidade (já descontado o Stress). Mova as miniaturas para contato de base com o alvo; as que não alcançarem ficam a até 2,5cm de uma amiga em contato.
+Uma unidade entra em Corpo a Corpo com a ordem \textbf{Correr}: passe no Teste de Ordem e declare o alvo antes de mover. O alvo precisa estar visível e dentro do Movimento de Corrida da unidade (já descontado o Stress). Basta a primeira miniatura ter movimento para o contato de base: as outras vêm atrás, em contato ou a até 2,5cm de uma amiga em contato. Fora de edifícios, só o alvo declarado faz Fogo de Reação e luta, mesmo que outra unidade inimiga esteja encostada nele.
 
-\textbf{Carga em Terreno Difícil}: se o caminho cruza Terreno Difícil, a carga é permitida, mas a unidade move no máximo 15cm (também com o desconto do Stress). Arame farpado não pode ser cruzado numa carga.
+\textbf{Carga em Terreno Difícil}: se o caminho da primeira miniatura cruza Terreno Difícil ou começa nele, a carga é permitida, mas de no máximo 15cm (também com o desconto do Stress). Arame farpado não pode ser cruzado numa carga. Se ela passar por um campo minado, resolva as minas antes do combate. Contra homens junto a um muro baixo ou cerca, a carga paga os 5cm mesmo sem espaço do outro lado, e esse muro não cobre quem carrega.
 
-\textbf{Fogo de Reação}: se o alvo não estiver Abaixado, ele pode atirar na unidade que carrega assim que o movimento for declarado, com todas as suas miniaturas, contando como Atirar com -1 (tiro apressado). A unidade reage a cada carga que sofre, mesmo se já agiu neste turno. A HMG só reage dentro do seu arco, e armas Pesadas que se moveram neste turno não reagem. Baixas do Fogo de Reação são removidas antes do combate. Se o fogo levar o atacante ao Nível 6 de Stress, a carga falha.
+\subsection{Fogo de Reação}
+\label{sec:fogo-reacao}
+
+Se o alvo não estiver Abaixado, ele pode atirar na unidade que carrega assim que o movimento for declarado, contando como Atirar com -1 (tiro apressado). A unidade reage a cada carga que sofre, mesmo se já agiu neste turno. Baixas do Fogo de Reação são removidas antes do combate. Se o fogo levar o atacante ao Nível 6 de Stress, a carga falha, e ele não sai do lugar se uma Doutrina o mantiver em campo.
 
 \begin{itemize}[leftmargin=1.2cm]
-  \item Meça o alcance no ponto da carga mais próximo do alvo. Uma SMG reage mesmo a uma carga que começou a 30cm.
-  \item O Stress sofrido no Fogo de Reação não encurta a carga.
+  \item \textbf{Quem atira}: as miniaturas que têm Linha de Visão até algum ponto do caminho da carga, que é o caminho da primeira miniatura até o contato. Bazooka, granadas e morteiros não reagem, nem armas Pesadas que se moveram neste turno. A HMG só reage dentro do seu arco, sem girar.
+  \item \textbf{De onde se mede}: do ponto visível do caminho mais perto de quem atira. O alcance e a cobertura de quem carrega são os desse ponto. Uma SMG reage mesmo a uma carga que começou a 30cm.
+  \item \textbf{Carga contra um edifício}: para o tiro, o caminho termina na porta ou janela de entrada, do lado de fora.
+  \item O Stress e as baixas sofridos numa reação não encurtam a carga.
   \item Uma unidade em Emboscada escolhe um dos dois disparos, a Emboscada ou o Fogo de Reação. Nunca faz os dois contra a mesma carga.
 \end{itemize}
 
@@ -122,21 +129,23 @@ Uma unidade entra em Corpo a Corpo com a ordem \textbf{Correr}: declare o alvo a
 
 \subsection{Resolução}
 
-Os dois lados rolam ao mesmo tempo \textbf{1D6 por miniatura} em contato ou a até 2,5cm de uma amiga em contato. Cada dado que igualar ou superar o número de Dano do inimigo (Inexperiente 3+, Regular 4+, Veterana 5+) causa 1 baixa. \textbf{Miniaturas com SMG rolam 2 dados.} Num Assalto com SMG, cada SMG de quem carrega rola 3. Não há cobertura nem Médico no Corpo a Corpo. Para lutar por um edifício, veja a Regra~\ref{sec:assalto-edificio}.
+Os dois lados rolam ao mesmo tempo \textbf{1D6 por miniatura} em contato ou a até 2,5cm de uma amiga da mesma unidade em contato. Cada dado que igualar ou superar o número de Dano do inimigo (Inexperiente 3+, Regular 4+, Veterana 5+) causa 1 baixa. \textbf{Miniaturas com SMG rolam 2 dados.} Num Assalto com SMG, cada SMG de quem carrega rola 3. Cobertura e Primeiros Socorros não valem no Corpo a Corpo, e quem está Abaixado luta normalmente. O dono escolhe as baixas entre todas as miniaturas da unidade. Em edifícios, siga a Regra~\ref{sec:assalto-edificio}.
 
 \textbf{Resultado}: vence o lado que causou mais baixas.
 
 \begin{itemize}[leftmargin=1.2cm]
-  \item \textbf{Se só um lado ainda tem homens de pé, ele vence}, seja qual for a conta das baixas: não recua nem sobe Stress. Se não sobrou ninguém, as duas unidades são destruídas.
-  \item O perdedor sobe 2 níveis de Stress e recua 10cm, afastando-se do vencedor. Se perdeu por 3 baixas ou mais, ou se não pode recuar, é destruído.
+  \item \textbf{Se só um lado ainda tem homens de pé, ele vence}, seja qual for a conta das baixas: não recua nem sobe Stress pelo combate. Se não sobrou ninguém, as duas unidades são destruídas.
+  \item O perdedor sobe 2 níveis de Stress e recua 10cm. Se perdeu por 3 baixas ou mais, ou se não pode recuar, é destruído.
   \item O vencedor pode consolidar: mover até 5cm.
-  \item \textbf{Empate}: os dois lados sobem 1 nível de Stress, e o atacante recua 5cm.
+  \item \textbf{Empate}: os dois lados sobem 1 nível de Stress, e o atacante recua 5cm, ou até onde der.
 \end{itemize}
 
-\begin{exemplo}[Um Corpo a Corpo]
-Ana usa Correr com um Esquadrão de Choque americano (5 homens com SMG, Regular) contra 7 alemães de Bruno, Regulares com Rifle, atrás de um muro a 22cm. O alvo não está Abaixado e faz Fogo de Reação. São 7 dados com -2, porque é um Assalto com SMG: em campo aberto, Bruno precisa de 6. Acerta 1 e, no Passo B, causa 1 baixa. Restam 4 americanos.
+\textbf{Recuo}: a unidade se afasta do vencedor em linha reta, sem gastar movimento com terreno e sem o desconto do Stress. O recuo cruza até arame farpado, e campos minados se resolvem normalmente. A unidade só desvia do que não consegue atravessar. Se os 10cm a tirariam da mesa ou a deixariam em terreno Intransponível ou a menos de 2,5cm de outro inimigo, ela não pode recuar. Recuar e consolidar contam como se mover neste turno.
 
-No combate, os 4 americanos rolam 12 dados contra 4+ (alvo Regular) e causam 5 baixas. Os alemães rolam 7 dados e causam 3. Ana vence por 2: os 2 alemães que sobraram recuam 10cm e sobem 2 níveis de Stress. Se a diferença tivesse sido 3, a unidade alemã teria sido destruída.
+\begin{exemplo}[Um Corpo a Corpo]
+Um Esquadrão de Choque de Ana (5 homens com SMG) chegou perto escondido por uma casa. Agora ela usa Correr contra 7 fuzileiros de Bruno, atrás de um muro a 22cm. Todos são Regulares. O alvo faz Fogo de Reação: 7 dados com -2, porque é um Assalto com SMG: em campo aberto, Bruno precisa de 6. Acerta 1 e, no Passo B, causa 1 baixa. Restam 4 americanos.
+
+No combate, os 4 americanos rolam 12 dados contra 4+ (alvo Regular) e causam 5 baixas. Os alemães rolam 7 dados e causam 3. Ana vence por 2: os 2 alemães que sobraram recuam 10cm e sobem 2 níveis de Stress. Com 3 de diferença, seriam destruídos.
 \end{exemplo}
 
 \section{Moral e Stress (o Dado Vermelho)}
@@ -158,13 +167,16 @@ Acerto de Morteiro Leve & +1 \\
 Granada de Mão & +1D3 \\
 Carga de Demolição & +3 \\
 Perder um Corpo a Corpo & +2 \\
+Empatar um Corpo a Corpo & +1 \\
+Baixas em campo minado & +1 \\
+Elementos separados em Fogo e Movimento & +1 \\
 Morte do Sargento do esquadrão & +1 \\
 \bottomrule
 \end{tabular}
 \end{center}
 
 \begin{itemize}[leftmargin=1.2cm]
-  \item Cada ataque causa Stress uma vez só, pela arma mais pesada que acertou.
+  \item Cada ataque causa Stress uma vez só, pela arma que mais sobe entre as que acertaram. Tudo o que uma unidade dispara contra o mesmo alvo numa ativação é um ataque só, com granada e Carga de Demolição incluídas. A morte do Sargento conta à parte.
   \item O nível nunca passa de 6.
   \item \textbf{Veteranos} ignoram o 1º nível de Stress que receberiam a cada turno.
 \end{itemize}
@@ -177,14 +189,14 @@ Morte do Sargento do esquadrão & +1 \\
 Nível & Efeito \\
 \midrule
 1 a 2 & -5cm no movimento (Padrão e Corrida) \\
-3 a 5 & -10cm no movimento, -1 no Teste de Acerto, não pode atirar a Longa Distância e não controla objetivos \\
+3 a 5 & -10cm no movimento, -1 no Teste de Acerto, não pode atirar a Longa Distância (Sniper, morteiros, granadas e Carga de Demolição podem) e não controla objetivos \\
 6 & Pânico: a unidade foge e é removida do jogo. Conta como destruída \\
 \bottomrule
 \end{tabular}
 \end{center}
 
 \begin{nota}
-Algumas regras de doutrina e de cenário permitem que uma unidade continue em campo no Nível 6. Nesse caso ela sofre os efeitos do Nível 3 a 5 e, além disso, só pode receber as ordens Atirar, Abaixar ou Reagrupar.
+Algumas Doutrinas e expansões permitem que uma unidade continue em campo no Nível 6. Nesse caso ela sofre os efeitos do Nível 3 a 5 e, além disso, só pode receber as ordens Atirar, Abaixar ou Reagrupar.
 \end{nota}
 
 \section{Reagrupar}
@@ -195,11 +207,11 @@ Algumas regras de doutrina e de cenário permitem que uma unidade continue em ca
 \subsection{Intervenção do Oficial}
 \label{sec:intervencao}
 
-Quando outra unidade amiga a até 15cm de um Tenente (30cm de um Capitão) se ativar, o Oficial pode gastar 1 PC para que ela passe automaticamente no Teste de Ordem. Declare antes de rolar o teste. É assim que um esquadrão sem Sargento ou muito pressionado volta a funcionar.
+Quando outra unidade amiga a até 15cm de um Tenente (30cm de um Capitão) se ativar, o Oficial pode gastar 1 PC para que ela passe automaticamente no Teste de Ordem. Declare antes de rolar o teste. É assim que um esquadrão sem Sargento volta a obedecer. Numa Unidade de Suporte, são 2 PC: um para ativar, outro para a Intervenção.
 
 \section{Baixas de Líderes}
 \label{sec:perda-lider}
 
-\textbf{Sargento}: quando o Sargento de um esquadrão morre, o esquadrão sobe 1 nível de Stress, deixa de gerar PC e passa a sofrer -1 no Teste de Ordem até o fim da partida.
+\textbf{Sargento}: quando o Sargento de um esquadrão morre, o esquadrão sobe 1 nível de Stress, perde o PC que não gastou, deixa de gerar PC e passa a sofrer -1 no Teste de Ordem até o fim da partida. Ele continua se ativando sem gastar PC.
 
-\textbf{Oficial}: quando o Oficial de um QG morre, o pelotão perde imediatamente os PC daquele posto. Se houver um Sargento de Pelotão em campo, ele continua ativando Unidades de Suporte (Parte~\ref{part:comando}). Caso contrário, as Unidades de Suporte só podem agir de forma Autônoma.
+\textbf{Oficial}: quando o Oficial de um QG morre, o pelotão perde imediatamente os PC daquele posto. O que sobrou do QG continua em campo e se ativa normalmente. Se houver um Sargento de Pelotão em campo, ele continua ativando Unidades de Suporte (Parte~\ref{part:comando}). Caso contrário, as Unidades de Suporte só podem agir de forma Autônoma.

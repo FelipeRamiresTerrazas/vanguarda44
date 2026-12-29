@@ -3,11 +3,11 @@
 \part{Movimento e Terreno}
 \label{part:movimento}
 
-Nenhuma batalha acontece num vácuo. O chão que suas tropas pisam molda cada decisão tática antes mesmo do primeiro tiro: um campo aberto e traiçoeiro, um bosque denso que abriga uma emboscada, uma estrada rápida demais para ser segura. Esta parte descreve como o terreno afeta a velocidade e a sobrevivência das suas tropas.
+Nenhuma batalha acontece num vácuo. O chão que suas tropas pisam molda cada decisão tática antes mesmo do primeiro tiro: um campo aberto e traiçoeiro, um bosque denso que abriga uma emboscada, uma estrada rápida demais para ser segura. Esta parte mostra como usar o terreno a seu favor.
 
 \section{Taxas de Movimento}
 
-Todas as distâncias são medidas em centímetros. Meça a partir da frente da base de cada miniatura. Você pode medir a qualquer momento.
+Todas as distâncias são medidas em centímetros. Meça a partir da frente da base de cada miniatura. A distância até uma unidade é a distância até a miniatura mais próxima dela. Você pode medir a qualquer momento.
 
 \begin{center}
 \begin{tabular}{lcc}
@@ -21,38 +21,35 @@ Infantaria & 15cm & 30cm \\
 
 Cada miniatura move individualmente, mas a unidade precisa terminar o movimento em Coesão (Regra~\ref{sec:coesao}). Miniaturas não podem atravessar outras miniaturas nem terminar o movimento a menos de 2,5cm de um inimigo, exceto ao entrar em Corpo a Corpo.
 
-\begin{nota}
-Este livro cobre infantaria, armas de apoio e morteiros. Veículos ficam para uma expansão.
-\end{nota}
-
 \section{Terrenos e Movimentação}
 \label{sec:terreno}
 
 \begin{center}
+\small
 \begin{tabular}{p{3.2cm}p{4.4cm}p{7.2cm}}
 \toprule
 Categoria & Exemplos & Efeito na Infantaria \\
 \midrule
 Aberto & Grama, campo, ruas & Move e Corre normalmente \\
-Difícil & Bosques, lama, escombros, arame farpado & Não pode Correr (máximo 15cm). Uma carga pode cruzá-lo, com limite (Regra~\ref{sec:cqc}). O arame tem regra própria (Regra~\ref{sec:arame}) \\
-Estrada & Estradas de terra ou asfalto & +5cm na Corrida (total 35cm) se todo o movimento for na estrada \\
-Obstáculo Linear & Cercas, muros baixos, trincheiras & Perde 5cm de movimento para atravessar, ou para entrar e sair de uma trincheira \\
+Difícil & Bosques, lama, escombros, arame farpado & Limita a Corrida: a miniatura que passa por ele, ou começa nele, move no máximo 15cm, menos o desconto do Stress. Vale também para a carga (Regra~\ref{sec:cqc}). O arame tem regra própria (Regra~\ref{sec:arame}) \\
+Estrada & Estradas de terra ou asfalto & +5cm na Corrida (total 35cm) para a miniatura que faz todo o movimento na estrada \\
+Obstáculo Linear & Cercas, muros baixos, trincheiras & Perde 5cm de movimento para atravessar. Numa trincheira, 5cm para entrar e 5cm para sair. Muro alto não se atravessa \\
 Intransponível & Rios fundos, penhascos, campos alagados & Não pode entrar \\
 \bottomrule
 \end{tabular}
 \end{center}
 
 \begin{nota}
-A estrada tem um preço: unidades nela nunca contam como estando em cobertura, mesmo que haja muros baixos ao lado. É a ``zona de matança''.
+A estrada tem um preço: uma unidade com a maioria das miniaturas nela nunca conta como estando em cobertura, mesmo que haja muros baixos ao lado. É a ``zona de matança''.
 \end{nota}
 
 \subsection{Edifícios}
 
-Entrar ou sair de um edifício por uma porta ou janela custa 5cm de movimento, como um Obstáculo Linear. Dentro do edifício, a infantaria move normalmente. Subir ou descer um andar custa 5cm.
+Entrar ou sair de um edifício por uma porta ou janela custa 5cm de movimento, como um Obstáculo Linear. Dentro do edifício, a infantaria move normalmente. Subir ou descer um andar custa 5cm, depois de chegar até a escada, e a unidade inteira precisa terminar o movimento no mesmo andar. Num andar com inimigos só se entra com uma carga. Homens parados junto a uma porta ou janela não a bloqueiam.
 
 \subsection{Elevações}
 
-Colinas e elevações não alteram o movimento, a menos que o cenário as marque como Terreno Difícil. Uma unidade numa elevação enxerga por cima de muros baixos e cercas (mas não de bosques ou edifícios).
+Colinas e elevações não alteram o movimento, a menos que o cenário as marque como Terreno Difícil. Uma unidade numa elevação enxerga por cima até de muros altos (mas não de bosques ou edifícios). O muro continua dando cobertura a quem está a até 5cm dele. O andar de cima de um edifício conta como elevação.
 
 \section{Bosques e Linha de Visão}
 \label{sec:bosques}
@@ -68,16 +65,17 @@ Bosques são Terreno Difícil e dão Cobertura Leve. Eles não bloqueiam totalme
 \section{Tabela de Cobertura}
 \label{sec:cobertura}
 
-O terreno também protege contra balas, penalizando o Teste de Acerto do atacante (Parte~\ref{part:combate}). Um alvo está em cobertura se a maioria das suas miniaturas estiver dentro do terreno ou parcialmente escondida atrás dele, do ponto de vista do atirador. Muros e cercas protegem quem está a até 5cm deles, do lado oposto ao atirador.
+O terreno também protege contra balas, penalizando o Teste de Acerto do atacante (Parte~\ref{part:combate}). Um alvo está em cobertura se a maioria das suas miniaturas estiver dentro do terreno ou escondida atrás dele, no todo ou em parte, do ponto de vista do atirador. Muros e cercas protegem quem está a até 5cm deles, do lado oposto ao atirador. Coberturas não se somam: se mais de uma protege o alvo, use só a maior. Se as miniaturas estão em coberturas diferentes, vale a maior que a maioria delas tem, contando quem está em Pesada também para a Leve.
 
 \begin{center}
+\small
 \begin{tabular}{p{3.6cm}p{3cm}p{8cm}}
 \toprule
 Tipo de Cobertura & Modificador & Exemplos \\
 \midrule
 Campo Aberto & 0 & Rua, gramado, estrada \\
-Cobertura Leve & -1 no Acerto & Cercas de madeira, arbustos, bosques, cratera rasa \\
-Cobertura Pesada & -2 no Acerto & Muros de pedra, ruínas, trincheiras, sacos de areia, dentro de edifícios \\
+Cobertura Leve & -1 no Acerto & Cercas de madeira, sebes, arbustos, bosques, cratera rasa \\
+Cobertura Pesada & -2 no Acerto & Muros de pedra (baixos ou altos), ruínas, trincheiras, sacos de areia, dentro de edifícios ou atrás das paredes deles \\
 Bunker / Fortificação & -3 no Acerto & Dentro de casamatas de concreto reforçado \\
 \bottomrule
 \end{tabular}

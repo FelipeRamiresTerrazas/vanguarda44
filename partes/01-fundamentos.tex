@@ -65,7 +65,7 @@ Um jogador sorteia um dado do saco. O dono daquela cor ativa \textbf{uma} de sua
   \item \textbf{Execute a ordem.}
 \end{enumerate}
 
-Depois disso, o próximo dado é sorteado. O turno termina quando o saco fica vazio. Cada unidade se ativa no máximo uma vez por turno.
+Depois disso, o próximo dado é sorteado. O turno termina quando o saco fica vazio. Cada unidade se ativa no máximo uma vez por turno, e ninguém passa a vez: se saiu um dado da sua cor, uma unidade sua recebe uma ordem. Um PC gasto não volta se o Teste de Ordem falhar.
 
 \subsection{Pontos de Comando}
 \label{sec:pc}
@@ -74,7 +74,7 @@ Cada líder gera seus PC no início do turno. PC não usados são perdidos no fi
 
 \begin{itemize}[leftmargin=1.2cm]
   \item \textbf{PC do Sargento} (1 por turno): só pode ser gasto pelo próprio esquadrão, para pagar uma ordem especial (Fogo Dividido, Fogo e Movimento ou Engenharia).
-  \item \textbf{PC do Oficial} (2 ou 3 por turno): pode ser gasto em qualquer unidade amiga dentro do Raio de Comando (15cm para Tenente, 30cm para Capitão), para ativar uma Unidade de Suporte, pagar uma ordem especial de um esquadrão ou fazer uma Intervenção do Oficial (Regra~\ref{sec:intervencao}).
+  \item \textbf{PC do Oficial} (2 ou 3 por turno): pode ser gasto em qualquer unidade amiga dentro do Raio de Comando (15cm para Tenente, 30cm para Capitão), para ativar uma Unidade de Suporte, Reposicionar uma HMG, pagar uma ordem especial de um esquadrão ou fazer uma Intervenção do Oficial (Regra~\ref{sec:intervencao}).
 \end{itemize}
 
 \begin{nota}
@@ -89,7 +89,7 @@ Quando ativada, uma unidade tenta executar uma destas seis ordens:
 \begin{itemize}[leftmargin=1.2cm]
   \item \textbf{Avançar}: move até o Movimento Padrão e depois atira com -1 no Teste de Acerto.
   \item \textbf{Correr}: move até o Movimento de Corrida e não atira. É a ordem usada para entrar em Corpo a Corpo.
-  \item \textbf{Atirar}: fica parada (pode girar no lugar) e atira sem penalidade de movimento.
+  \item \textbf{Atirar}: fica parada (pode girar no lugar) e atira sem penalidade de movimento. Vale mesmo sem alvo: a unidade só fica parada.
   \item \textbf{Reagrupar}: não move nem atira e reduz o Nível de Stress (Regra~\ref{sec:reagrupar}). Só quem tem Stress pode Reagrupar.
   \item \textbf{Emboscada}: não move nem atira agora, e fica pronta para atirar em reação a um inimigo.
   \item \textbf{Abaixar}: a unidade se joga no chão. Não move nem atira, e quem atirar nela sofre -1 no Teste de Acerto (empilha com a cobertura).
@@ -97,16 +97,22 @@ Quando ativada, uma unidade tenta executar uma destas seis ordens:
 
 \subsection{Emboscada}
 
-Deixe o Dado de Ordem da unidade na face Emboscada. Ela dispara contra uma unidade inimiga visível que acabou de se mover com Avançar ou Correr, ou que vai atirar, mesmo parada. Você decide se e quando disparar.
+Deixe o Dado de Ordem da unidade na face Emboscada. Ela dispara contra uma unidade inimiga visível que acabou de se mover com Avançar ou Correr, ou que vai atirar, mesmo parada. Granada e Carga de Demolição contam como tiro. Você decide se e quando disparar, medindo até onde o inimigo parou. Quem cruzou a sua visão mas parou fora dela não pode ser alvo, salvo numa carga.
 
-O disparo interrompe o inimigo e é resolvido na hora, com as regras da ordem Atirar e +1 no Teste de Acerto (posição preparada). Se o alvo sobreviver, ele termina a sua ação. Depois do disparo, a Emboscada acaba.
+O disparo interrompe o inimigo e é resolvido na hora, com as regras da ordem Atirar e +1 no Teste de Acerto (posição preparada). Se o alvo sobreviver, ele termina a sua ação. Quem usou Atirar já anunciou em quem: se não puder mais atirar nesse alvo, perde o tiro. Quem Avança anuncia o alvo depois de mover e de levar a Emboscada. Depois do disparo, a Emboscada acaba.
 
-Se a unidade não disparar até o fim do turno, a Emboscada é mantida: troque o dado por um marcador e devolva o dado ao saco. No turno seguinte, até ser ativada, ela continua em Emboscada.
+\textbf{Uma reação de cada vez}: um disparo de reação (Emboscada ou Fogo de Reação) não provoca outra reação. Se várias unidades querem reagir ao mesmo inimigo, resolva uma de cada vez, na ordem que o dono delas escolher. Ele vê o resultado de uma antes de decidir a próxima.
+
+\textbf{Contra uma carga}: a Emboscada dispara quando a carga é declarada, e não no fim do movimento. Qualquer unidade em Emboscada que veja o caminho pode disparar, não só o alvo. Ela segue a regra do Fogo de Reação (Regra~\ref{sec:fogo-reacao}) em tudo, menos no modificador: +1 em vez de -1 ou -2.
+
+Se a unidade não disparar até o fim do turno, a Emboscada é mantida: troque o dado por um marcador e devolva o dado ao saco. No turno seguinte, até ser ativada, ela continua em Emboscada. Stress e baixas não cancelam a Emboscada, mas lutar um Corpo a Corpo cancela.
 
 \begin{itemize}[leftmargin=1.2cm]
   \item \textbf{Se disparar antes de ser ativada}, o disparo é a ação dela naquele turno: retire do saco 1 dado da cor dela.
   \item \textbf{Se for ativada antes de disparar}, a Emboscada termina e ela recebe uma ordem como qualquer outra unidade, com Teste de Ordem. Pode ser Emboscada de novo.
 \end{itemize}
+
+Morteiros não recebem a ordem Emboscada.
 
 \subsection{Abaixar}
 
@@ -140,7 +146,7 @@ O Nível de Stress não altera o Teste de Ordem. Os efeitos do Stress (movimento
 \end{nota}
 
 \begin{exemplo}[Um turno de ativação]
-Ana e Bruno, que vão aparecer em outros exemplos, estão no turno 1. Ana sorteia um dado verde (o seu). Ela escolhe o 1º Esquadrão, Regular, e declara Avançar. Como o esquadrão tem Sargento, não gasta PC. Ela rola 1D6 e tira 3: o teste passa (Regular precisa de 3+). O esquadrão move 15cm e atira com -1.
+Ana e Bruno, que vão aparecer em outros exemplos, estão no turno 1. Ana sorteia um dado verde (o seu). Ela escolhe o 1º Esquadrão, Regular, e declara Avançar. Esquadrões não gastam PC para se ativar. Ela rola 1D6 e tira 3: o teste passa (Regular precisa de 3+). O esquadrão move 15cm e atira com -1.
 
 O próximo dado sorteado é cinza, de Bruno. Ele quer que sua Metralhadora Pesada atire. O Tenente está a 12cm, então Bruno gasta 1 dos 2 PC do Tenente para ativá-la. O teste dá 1 e falha: a HMG fica Abaixada e não age mais neste turno. O PC foi gasto mesmo assim.
 \end{exemplo}

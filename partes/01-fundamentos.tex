@@ -89,7 +89,7 @@ Quando ativada, uma unidade tenta executar uma destas seis ordens:
 \begin{itemize}[leftmargin=1.2cm]
   \item \textbf{Avançar}: move até o Movimento Padrão e depois atira com -1 no Teste de Acerto.
   \item \textbf{Correr}: move até o Movimento de Corrida e não atira. É a ordem usada para entrar em Corpo a Corpo.
-  \item \textbf{Atirar}: fica parada (pode girar no lugar) e atira sem penalidade de movimento.
+  \item \textbf{Atirar}: fica parada (pode girar no lugar) e atira sem penalidade de movimento. Vale mesmo sem alvo: a unidade só fica parada.
   \item \textbf{Reagrupar}: não move nem atira e reduz o Nível de Stress (Regra~\ref{sec:reagrupar}). Só quem tem Stress pode Reagrupar.
   \item \textbf{Emboscada}: não move nem atira agora, e fica pronta para atirar em reação a um inimigo.
   \item \textbf{Abaixar}: a unidade se joga no chão. Não move nem atira, e quem atirar nela sofre -1 no Teste de Acerto (empilha com a cobertura).
@@ -99,7 +99,7 @@ Quando ativada, uma unidade tenta executar uma destas seis ordens:
 
 Deixe o Dado de Ordem da unidade na face Emboscada. Ela dispara contra uma unidade inimiga visível que acabou de se mover com Avançar ou Correr, ou que vai atirar, mesmo parada. Granada e Carga de Demolição contam como tiro. Você decide se e quando disparar, medindo até onde o inimigo parou.
 
-O disparo interrompe o inimigo e é resolvido na hora, com as regras da ordem Atirar e +1 no Teste de Acerto (posição preparada). Se o alvo sobreviver, ele termina a sua ação. Quem ia atirar já anunciou em quem: se não puder mais atirar nesse alvo, perde o tiro. Depois do disparo, a Emboscada acaba.
+O disparo interrompe o inimigo e é resolvido na hora, com as regras da ordem Atirar e +1 no Teste de Acerto (posição preparada). Se o alvo sobreviver, ele termina a sua ação. Quem usou Atirar já anunciou em quem: se não puder mais atirar nesse alvo, perde o tiro. Quem Avança anuncia o alvo depois de mover e de levar a Emboscada. Depois do disparo, a Emboscada acaba.
 
 \textbf{Uma reação de cada vez}: um disparo de reação (Emboscada ou Fogo de Reação) não provoca outra reação. Se várias unidades querem reagir ao mesmo inimigo, resolva uma de cada vez, na ordem que o dono delas escolher. Ele vê o resultado de uma antes de decidir a próxima.
 
@@ -146,7 +146,7 @@ O Nível de Stress não altera o Teste de Ordem. Os efeitos do Stress (movimento
 \end{nota}
 
 \begin{exemplo}[Um turno de ativação]
-Ana e Bruno, que vão aparecer em outros exemplos, estão no turno 1. Ana sorteia um dado verde (o seu). Ela escolhe o 1º Esquadrão, Regular, e declara Avançar. Como o esquadrão tem Sargento, não gasta PC. Ela rola 1D6 e tira 3: o teste passa (Regular precisa de 3+). O esquadrão move 15cm e atira com -1.
+Ana e Bruno, que vão aparecer em outros exemplos, estão no turno 1. Ana sorteia um dado verde (o seu). Ela escolhe o 1º Esquadrão, Regular, e declara Avançar. Esquadrões não gastam PC para se ativar. Ela rola 1D6 e tira 3: o teste passa (Regular precisa de 3+). O esquadrão move 15cm e atira com -1.
 
 O próximo dado sorteado é cinza, de Bruno. Ele quer que sua Metralhadora Pesada atire. O Tenente está a 12cm, então Bruno gasta 1 dos 2 PC do Tenente para ativá-la. O teste dá 1 e falha: a HMG fica Abaixada e não age mais neste turno. O PC foi gasto mesmo assim.
 \end{exemplo}

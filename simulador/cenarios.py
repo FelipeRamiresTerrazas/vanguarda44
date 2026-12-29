@@ -195,7 +195,7 @@ def defesa(jogo, F):
     for u in (sq + [x for x in ot if x.type == "hmg"])[:half]:
         u.amb = True
     jogo.units += d
-    deploy(jogo, F[0], 2, 30)
+    deploy(jogo, F[0], 2, 35 if len(sq) == 2 else 30)  # numa Seção, o Atacante começa mais perto
     jogo.goal = lambda jogo, u: (
         o
         if u.type == "squad"
@@ -261,7 +261,7 @@ def caminho(jogo, F):
     """O Caminho Seguro (Livro de Regras)."""
     o = (91.5, 91.5)
     jogo.objs = [o]
-    jogo.maxturn = 9
+    jogo.maxturn = 10
     jogo.maioria = True
     jogo.ter = [Ter("bunker", *o, 8), Ter("trench", 71.5, 85, 8)]
     jogo.ter += [Ter(*t) for t in CAMINHO]

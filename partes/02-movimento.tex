@@ -7,7 +7,7 @@ Nenhuma batalha acontece num vácuo. O chão que suas tropas pisam molda cada de
 
 \section{Taxas de Movimento}
 
-Todas as distâncias são medidas em centímetros. Meça a partir da frente da base de cada miniatura. Você pode medir a qualquer momento.
+Todas as distâncias são medidas em centímetros. Meça a partir da frente da base de cada miniatura. A distância até uma unidade é a distância até a miniatura mais próxima dela. Você pode medir a qualquer momento.
 
 \begin{center}
 \begin{tabular}{lcc}
@@ -36,7 +36,7 @@ Categoria & Exemplos & Efeito na Infantaria \\
 Aberto & Grama, campo, ruas & Move e Corre normalmente \\
 Difícil & Bosques, lama, escombros, arame farpado & Não pode Correr (máximo 15cm). Uma carga pode cruzá-lo, com limite (Regra~\ref{sec:cqc}). O arame tem regra própria (Regra~\ref{sec:arame}) \\
 Estrada & Estradas de terra ou asfalto & +5cm na Corrida (total 35cm) se todo o movimento for na estrada \\
-Obstáculo Linear & Cercas, muros baixos, trincheiras & Perde 5cm de movimento para atravessar, ou para entrar e sair de uma trincheira \\
+Obstáculo Linear & Cercas, muros baixos, trincheiras & Perde 5cm de movimento para atravessar. Numa trincheira, 5cm para entrar e 5cm para sair. Muro alto não se atravessa \\
 Intransponível & Rios fundos, penhascos, campos alagados & Não pode entrar \\
 \bottomrule
 \end{tabular}
@@ -48,11 +48,11 @@ A estrada tem um preço: unidades nela nunca contam como estando em cobertura, m
 
 \subsection{Edifícios}
 
-Entrar ou sair de um edifício por uma porta ou janela custa 5cm de movimento, como um Obstáculo Linear. Dentro do edifício, a infantaria move normalmente. Subir ou descer um andar custa 5cm.
+Entrar ou sair de um edifício por uma porta ou janela custa 5cm de movimento, como um Obstáculo Linear. Dentro do edifício, a infantaria move normalmente. Subir ou descer um andar custa 5cm, e a unidade termina o movimento inteira num andar só. Num andar com inimigos só se entra com uma carga.
 
 \subsection{Elevações}
 
-Colinas e elevações não alteram o movimento, a menos que o cenário as marque como Terreno Difícil. Uma unidade numa elevação enxerga por cima de muros baixos e cercas (mas não de bosques ou edifícios). O andar de cima de um edifício conta como elevação.
+Colinas e elevações não alteram o movimento, a menos que o cenário as marque como Terreno Difícil. Uma unidade numa elevação enxerga por cima de muros baixos e cercas (mas não de bosques ou edifícios). O muro continua dando cobertura a quem está encostado nele. O andar de cima de um edifício conta como elevação.
 
 \section{Bosques e Linha de Visão}
 \label{sec:bosques}
@@ -68,7 +68,7 @@ Bosques são Terreno Difícil e dão Cobertura Leve. Eles não bloqueiam totalme
 \section{Tabela de Cobertura}
 \label{sec:cobertura}
 
-O terreno também protege contra balas, penalizando o Teste de Acerto do atacante (Parte~\ref{part:combate}). Um alvo está em cobertura se a maioria das suas miniaturas estiver dentro do terreno ou parcialmente escondida atrás dele, do ponto de vista do atirador. Muros e cercas protegem quem está a até 5cm deles, do lado oposto ao atirador.
+O terreno também protege contra balas, penalizando o Teste de Acerto do atacante (Parte~\ref{part:combate}). Um alvo está em cobertura se a maioria das suas miniaturas estiver dentro do terreno ou parcialmente escondida atrás dele, do ponto de vista do atirador. Muros e cercas protegem quem está a até 5cm deles, do lado oposto ao atirador. Coberturas não se somam: se mais de uma protege o alvo, use só a maior.
 
 \begin{center}
 \begin{tabular}{p{3.6cm}p{3cm}p{8cm}}

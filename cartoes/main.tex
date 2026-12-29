@@ -64,7 +64,7 @@
 \cardcell{0}{149}{3}{SEQUÊNCIA DE DISPARO}{
 \textbf{Passo A, Acerto (base 4+).} Dados: Rifle 1, SMG 2, LMG 4, BAR 3, HMG 5. O Municiador não atira quando a arma atira.
 \begin{itemize}
-\item Cobertura Leve -1, Pesada -2, Bunker -3
+\item Cobertura Leve -1, Pesada -2, Bunker -3 (só a maior)
 \item Alvo Abaixado -1
 \item Longa Distância (mais da metade do alcance) -1
 \item Atirador usou Avançar -1 (SMG não sofre)
@@ -83,7 +83,7 @@
 \cardcell{105}{149}{4}{CORPO A CORPO}{
 \textbf{Carga:} ordem Correr até o contato, com alvo visível. Em Terreno Difícil, no máximo 15cm.
 
-\textbf{Fogo de Reação:} o alvo, se não estiver Abaixado, atira antes com -1. Vale contra cada carga, mesmo se ele já agiu. Atira quem vê o caminho, menos Bazooka e granada. Meça no ponto do caminho mais perto de quem atira. No Nível 6 de Stress, a carga falha. Emboscada ou Reação, nunca as duas.
+\textbf{Fogo de Reação:} o alvo, se não estiver Abaixado, atira antes com -1. Vale contra cada carga, mesmo se ele já agiu. Atira quem vê o caminho, menos Bazooka, granada, morteiro e Pesada que se moveu. HMG só no arco. Meça no ponto do caminho mais perto de quem atira. No Nível 6 de Stress, a carga falha. Emboscada ou Reação, nunca as duas.
 
 \textbf{Combate:} os dois lados rolam ao mesmo tempo 1D6 por miniatura (\textbf{2 dados com SMG}) contra o Dano do inimigo: 3+, 4+ ou 5+. Sem cobertura nem Médico.
 
@@ -113,7 +113,7 @@
 \textbf{Efeitos:}
 \begin{itemize}
 \item \textbf{1 a 2}: -5cm de movimento.
-\item \textbf{3 a 5}: -10cm, -1 no Acerto, sem Longa Distância, não controla objetivo.
+\item \textbf{3 a 5}: -10cm, -1 no Acerto, sem Longa Distância (Sniper e morteiros podem), não controla objetivo.
 \item \textbf{6}: pânico, foge e é removida. Se uma regra a mantém em campo: efeitos de 3 a 5, e só Atirar, Abaixar ou Reagrupar.
 \end{itemize}
 
@@ -145,19 +145,19 @@ LMG, BAR e Bazooka exigem 1 Municiador (Rifle). Sargento obrigatório. Máximo 2
 
 \textbf{Médico:} -1 Stress no início de cada ativação do esquadrão.
 
-\textbf{Engenheiro:} corta arame sem teste; desarma mina com 4+ (1 = baixa); Carga de Demolição (Atirar, Avançar ou Engenharia) a até 10cm, 4+, 2D6 acertos, uma vez.
+\textbf{Engenheiro:} corta arame sem teste; desarma mina com 4+ (1 = baixa); Carga de Demolição (Atirar, Avançar ou Engenharia) a até 10cm, 4+ sem modificadores, 2D6 acertos, uma vez.
 }
 
 \cardcell{0}{149}{7}{ARMAS DE SUPORTE}{
-\textbf{Bazooka} (Pesada): 4+ acerta, ignora cobertura. Dano 1D6: 1 a 3 mata 1; 4 a 6 mata 2, se houver outro inimigo a até 5cm.
+\textbf{Bazooka} (Pesada): 4+ acerta, sem modificadores. Dano 1D6: 1 a 3 mata 1; 4 a 6 mata 2, se houver outro inimigo a até 5cm.
 
-\textbf{Granada:} 15cm, só contra Cobertura Pesada ou Bunker, 1 por ativação do esquadrão. Dano como a Bazooka.
+\textbf{Granada:} 15cm, só contra Cobertura Pesada ou Bunker, 1 por ativação do esquadrão. Acerto e dano como a Bazooka.
 
 \textbf{Pesadas} (Bazooka, HMG, Morteiro Pesado): não atiram se a unidade se moveu.
 
-\textbf{Morteiros:} basta um aliado ver o alvo. 1º tiro 6, 2º 5+, 3º em diante 4+; recomeça se o alvo se mover. Ignora cobertura, Abaixar e Longa Distância. Leve 1D3 acertos, Pesado 1D6, direto ao Passo B. Fumaça: 4+, 1 vez por partida; se errar, não gasta.
+\textbf{Morteiros:} basta um aliado ver o alvo. 1º tiro 6, 2º 5+, 3º em diante 4+; recomeça se o alvo se mover. Ignoram cobertura, Abaixar e Longa Distância. Leve 1D3 acertos, Pesado 1D6, direto ao Passo B. Fumaça: 4+, 1 vez por partida; se errar, não gasta.
 
-\textbf{Fogo Dividido} (1 PC): cada arma de suporte escolhe seu alvo; o resto atira junto.
+\textbf{Fogo Dividido} (1 PC, com Atirar ou Avançar): cada arma de suporte escolhe seu alvo; o resto atira junto.
 
 \textbf{Fogo e Movimento} (1 PC): conta como Avançar, com Teste de Ordem. A Base atira parada; a Manobra move 15cm e atira com -1. Fiquem a até 15cm. No mesmo alvo, é um só ataque para o Stress.
 }
@@ -187,9 +187,9 @@ LMG, BAR e Bazooka exigem 1 Municiador (Rifle). Sargento obrigatório. Máximo 2
 \begin{cardpage}
 
 \cardcell{0}{297}{9}{QG \& DOUTRINAS}{
-\textbf{QG:} Oficial e até 2 auxiliares. \textbf{Escudo:} unidade amiga a até 5cm e mais perto do atirador pode ser alvejada no lugar dele (menos por Tiro Selecionado). \textbf{Rádio} vivo e Equipamento de Rádio no Suporte: PC sem limite de distância.
+\textbf{QG:} Oficial e até 2 auxiliares. \textbf{Escudo:} unidade amiga a até 5cm e mais perto do atirador pode ser alvejada no lugar dele (menos por Tiro Selecionado). \textbf{Rádio} vivo e Equipamento de Rádio no Suporte: PC para ativar ou Reposicionar sem limite de distância.
 
-\textbf{EUA, Fogo de Marcha:} o esquadrão que Avança e atira rola de novo 1 dado de Rifle que falhou. Acerto de Rifle: 2 níveis de Stress.
+\textbf{EUA, Fogo de Marcha:} o esquadrão que Avança e atira rola de novo 1 dado de Rifle que falhou. Nesse tiro, acerto de Rifle dá 2 níveis de Stress.
 \begin{itemize}
 \item \textbf{Regular}: Operador de Rádio extra e Rádio em todos os Suportes; rola de novo 1 Acerto de morteiro por turno.
 \item \textbf{Airborne}: 1 vez por partida, cada esquadrão ignora todo o Stress de um ataque ou Corpo a Corpo.

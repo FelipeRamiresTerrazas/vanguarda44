@@ -30,7 +30,7 @@ Carga de Demolição & 2D6 acertos & 10cm & +3 & Uso único (Engenheiro) \\
 \end{tabular}
 \end{center}
 
-\textbf{Pesada}: a arma não pode atirar se a sua unidade se moveu neste turno (ela pode Correr ou Atirar, nunca Avançar e atirar).
+\textbf{Pesada}: a arma não pode atirar se a sua unidade se moveu neste turno (ela pode Atirar, Correr ou Avançar sem atirar).
 
 \section{Armas Integradas ao Esquadrão}
 
@@ -70,7 +70,7 @@ Quando todos os Assistentes de uma arma forem removidos, restando só o Operador
 \begin{itemize}[leftmargin=1.2cm]
   \item \textbf{A arma nunca para de atirar} por falta de tripulação.
   \item \textbf{-1 permanente} no Teste de Acerto dessa arma (empilha com as outras penalidades).
-  \item \textbf{Sem Avançar}: a arma não pode mais mover e atirar no mesmo turno. Numa Unidade de Suporte, isso significa que a unidade não recebe Avançar. Num esquadrão, o esquadrão ainda pode Avançar, mas essa arma não atira quando ele o faz. Armas Pesadas já seguiam essa restrição.
+  \item \textbf{Sem Avançar}: a arma não pode mais mover e atirar no mesmo turno. Numa Unidade de Suporte, isso significa que a unidade pode Avançar, mas não atira nessa ativação. Num esquadrão, o esquadrão ainda pode Avançar, mas essa arma não atira quando ele o faz. Armas Pesadas já seguiam essa restrição.
   \item \textbf{Habilidades do Assistente} (rolar de novo o dado do Observador do Sniper, por exemplo) deixam de funcionar.
 \end{itemize}
 
@@ -87,7 +87,7 @@ Unidades de Suporte não têm líder próprio. Para se ativar, precisam de 1 PC 
 
 Equipe de 2 homens (Operador e Municiador), montada sobre tripé. É uma arma Pesada.
 
-\textbf{Arco de Fogo}: a HMG só atira em alvos dentro de um arco de 45° à frente do tripé. Girar o tripé faz parte da ordem Atirar se o giro for de até 45°. Para girar mais que isso no mesmo turno, gaste 1 PC de Oficial além do que ativou a unidade (Reposicionar). Uma HMG em Tiro Autônomo não pode Reposicionar.
+\textbf{Arco de Fogo}: a HMG só atira em alvos dentro de um arco de 45° à frente do tripé. Ao implantar e ao terminar um movimento, aponte o tripé para onde quiser. Girar o tripé faz parte da ordem Atirar se o giro for de até 45°. Para girar mais que isso no mesmo turno, gaste 1 PC de Oficial além do que ativou a unidade (Reposicionar). Uma HMG em Tiro Autônomo não pode Reposicionar.
 
 \textbf{Supressão}: qualquer acerto da HMG sobe 2 níveis de Stress no alvo, mesmo sem baixas.
 
@@ -101,7 +101,7 @@ Equipe de 2 homens: o Atirador (fuzil de precisão) e o Observador. Alcance de 1
 
 \textbf{Tiro Normal}: 1 dado, Sequência de Disparo padrão.
 
-\textbf{Tiro Selecionado}: em vez do Tiro Normal, o jogador escolhe qualquer miniatura inimiga visível como alvo, inclusive Sargentos, Oficiais, Municiadores, Operadores de Rádio e Médicos. O Teste de Acerto precisa de 5+, com os modificadores normais. Se acertar, a miniatura morre: não há Passo B nem teste de Médico. O Sniper precisa ver a própria miniatura: num edifício, só pode escolher quem está a até 2,5cm da abertura. O alvo sobe 1 nível de Stress.
+\textbf{Tiro Selecionado}: em vez do Tiro Normal, o jogador escolhe qualquer miniatura inimiga visível como alvo, inclusive Sargentos, Oficiais, Municiadores, Operadores de Rádio e Médicos. O Teste de Acerto precisa de 5+, com os modificadores normais e a cobertura da própria miniatura. Se acertar, a miniatura morre: não há Passo B nem teste de Médico. O Sniper precisa ver a própria miniatura: num edifício, só pode escolher quem está a até 2,5cm da abertura. O alvo sobe 1 nível de Stress.
 
 \textbf{O Observador}: enquanto o Observador estiver vivo e a até 2,5cm do Atirador, a equipe pode rolar de novo 1 dado de Acerto que falhou, uma vez por turno. Um 6 que não se confirmou também falhou.
 
@@ -207,9 +207,11 @@ Um esquadrão pode estar dividido entre o interior e o exterior de um edifício.
 
 Uma miniatura a até 2,5cm de uma abertura (porta, janela) ou de uma esquina de parede tem Linha de Visão através dela. Meça a visão e o alcance a partir da abertura ou da esquina.
 
-\textbf{Quantos atiram}: por uma porta ou janela atiram até 4 homens da unidade em cada disparo. Se ela tem visão do alvo por duas aberturas, são 4 por cada uma.
+\textbf{Quantos atiram}: por uma porta ou janela atiram até 4 homens da unidade em cada disparo. Se ela tem visão do alvo por duas aberturas, são 4 por cada uma. O Municiador que não atira não conta nesse limite. As esquinas não têm limite.
 
-\textbf{Quem atira de fora}: se você vê uma porta ou janela do andar em que o inimigo está, pode atirar na unidade inteira, em Cobertura Pesada, mesmo que nenhum homem esteja junto à abertura. Meça até a abertura. O defensor escolhe as baixas entre todos os homens de dentro. A mesma visão serve para declarar uma carga.
+\textbf{Quem atira de fora}: se você vê uma porta ou janela do andar em que o inimigo está, pode atirar na unidade inteira, em Cobertura Pesada, mesmo que nenhum homem esteja junto à abertura. Meça até a abertura. O defensor escolhe as baixas entre todos os homens de dentro. A mesma visão serve para declarar uma carga e para observar para um morteiro.
+
+\textbf{Pela esquina}, a visão vale nos dois sentidos: quem está a até 2,5cm dela pode ser alvejado por ela, em Cobertura Pesada.
 
 \begin{diagrama}{Ocupação Parcial e Aresta de Disparo num mesmo edifício.}
 \input{figuras/edificio}
@@ -221,14 +223,14 @@ Uma miniatura a até 2,5cm de uma abertura (porta, janela) ou de uma esquina de 
 Uma unidade carrega contra um edifício entrando por uma porta ou janela, ao custo normal de 5cm. A carga contra um andar é \textbf{contra todas as unidades inimigas nele}. Basta a primeira miniatura ter movimento para entrar: as outras vêm atrás. Cada uma que não estiver Abaixada pode fazer Fogo de Reação, e todos os homens dos dois lados naquele andar lutam, mesmo sem contato de base. Some as baixas de cada lado. O dono reparte as dele entre as suas unidades, e o resultado vale para todas elas.
 
 \begin{itemize}[leftmargin=1.2cm]
-  \item \textbf{Se o defensor perde}, sai pela abertura mais distante do vencedor e completa o recuo do lado de fora. Se não houver outra abertura, não pode recuar e é destruído.
+  \item \textbf{Se o defensor perde}, sai pela abertura mais distante do vencedor e recua 10cm a partir dela. Se não houver outra abertura, não pode recuar e é destruído.
   \item \textbf{Se o atacante perde ou empata}, recua para fora por onde entrou, e a distância conta a partir da abertura.
 \end{itemize}
 
 \textbf{Outro andar}: quem já está dentro pode carregar contra o andar vizinho pela escada, ao custo de 5cm, sem precisar ver o alvo. Os homens daquele andar veem o topo da escada e podem fazer Fogo de Reação, todos eles. A escada é a única entrada e a única saída de um andar de cima: ninguém entra nem sai pelas janelas dele. Quem perde lá em cima para um inimigo que veio pela escada não pode recuar.
 
-\textbf{Homens do lado de fora}: uma carga que não entra no edifício é um Corpo a Corpo comum (Regra~\ref{sec:cqc}).
+\textbf{Homens do lado de fora}: uma carga que não entra no edifício é um Corpo a Corpo comum (Regra~\ref{sec:cqc}), só contra os homens que estão fora.
 
 \subsection{Ponto Cego}
 
-Miniaturas em andares superiores não podem atirar em inimigos no térreo a menos de 5cm da parede do edifício.
+Miniaturas em andares superiores não podem atirar em inimigos do lado de fora, no nível do chão, a menos de 5cm da parede do edifício.

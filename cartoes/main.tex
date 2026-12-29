@@ -29,8 +29,8 @@
 \item \textbf{1 Avançar}: move 15cm e atira com -1
 \item \textbf{2 Correr}: move 30cm, não atira; carga
 \item \textbf{3 Atirar}: parado, sem penalidade
-\item \textbf{4 Reagrupar}: -1D6 de Stress
-\item \textbf{5 Emboscada}: atira em reação, com +1
+\item \textbf{4 Reagrupar}: só com Stress; -1D6
+\item \textbf{5 Emboscada}: reage, com +1, a quem se moveu ou vai atirar
 \item \textbf{6 Abaixar}: -1 para quem atirar nela
 \end{itemize}
 
@@ -48,12 +48,13 @@
 \begin{itemize}
 \item \textbf{Difícil} (bosque, lama, escombros, arame): não pode Correr. Uma carga pode cruzá-lo com no máximo 15cm, menos o arame.
 \item \textbf{Estrada}: +5cm na Corrida, mas nunca conta como cobertura.
-\item \textbf{Obstáculo} (cerca, muro baixo): perde 5cm para atravessar.
+\item \textbf{Obstáculo} (cerca, muro baixo, trincheira): perde 5cm para atravessar.
+\item \textbf{Arame}: só com Avançar, e o movimento termina do outro lado.
 \item \textbf{Edifício}: entrar, sair ou mudar de andar custa 5cm.
 \item \textbf{Intransponível}: rio fundo, penhasco, campo alagado.
 \end{itemize}
 
-\textbf{Bosques:} Cobertura Leve. Mais de 10cm de bosque entre atirador e alvo bloqueia a visão.
+\textbf{Bosques:} Cobertura Leve. Mais de 10cm de bosque entre atirador e alvo bloqueia a visão. Com o atirador no bosque, a até 5cm da beira, o bosque não cobre o alvo lá fora.
 
 \textbf{Muros e cercas:} protegem quem está a até 5cm, do lado oposto ao atirador.
 
@@ -61,7 +62,7 @@
 }
 
 \cardcell{0}{149}{3}{SEQUÊNCIA DE DISPARO}{
-\textbf{Passo A, Acerto (base 4+).} Dados: Rifle 1, SMG 2, LMG 4, BAR 3, HMG 5.
+\textbf{Passo A, Acerto (base 4+).} Dados: Rifle 1, SMG 2, LMG 4, BAR 3, HMG 5. O Municiador não atira quando a arma atira.
 \begin{itemize}
 \item Cobertura Leve -1, Pesada -2, Bunker -3
 \item Alvo Abaixado -1
@@ -82,12 +83,15 @@
 \cardcell{105}{149}{4}{CORPO A CORPO}{
 \textbf{Carga:} ordem Correr até o contato, com alvo visível. Em Terreno Difícil, no máximo 15cm.
 
-\textbf{Fogo de Reação:} o alvo, se não estiver Abaixado, atira antes com -1. Meça no ponto da carga mais próximo dele. O Stress sofrido não encurta a carga, mas no Nível 6 ela falha. Quem está em Emboscada escolhe um dos dois disparos.
+\textbf{Fogo de Reação:} o alvo, se não estiver Abaixado, atira antes com -1. Vale contra cada carga, mesmo se ele já agiu. Meça no ponto da carga mais próximo dele. No Nível 6 de Stress, a carga falha. Emboscada ou Reação, nunca as duas.
 
 \textbf{Combate:} os dois lados rolam ao mesmo tempo 1D6 por miniatura (\textbf{2 dados com SMG}) contra o Dano do inimigo: 3+, 4+ ou 5+. Sem cobertura nem Médico.
 
+\textbf{Assalto com SMG} (maioria de SMG na carga): a Reação sofre -2 em vez de -1, e cada SMG que carrega rola 3 dados.
+
 \textbf{Resultado:}
 \begin{itemize}
+\item \textbf{Só um lado de pé}: ele vence, sem recuo nem Stress.
 \item \textbf{Perdedor}: +2 Stress e recua 10cm. Por 3 ou mais, ou sem recuo, é destruído.
 \item \textbf{Vencedor}: pode mover 5cm.
 \item \textbf{Empate}: +1 Stress nos dois; atacante recua 5cm.
@@ -115,7 +119,7 @@
 
 \textbf{Comando:} Mostarda, Sargento, 1 PC (só o próprio esquadrão). Vinho, Tenente, 2 PC, 15cm. Laranja, Capitão, 3 PC, 30cm.
 
-\textbf{Intervenção:} 1 PC de Oficial; outra unidade no raio passa sem Teste de Ordem.
+\textbf{Intervenção:} 1 PC de Oficial; outra unidade no raio passa sem Teste de Ordem. Declare antes de rolar.
 
 \textbf{Sargento morto:} sem PC e -1 no Teste de Ordem. \textbf{Oficial morto:} o pelotão perde os PC dele.
 
@@ -141,17 +145,17 @@ LMG, BAR e Bazooka exigem 1 Municiador (Rifle). Sargento obrigatório. Máximo 2
 
 \textbf{Médico:} -1 Stress no início de cada ativação do esquadrão.
 
-\textbf{Engenheiro:} corta arame sem teste; desarma mina com 4+ (1 = baixa); Carga de Demolição a até 10cm, 4+, 2D6 acertos, uma vez.
+\textbf{Engenheiro:} corta arame sem teste; desarma mina com 4+ (1 = baixa); Carga de Demolição (Atirar, Avançar ou Engenharia) a até 10cm, 4+, 2D6 acertos, uma vez.
 }
 
 \cardcell{0}{149}{7}{ARMAS DE SUPORTE}{
 \textbf{Bazooka} (Pesada): 4+ acerta, ignora cobertura. Dano 1D6: 1 a 3 mata 1; 4 a 6 mata 2, se houver outro inimigo a até 5cm.
 
-\textbf{Granada:} 15cm, só contra Cobertura Pesada, 1 por esquadrão. Dano como a Bazooka.
+\textbf{Granada:} 15cm, só contra Cobertura Pesada ou Bunker, 1 por esquadrão. Dano como a Bazooka.
 
 \textbf{Pesadas} (Bazooka, HMG, Morteiro Pesado): não atiram se a unidade se moveu.
 
-\textbf{Morteiros:} basta um aliado ver o alvo. 1º tiro 6, 2º 5+, 3º em diante 4+; recomeça se o alvo se mover. Sem modificadores. Leve 1D3 acertos, Pesado 1D6, direto ao Passo B. Fumaça 1 vez por partida.
+\textbf{Morteiros:} basta um aliado ver o alvo. 1º tiro 6, 2º 5+, 3º em diante 4+; recomeça se o alvo se mover. Ignora cobertura, Abaixar e Longa Distância. Leve 1D3 acertos, Pesado 1D6, direto ao Passo B. Fumaça: 4+, 1 vez por partida; se errar, não gasta.
 
 \textbf{Fogo Dividido} (1 PC): cada arma de suporte escolhe seu alvo; o resto atira junto.
 
@@ -188,7 +192,7 @@ LMG, BAR e Bazooka exigem 1 Municiador (Rifle). Sargento obrigatório. Máximo 2
 \textbf{EUA, Fogo de Marcha:} o esquadrão que Avança e atira rola de novo 1 dado de Rifle que falhou. Acerto de Rifle: 2 níveis de Stress.
 \begin{itemize}
 \item \textbf{Regular}: Operador de Rádio extra e Rádio em todos os Suportes; rola de novo 1 Acerto de morteiro por turno.
-\item \textbf{Airborne}: ignora 1 nível de Stress por turno (soma com Veterano).
+\item \textbf{Airborne}: 1 vez por partida, cada esquadrão ignora todo o Stress de um ataque ou Corpo a Corpo.
 \end{itemize}
 
 \textbf{Alemanha, Fogo Contínuo:} LMG ou HMG que usou Atirar rola de novo 1 dado de Acerto que falhou. Operação Solo: -2.

@@ -92,9 +92,13 @@ def partidas_do(nome, op):
             for a, d in ((eua, ale), (ale, eua))
         ]
     if nome == "prontas":
-        a = lista(eua, estrutura="secao", esquadroes=["bar_smg", "linha_med"], apoio=("hmg",))
-        b = lista(ale, estrutura="secao", esquadroes=["padrao", "base"], apoio=("sniper",))
-        return [(f"forças prontas do livro, {c}", c, a, b, False) for c in ("encontro", "captura")]
+        # o livro manda jogar a primeira partida sem Doutrinas
+        saida = []
+        for nome, x, y in (("sem Doutrinas", "sem doutrina", "sem doutrina"), ("com Doutrinas", eua, ale)):
+            a = lista(x, estrutura="secao", esquadroes=["bar_smg", "linha_med"], apoio=("hmg",))
+            b = lista(y, estrutura="secao", esquadroes=["padrao", "base"], apoio=("sniper",))
+            saida += [(f"prontas {nome}, {c}", c, a, b, False) for c in ("encontro", "captura")]
+        return saida
     if nome == "esquadroes":
         b = lista("sem doutrina")
         return [
@@ -144,7 +148,7 @@ NOMES = LIVRO + MINILIVROS + ["prontas", "exercitos", "esquadroes"]
 
 def joga(tarefa):
     """Joga uma partida. Com troca, as listas mudam de lado da mesa para não favorecer ninguém."""
-    semente, cenario, a, b, regras, plano, troca, narrar = tarefa
+    semente, cenario, a, b, regras, plano, troca, narrar, turnos = tarefa
     um = force(**dict(a, side=1 if troca else 0))
     dois = force(**dict(b, side=0 if troca else 1))
     registro = [] if narrar else None
@@ -156,6 +160,8 @@ def joga(tarefa):
         policy=(1.6, 1.6),
         log=registro,
     )
+    if turnos:
+        g.maxturn = turnos
     g.assault = [False, plano] if troca else [plano, False]
     g.play()
     v = g.over
@@ -171,7 +177,7 @@ def mede(pool, titulo, cenario, a, b, ataque, op):
     saida = []
     for plano in PLANOS if ataque else ["cauteloso"]:
         tarefas = [
-            (op.semente + i, cenario, a, b, op.regras, PLANOS[plano], not ataque and i % 2 == 1, False)
+            (op.semente + i, cenario, a, b, op.regras, PLANOS[plano], not ataque and i % 2 == 1, False, op.turnos)
             for i in range(op.partidas)
         ]
         c = Counter(pool.map(joga, tarefas, chunksize=10))
@@ -194,7 +200,7 @@ def narra(op, nomes):
     """Mostra uma partida inteira, dado a dado."""
     titulo, cenario, a, b, ataque = partidas_do(nomes[0], op)[0]
     plano = PLANOS["assalto"] if ataque else False
-    registro, v, g = joga((op.semente, cenario, a, b, op.regras, plano, False, True))
+    registro, v, g = joga((op.semente, cenario, a, b, op.regras, plano, False, True, op.turnos))
     print(f"{titulo} (semente {op.semente}). A é o primeiro lado, B é o outro.\n")
     print("\n".join(registro))
     print("\nResultado:", {0: "vence A", 1: "vence B", None: "empate"}[v], f"(PV {g.vp[0]} a {g.vp[1]})")
@@ -225,6 +231,7 @@ def main():
         "--estrutura", choices=ESTRUTURAS, default="pelotao", help="tamanho da força (padrão: pelotao)"
     )
     p.add_argument("--reforcos", type=int, help="troca o número de Reforços do Atacante")
+    p.add_argument("--turnos", type=int, help="troca a duração do cenário")
     p.add_argument(
         "--regra", type=regra, action="append", default=[], metavar="nome=valor", help="troca uma regra"
     )

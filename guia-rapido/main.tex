@@ -6,7 +6,7 @@
 % vanguarda44.sty carrega geometry com margem 2.4cm, pensada para o livro
 % em coluna unica; aqui, com o guia em duas colunas, sobrescrevemos so
 % neste documento para aproveitar mais a largura da folha.
-\geometry{a4paper, left=1.6cm, right=1.6cm, top=2cm, bottom=2cm}
+\geometry{a4paper, left=1.6cm, right=1.6cm, top=1.8cm, bottom=1.6cm}
 
 % Espacos menores para o guia caber em duas folhas
 \titlespacing*{\section}{0pt}{9pt}{4pt}
@@ -29,15 +29,13 @@
 {\itshape ``Tudo que você precisa para jogar sua primeira partida''\par}
 \end{center}
 
-\vspace{8pt}
-
-Este guia ensina o essencial do Vanguarda 44 em poucas páginas: como os turnos funcionam, como mover, atirar e reagir sob fogo, e como montar um esquadrão. Para armas de apoio em detalhe, doutrinas nacionais e cenários completos, consulte o \textit{Livro de Regras}. Este guia é o ponto de partida, não o manual completo.
+Este guia ensina o essencial do Vanguarda 44: turnos, movimento, tiro, Stress e como montar um esquadrão. O resto está no \textit{Livro de Regras}.
 
 \begin{multicols}{2}
 
 \section{Visão Geral}
 
-Vanguarda 44 é um jogo de miniaturas da Segunda Guerra Mundial jogado em turnos. Cada jogador comanda um pelotão de infantaria com apoio de armas especiais. O objetivo é cumprir a missão do cenário (capturar um ponto, destruir o inimigo) antes do adversário. Quase tudo se resolve com dados de 6 lados (d6).
+Vanguarda 44 é um jogo de miniaturas da Segunda Guerra Mundial jogado em turnos. Cada jogador comanda um pelotão de infantaria com apoio de armas especiais. O objetivo é cumprir a missão do cenário (capturar um ponto, destruir o inimigo) antes do adversário.
 
 O jogo gira em torno de duas ideias. A primeira são os \textbf{Pontos de Comando (PC)}, gerados pelos líderes e usados para coordenar unidades. A segunda é o \textbf{Dado de Stress}: o medo se acumula, e uma unidade sob fogo pesado fica mais lenta, pior de mirar e pode entrar em pânico, mesmo sem sofrer baixas.
 
@@ -45,7 +43,7 @@ O jogo gira em torno de duas ideias. A primeira são os \textbf{Pontos de Comand
 
 Cada unidade em campo tem um Dado de Ordem (um d6 da sua cor) num saco comum. Os jogadores sorteiam um dado por vez: o dono daquela cor ativa uma de suas unidades que ainda não agiu. O turno acaba quando o saco esvazia.
 
-Esquadrões (que têm Sargento) e o QG do Oficial se ativam sem gastar nada. Unidades de Suporte sem líder, como uma Metralhadora Pesada, precisam que um Oficial a até 15cm (30cm para Capitão) gaste 1 PC, ou só podem atirar de forma Autônoma, com -1.
+Esquadrões (que têm Sargento) e o QG do Oficial se ativam sem gastar nada. Unidades de Suporte sem líder, como uma Metralhadora Pesada, precisam que um Oficial a até 15cm (30cm para Capitão) gaste 1 PC, ou só podem atirar de forma Autônoma, com -1. Se o QG tem um Operador de Rádio vivo e a unidade tem Equipamento de Rádio, a distância não importa.
 
 \begin{center}
 \footnotesize
@@ -63,7 +61,7 @@ Capitão & Laranja & 3 \\
 
 PC são gerados no início do turno e perdidos no fim. O PC do Sargento só serve ao seu esquadrão, para ordens especiais como Fogo Dividido. O PC do Oficial serve a qualquer unidade no seu raio.
 
-Quando ativada, a unidade escolhe uma de seis ordens, na sequência das faces do dado (1 a 6): \textbf{Avançar} (move 15cm e atira com -1), \textbf{Correr} (move o dobro, não atira, e é como se entra em corpo a corpo), \textbf{Atirar} (parada, sem penalidade), \textbf{Reagrupar} (reduz o Stress em 1D6), \textbf{Emboscada} (espera e atira em reação a um inimigo, com +1) ou \textbf{Abaixar} (se joga no chão: -1 para quem atirar nela).
+Quando ativada, a unidade escolhe uma de seis ordens, na sequência das faces do dado (1 a 6): \textbf{Avançar} (move 15cm e atira com -1), \textbf{Correr} (move o dobro, não atira, e é como se entra em corpo a corpo), \textbf{Atirar} (parada, sem penalidade), \textbf{Reagrupar} (só com Stress: reduz o Nível em 1D6), \textbf{Emboscada} (espera e atira, com +1, num inimigo visível que acabou de se mover ou que vai atirar) ou \textbf{Abaixar} (se joga no chão: -1 para quem atirar nela).
 
 Para executar a ordem, role 1D6 no \textbf{Teste de Ordem}: 4+ para tropas Inexperientes, 3+ para Regulares e 2+ para Veteranas. Reagrupar e Abaixar passam sem teste. Se falhar, a unidade fica Abaixada e não age mais neste turno. No fim do turno todos os dados voltam ao saco, e quem está Abaixado ou em Emboscada fica com um marcador. Se uma unidade for destruída, ou disparar uma Emboscada mantida, antes de ser ativada no turno, retire do saco 1 dado da cor dela.
 
@@ -71,13 +69,11 @@ Para executar a ordem, role 1D6 no \textbf{Teste de Ordem}: 4+ para tropas Inexp
 
 A infantaria move 15cm com Avançar e 30cm com Correr. Ao fim do movimento, cada miniatura precisa estar a até 2,5cm de outra da mesma unidade (Coesão).
 
-Em Terreno Difícil (bosques, lama, escombros), a infantaria não pode Correr (uma carga pode cruzá-lo com no máximo 15cm, menos arame farpado). Estradas dão +5cm na corrida, mas quem está nelas nunca conta como em cobertura. Cercas e muros baixos custam 5cm para atravessar e protegem quem está a até 5cm deles, do lado oposto ao atirador. Bosques dão Cobertura Leve, e mais de 10cm de bosque bloqueia a visão.
+Em Terreno Difícil (bosques, lama, escombros), a infantaria não pode Correr (uma carga pode cruzá-lo com no máximo 15cm, menos arame farpado). Estradas dão +5cm na corrida, mas quem está nelas nunca conta como em cobertura. Cercas e muros baixos custam 5cm para atravessar e protegem quem está a até 5cm deles, do lado oposto ao atirador. Bosques dão Cobertura Leve, e mais de 10cm de bosque bloqueia a visão. Entrar ou sair de uma casa por porta ou janela custa 5cm, e dentro dela a cobertura é Pesada.
 
 \section{Disparo}
 
-O disparo é resolvido em três passos, sempre pelo atacante.
-
-No \textbf{Passo A (Acerto)}, cada miniatura rola o número de dados da sua arma (Rifle 1, SMG 2, LMG 4). A base é 4+, com modificadores cumulativos:
+No \textbf{Passo A (Acerto)}, cada miniatura rola o número de dados da sua arma (Rifle 1, SMG 2, BAR 3, LMG 4, HMG 5). O Municiador não atira quando a arma dele atira. A base é 4+, com modificadores cumulativos:
 
 \begin{center}
 \footnotesize
@@ -102,7 +98,7 @@ Um 1 natural sempre erra. Se o número passar de 6, só um 6 acerta, e ele preci
 
 No \textbf{Passo B (Dano)}, role de novo os dados que acertaram. O número depende da qualidade do alvo: Inexperiente 3+, Regular 4+, Veterana 5+.
 
-No \textbf{Passo C}, cada sucesso remove 1 miniatura. Se houve ao menos 1 acerto, o alvo sobe 1 nível de Stress (2 níveis para LMG, HMG e explosivos).
+No \textbf{Passo C}, cada sucesso remove 1 miniatura. Se houve ao menos 1 acerto, o alvo sobe 1 nível de Stress (2 níveis para LMG, BAR, HMG, Bazooka e Morteiro Pesado).
 
 \begin{quote}
 \itshape Exemplo: 8 fuzileiros atiram parados contra um esquadrão Regular em Cobertura Leve. Precisam de 5+ e acertam 3. Esses 3 dados rolam de novo contra 4+ e causam 1 baixa. O alvo remove 1 miniatura e sobe 1 nível de Stress.
@@ -110,13 +106,15 @@ No \textbf{Passo C}, cada sucesso remove 1 miniatura. Se houve ao menos 1 acerto
 
 \section{Corpo a Corpo}
 
-Para atacar corpo a corpo, use Correr e mova até o contato. O alvo, se não estiver Abaixado, pode fazer Fogo de Reação antes, com -1. Depois, os dois lados rolam 1D6 por miniatura (2 dados para quem tem SMG), ao mesmo tempo, contra o número de Dano do inimigo. Quem causar mais baixas vence. O perdedor recua 10cm e sobe 2 níveis de Stress; se perdeu por 3 ou mais, é destruído.
+Para atacar corpo a corpo, use Correr e mova até o contato. O alvo, se não estiver Abaixado, pode fazer Fogo de Reação antes, com -1. Depois, os dois lados rolam 1D6 por miniatura (2 dados para quem tem SMG), ao mesmo tempo, contra o número de Dano do inimigo. Quem causar mais baixas vence. O perdedor recua 10cm e sobe 2 níveis de Stress; se perdeu por 3 ou mais, é destruído. No empate, os dois sobem 1 nível e o atacante recua 5cm. Se só um lado ainda tem homens de pé, ele vence, seja qual for a conta, e não recua.
+
+Quando a maioria dos que carregam tem SMG, é um \textbf{Assalto}: o Fogo de Reação sofre -2 em vez de -1, e cada SMG deles rola 3 dados.
 
 \section{Moral e o Dado de Stress}
 
-O medo é representado por um único d6 vermelho ao lado de cada unidade sob pressão, mostrando o Nível de Stress (1 a 6). Uma unidade sem stress não tem dado: basta olhar a mesa para ver quem está sob pressão.
+O medo é representado por um único d6 vermelho ao lado de cada unidade sob pressão, mostrando o Nível de Stress (1 a 6).
 
-Armas leves sobem 1 nível; LMG, HMG e explosivos sobem 2. O nível nunca passa de 6, e tropas Veteranas ignoram o primeiro nível que subiriam a cada turno. Não há teste extra de moral: os efeitos abaixo se aplicam direto.
+Armas leves sobem 1 nível; LMG, BAR, HMG, Bazooka e Morteiro Pesado sobem 2. O nível nunca passa de 6, e tropas Veteranas ignoram o primeiro nível que subiriam a cada turno.
 
 \begin{center}
 \footnotesize
@@ -126,17 +124,21 @@ Armas leves sobem 1 nível; LMG, HMG e explosivos sobem 2. O nível nunca passa 
 \textcolor{white}{\textbf{Nível}} & \textcolor{white}{\textbf{Efeito}} \\
 \midrule
 1 a 2 & -5cm no movimento \\
-3 a 5 & -10cm no movimento, -1 no Acerto, sem tiro a Longa Distância \\
+3 a 5 & -10cm no movimento, -1 no Acerto, sem tiro a Longa Distância, não controla objetivos \\
 6 & Pânico: a unidade foge e é removida \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-Para reduzir o Stress, use a ordem Reagrupar: a unidade não move nem atira e reduz o Stress em 1D6. Um Oficial próximo também pode gastar 1 PC para que outra unidade passe automaticamente no Teste de Ordem.
+Para reduzir o Stress, use a ordem Reagrupar: a unidade não move nem atira e reduz o Stress em 1D6. Um Oficial próximo também pode gastar 1 PC para que outra unidade passe automaticamente no Teste de Ordem. Declare antes de rolar.
+
+\section{Controlando um Objetivo}
+
+Você controla um objetivo se tem uma unidade com alguma miniatura a até 7,5cm do marcador e o inimigo não tem nenhuma. Unidades Abaixadas ou com Stress 3 ou mais não contam. Na Captura de Objetivos, uma boa primeira partida, há 3 marcadores na linha central: um no meio da mesa e um a 45cm para cada lado. No fim do turno 6, cada um vale 3 pontos, e cada unidade inimiga destruída vale 1.
 
 \section{Montando seu Esquadrão}
 
-Cada Esquadrão de Infantaria tem exatamente 10 Slots de Dado. Toda arma ocupa slots, e o número de slots é também quantos dados ela rola.
+Cada Esquadrão de Infantaria tem exatamente 10 Slots de Dado. Cada arma ou especialista ocupa um número de slots.
 
 \begin{center}
 \footnotesize
@@ -156,15 +158,15 @@ Engenheiro & 2 \\
 \end{tabular}
 \end{center}
 
-A formação padrão é 1 Sargento com SMG (2), 1 Equipe de LMG com Operador e Municiador (4 + 1) e 3 Fuzileiros (3): 6 homens e 10 slots. Trocar armas cria uma escolha real: mais homens para absorver baixas, ou mais poder de fogo numa unidade mais frágil.
+A formação padrão é 1 Sargento com SMG (2), 1 Equipe de LMG com Operador e Municiador (4 + 1) e 3 Fuzileiros (3): 6 homens e 10 slots.
 
-O jogo não usa pontos. Quantos esquadrões e armas de apoio você leva depende do comandante: uma Seção (Tenente, 2 esquadrões, 1 apoio), um Pelotão (Tenente, 3 esquadrões, 2 apoios) ou um Pelotão Reforçado (Capitão, 5 esquadrões, 4 apoios).
+Quantos esquadrões e armas de apoio você leva depende do comandante: uma Seção (Tenente, 2 esquadrões, 1 apoio), um Pelotão (Tenente, 3 esquadrões, 2 apoios) ou um Pelotão Reforçado (Capitão, 5 esquadrões, 4 apoios).
 
-Para a primeira partida, usem estas duas Seções prontas, com tropas Regulares:
+Para a primeira partida, usem estas duas forças prontas, com tropas Regulares:
 
 \begin{itemize}[leftmargin=0.5cm,topsep=3pt,itemsep=2pt]
-  \item \textbf{Estados Unidos}: QG com Tenente, Operador de Rádio e Ajudante. 1º Esquadrão com Sargento SMG, BAR com Municiador e 4 Fuzileiros. 2º Esquadrão com Sargento SMG, Médico e 7 Fuzileiros. Apoio: HMG.
-  \item \textbf{Alemanha}: QG igual. 1º Esquadrão com Sargento SMG, LMG com Municiador e 3 Fuzileiros. 2º Esquadrão com Sargento Rifle, LMG com Municiador e 4 Fuzileiros. Apoio: Sniper.
+  \item \textbf{Estados Unidos}: QG com Tenente, Operador de Rádio e Ajudante. 1º Esquadrão com Sargento SMG, BAR com Municiador e 4 Fuzileiros. 2º Esquadrão com Sargento SMG, Médico e 7 Fuzileiros. Apoio: HMG com Equipamento de Rádio.
+  \item \textbf{Alemanha}: QG igual. 1º Esquadrão com Sargento SMG, LMG com Municiador e 3 Fuzileiros. 2º Esquadrão com Sargento Rifle, LMG com Municiador e 4 Fuzileiros. Apoio: Sniper com Equipamento de Rádio.
 \end{itemize}
 
 O \textbf{Médico} reduz 1 nível de Stress do seu esquadrão no início de cada ativação e, uma vez por turno, salva uma baixa a até 15cm com 5 ou 6 em 1D6 (não contra explosivos, Tiro Selecionado ou corpo a corpo).
@@ -185,26 +187,22 @@ LMG / BAR & 75cm \\
 HMG & 90cm \\
 Sniper & 100cm (ignora LD) \\
 Bazooka & 30cm \\
-Granada & 15cm (só Cob.\ Pesada) \\
+Granada & 15cm (só Cob.\ Pesada ou Bunker) \\
 Morteiro Leve & 30 a 60cm \\
 Morteiro Pesado & a partir de 50cm \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-A \textbf{LMG} atira com força total parada, ou com -1 se a unidade se moveu. A \textbf{Bazooka} não atira se a unidade se moveu e usa um perfil explosivo: 1D6 para acertar (4+) e 1D6 de dano (1 a 3 mata 1 soldado; 4 a 6 mata 2, se houver outro inimigo a até 5cm). A \textbf{HMG} sobe 2 níveis de Stress em qualquer acerto. O \textbf{Sniper} tem 100cm de alcance e, com o Tiro Selecionado (5+), mata qualquer miniatura visível. O \textbf{Morteiro} precisa de Ajuste de Mira: o primeiro tiro exige 6, o segundo 5+ e os seguintes 4+, recomeçando se o alvo se mover.
+A \textbf{LMG} atira com força total parada, ou com -1 se a unidade se moveu. A \textbf{Bazooka} não atira se a unidade se moveu e usa um perfil explosivo: 1D6 para acertar (4+) e 1D6 de dano (1 a 3 mata 1 soldado; 4 a 6 mata 2, se houver outro inimigo a até 5cm). A \textbf{HMG} rola 5 dados, só atira num arco de 45° à sua frente, não atira se a equipe se moveu e sobe 2 níveis de Stress em qualquer acerto. O \textbf{Sniper} tem 100cm de alcance e, com o Tiro Selecionado (5+), mata qualquer miniatura visível. Com o Observador vivo, rola de novo 1 dado de Acerto que falhou por turno. O \textbf{Morteiro} precisa de Ajuste de Mira: o primeiro tiro exige 6, o segundo 5+ e os seguintes 4+, recomeçando se o alvo se mover.
 
 Uma regra vale para todas essas armas: se o Operador morrer, um Assistente assume; se os Assistentes acabarem, a arma nunca para de atirar, mas sofre -1 permanente no Acerto e não pode mais mover e atirar no mesmo turno.
 
-\section{Modo Rápido (partidas de até 45 minutos)}
+\section{Modo Rápido}
 
-Para uma partida mais curta, simplifique algumas regras. Use uma Seção por lado (1 Tenente, 2 Esquadrões e 1 Escolha de Apoio). Não use Fogo Dividido nem Fogo e Movimento: a unidade inteira Avança, Corre ou Atira como um bloco. No lugar da Sequência de Disparo, cada miniatura que pode atirar rola 1 dado, seja qual for a arma de tiro direto, e causa 1 baixa com 5 ou 6, ou só com 6 se o alvo estiver em cobertura. Não há outros modificadores. O alvo que sofrer baixas sobe Stress pela arma mais pesada que atirou. Morteiros disparam sem Ajuste de Mira, sempre precisando de 5+.
+Para ensinar o jogo, ou quando o tempo é curto, cada disparo tem uma rolagem só: role os dados de cada arma, e cada 5 ou 6 é uma baixa, ou só cada 6 se o alvo estiver em cobertura ou Abaixado. Não há outros modificadores. O alvo com baixas sobe Stress pela arma mais pesada. Morteiros acertam sempre com 5+ e seguem para o Passo B.
 
-Ignore as exceções de doutrina ao Nível 6 de Stress: toda unidade que chegar lá foge. A partida tem 6 turnos, e vence quem controlar mais objetivos ou, em empate, quem tiver menos baixas.
-
-\bigskip
-
-\noindent Isso é tudo que você precisa para começar. Bons combates, soldado. Quando quiser se aprofundar em granadas, engenheiros, doutrinas nacionais e cenários completos, consulte o \textit{Livro de Regras}.
+Bons combates, soldado.
 
 \end{multicols}
 

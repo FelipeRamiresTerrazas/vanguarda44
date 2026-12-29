@@ -7,9 +7,9 @@ Um esquadrão bem montado é a diferença entre uma força equilibrada e um band
 
 \section{Slots de Dado}
 
-Vanguarda 44 não usa pontos. Cada Esquadrão de Infantaria tem exatamente \textbf{10 Slots de Dado}, e cada arma ou especialista ocupa um número de slots. Para armas comuns, o número de slots é também o número de dados que a miniatura rola ao atirar.
+Cada Esquadrão de Infantaria tem exatamente \textbf{10 Slots de Dado}, e cada arma ou especialista ocupa um número de slots. Para armas comuns, o número de slots é também o número de dados que a miniatura rola ao atirar.
 
-Os slots valem só para a composição interna do esquadrão. Quantos esquadrões e unidades de suporte você leva depende do comandante escolhido, na Estrutura de Força (Seção~\ref{sec:estrutura-forca}).
+Os slots valem só para a composição interna do esquadrão. Quantos esquadrões e unidades de suporte você leva depende do comandante escolhido, na Estrutura de Força (Regra~\ref{sec:estrutura-forca}).
 
 \subsection{Custo em Slots}
 \label{sec:custo-slots}
@@ -24,9 +24,9 @@ Fuzileiro (Rifle) & 1 & \\
 Sargento com Rifle & 1 & Obrigatório: 1 por esquadrão (Rifle ou SMG) \\
 Sargento com SMG & 2 & \\
 Soldado com SMG & 2 & \\
-Operador de LMG & 4 & Exige 1 Municiador (Fuzileiro) \\
-Operador de BAR & 3 & Exige 1 Municiador (Fuzileiro) \\
-Operador de Bazooka / Panzerschreck & 2 & Exige 1 Municiador (Fuzileiro) \\
+Operador de LMG & 4 & Exige 1 Municiador (Fuzileiro, 1 slot) \\
+Operador de BAR & 3 & Exige 1 Municiador (Fuzileiro, 1 slot) \\
+Operador de Bazooka / Panzerschreck & 2 & Exige 1 Municiador (Fuzileiro, 1 slot) \\
 Médico (Pistola) & 1 & Máximo 1 por esquadrão \\
 Engenheiro (SMG + Kit) & 2 & Máximo 2 por esquadrão \\
 \bottomrule
@@ -85,7 +85,7 @@ Composição & Homens & Vantagem \\
 \end{center}
 
 \begin{nota}
-O Esquadrão de Choque é tropa de cidade e de bosque. Entre edifícios ele carrega de perto e rola 2 dados por homem. Em campo aberto, 5 homens dificilmente chegam vivos ao inimigo.
+O Esquadrão de Choque é tropa de cidade e de bosque. Entre edifícios ele carrega de perto, sofre menos Fogo de Reação e rola 3 dados por homem (Assalto com SMG, Regra~\ref{sec:cqc}). Em campo aberto, 5 homens dificilmente chegam vivos ao inimigo.
 \end{nota}
 
 \section{SMG e LMG: Dois Estilos de Jogo}
@@ -98,11 +98,11 @@ A diferença entre a Submetralhadora e a Metralhadora Leve não é só o número
 \toprule
 Característica & SMG (Thompson, MP40) & LMG / BAR \\
 \midrule
-Dados & 2 & 4 (LMG) ou 3 (BAR) \\
+Dados & 2 & 4 (LMG) ou 3 (BAR), e o Municiador não atira \\
 Estilo de jogo & Agressivo: correr e limpar casas & Defensivo: ficar em cobertura, negar área \\
 Ao usar Avançar & Sem penalidade & -1 no Teste de Acerto \\
 Alcance & 20cm & 75cm \\
-Corpo a Corpo & 2 dados & 1 dado \\
+Corpo a Corpo & 2 dados, ou 3 num Assalto com SMG & 1 dado \\
 Stress causado & +1 & +2 \\
 \bottomrule
 \end{tabular}
@@ -111,9 +111,9 @@ Stress causado & +1 & +2 \\
 \section{O Médico de Combate}
 \label{sec:medico}
 
-O Médico é um especialista integrado a um esquadrão. Ele ocupa 1 slot e luta com Pistola (10cm, 1 dado), só em defesa pessoal.
+O Médico faz parte de um esquadrão. Ocupa 1 slot e luta com Pistola (10cm, 1 dado).
 
-\textbf{Não Combatente}: o defensor só remove o Médico quando não houver outro homem que possa ser removido. A exceção é o Tiro Selecionado do Sniper, que pode mirar nele.
+\textbf{Não Combatente}: o defensor só remove o Médico quando não há outro homem para remover. O Tiro Selecionado do Sniper pode mirar nele.
 
 \subsection{Presença Calmante}
 
@@ -124,8 +124,8 @@ No início de cada ativação do esquadrão do Médico, antes do Teste de Ordem,
 Logo depois que um inimigo causar uma baixa (Passo B) no esquadrão do Médico ou em qualquer unidade amiga a até 15cm dele, role 1D6:
 
 \begin{itemize}[leftmargin=1.2cm]
-  \item \textbf{5 ou 6}: o soldado é estabilizado. A miniatura fica em jogo, deitada de lado, e não atira na próxima ativação da sua unidade. Depois disso, volta ao normal.
-  \item \textbf{1 a 4}: o ferimento é grave demais e a miniatura é removida.
+  \item \textbf{5 ou 6}: o soldado é estabilizado. A miniatura fica deitada de lado e não atira na próxima ativação da unidade. No resto, é um homem como os outros: anda com a unidade e pode ser baixa de novo.
+  \item \textbf{1 a 4}: a miniatura é removida.
 \end{itemize}
 
 O Médico faz no máximo 1 teste de Primeiros Socorros por turno.
@@ -135,23 +135,24 @@ O Médico faz no máximo 1 teste de Primeiros Socorros por turno.
 \section{Engenheiros de Combate (Pioneiros)}
 \label{sec:engenheiros}
 
-Engenheiros lidam com obstáculos. Cada um ocupa 2 slots e luta com SMG (2 dados). Um esquadrão pode ter até 2.
+Engenheiros lidam com obstáculos. Cada um ocupa 2 slots e luta com SMG. O limite é 2 por esquadrão.
 
 \subsection{Arame Farpado e Campos Minados}
+\label{sec:arame}
 
-\textbf{Arame Farpado}: conta como Terreno Difícil. Além disso, uma unidade só pode cruzá-lo com a ordem Avançar.
+\textbf{Arame Farpado}: conta como Terreno Difícil. Além disso, uma unidade só pode cruzá-lo com a ordem Avançar, e o movimento dela termina assim que passa para o outro lado. Onde o arame foi cortado, todos passam normalmente.
 
-\textbf{Campo Minado}: quando uma unidade termina qualquer movimento com miniaturas dentro de um campo minado (ou o atravessa), role 1D6 para cada miniatura que entrou nele. Cada 1 é uma baixa (sem teste de Médico). Se houver pelo menos uma baixa, a unidade sobe 1 nível de Stress.
+\textbf{Campo Minado}: quando uma unidade termina qualquer movimento com miniaturas dentro de um campo minado (ou o atravessa), role 1D6 para cada miniatura que entrou nele. A miniatura que tirar 1 é removida como baixa (sem teste de Médico). Se houver baixas, a unidade sobe 1 nível de Stress.
 
 \subsection{Ordem de Engenharia}
 
 Um esquadrão com Engenheiro pode gastar o PC do Sargento (ou de um Oficial) para dar a ordem especial \textbf{Engenharia}: o esquadrão age como em Avançar, mas, em vez de atirar, cada Engenheiro em contato com um obstáculo faz uma destas ações:
 
 \begin{itemize}[leftmargin=1.2cm]
-  \item \textbf{Cortar Arame}: remove uma seção de arame farpado de até 15cm, sem teste.
-  \item \textbf{Desarmar Mina}: role 1D6. Com 4+, remove uma seção de campo minado de até 15cm. Com 2 ou 3, nada acontece. Com 1, o Engenheiro é removido como baixa.
+  \item \textbf{Cortar Arame}: remove um trecho de arame farpado de até 15cm, sem teste.
+  \item \textbf{Desarmar Mina}: role 1D6. Com 4+, remove um trecho de campo minado de até 15cm. Com 2 ou 3, nada acontece. Com 1, o Engenheiro é removido como baixa.
 \end{itemize}
 
 \subsection{Carga de Demolição}
 
-Uso único por Engenheiro. Em vez de atirar, um Engenheiro a até 10cm de um edifício ou bunker inimigo arremessa a carga: role 1D6. Com 4+, ela acerta e a unidade dentro sofre 2D6 acertos, que vão direto ao Passo B (ignoram a cobertura), e sobe 3 níveis de Stress.
+Uma por Engenheiro, com Atirar, Avançar ou Engenharia, no lugar do tiro ou da ação dele. Vale a até 10cm de um edifício ou Bunker inimigo: role 1D6. Com 4+, a unidade dentro sofre 2D6 acertos, que vão direto ao Passo B (ignoram a cobertura), e sobe 3 níveis de Stress.

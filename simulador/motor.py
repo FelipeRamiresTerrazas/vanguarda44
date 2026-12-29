@@ -53,10 +53,21 @@ REGRAS = dict(
     fogo_de_marcha=True,  # Regra do Exército americano
     fogo_continuo=True,  # Regra do Exército alemão
     desempate_por_unidades=True,  # empate em PV: vence quem perdeu menos unidades
+    aniquilar_vence=True,  # no Corpo a Corpo, quem fica sozinho de pé vence, sem recuo nem Stress
+    municiador_atira=False,  # o Municiador da LMG ou da BAR atira no mesmo ataque que ela
+    dados_lmg=4,
+    dados_bar=3,
+    assalto_smg=True,  # quem carrega com maioria de SMG sofre reação com -2 e rola 3 dados por SMG
+    # Irmãos de Armas. "partida": cada esquadrão ignora o Stress de 1 ataque na partida inteira;
+    # "turno": 1 nível por turno; "um": 1 nível por turno, em só 1 esquadrão
+    airborne="partida",
+    arame_encerra=True,  # cruzar o arame farpado encerra o movimento
+    beira_livre=True,  # quem atira a até 5cm da beira do bosque não dá cobertura ao alvo no aberto
+    reagrupar_livre=False,  # quem está sem Stress também pode Reagrupar
 )
 
 # Tipos de terreno e a cobertura que cada um dá
-COVER = {"wood": 1, "fence": 1, "wall": 2, "bld": 2, "ruin": 2, "trench": 2, "bunker": 3}
+COVER = {"wood": 1, "fence": 1, "wall": 2, "bld": 2, "ruin": 2, "trench": 2, "bunker": 3, "crater": 1}
 
 
 class Ter:
@@ -124,13 +135,14 @@ WEAP = {
     "mort": None,
     "mast": None,
 }
+# Quem assume a arma quando o Operador morre
+ASSUME = {"lmg": "ast", "bar": "ast", "hmg": "hast", "sniper": "obs", "mort": "mast"}
 # Ordem em que o defensor escolhe as próprias baixas
 LOSS = [
     "rifle",
     "smg",
     "aux",
     "eng",
-    "medic",
     "hast",
     "obs",
     "mast",
@@ -143,6 +155,7 @@ LOSS = [
     "hmg",
     "sniper",
     "mort",
+    "medic",
 ]
 
 
@@ -221,7 +234,7 @@ def binom(n, p6):
 
 
 @lru_cache(None)
-def cqc_odds(na, pa, nd, pd, da, dd, diff=3):
+def cqc_odds(na, pa, nd, pd, da, dd, diff=3, sozinho=True):
     """Chances de um Corpo a Corpo: (destrói, vence, empata, perde, é destruído)."""
     A = binom(da, pa)
     D = binom(dd, pd)
@@ -231,7 +244,11 @@ def cqc_odds(na, pa, nd, pd, da, dd, diff=3):
         for j, y in enumerate(D):
             cj = min(j, na)
             pr = x * y
-            if ci > cj:
+            if sozinho and ci >= nd and cj < na:
+                k += pr
+            elif sozinho and cj >= na and ci < nd:
+                kd += pr
+            elif ci > cj:
                 if ci - cj >= diff or ci >= nd:
                     k += pr
                 else:
@@ -258,6 +275,7 @@ class Game:
         self.units = []
         self.ter = []
         self.barr = []
+        self.brechas = []  # onde os Engenheiros já cortaram o arame
         self.turn = 0
         self.maxturn = maxturn
         self.vp = [0, 0]
@@ -270,6 +288,7 @@ class Game:
             act=0, cause={}, cas={}, fail=0, first=None, charges=0, chwin=0, stress_kill=0, regroup=0
         )
         self.nolevel6 = [False, False]
+        self.usou_irmaos = []  # esquadrões Airborne que já gastaram a regra
         self.bonus = None
         self.over = None
         self.objs = []
@@ -299,8 +318,11 @@ class Game:
         for t in self.ter:
             if t.has(p):
                 c = max(c, COVER[t.k])
-            elif frm is not None and t.k in ("wood",) and (chord(t, frm, p) > 0):
-                c = max(c, 1)
+            elif frm is not None and t.k == "wood":
+                d = chord(t, frm, p)
+                # quem atira da beira do bosque não dá cobertura ao alvo lá fora
+                if d > (5 if self.R["beira_livre"] and t.has(frm) else 0):
+                    c = max(c, 1)
         return c
 
     def los(self, p, q):
@@ -333,6 +355,7 @@ class Game:
             return p
         diff = False
         cost = 0
+        parada = 2
         for t in self.ter:
             c = chord(t, p, q)
             if c > 0 or t.has(p):
@@ -347,6 +370,8 @@ class Game:
                 if x0 <= x <= x1:
                     if kind == "wire":
                         diff = True
+                        if self.R["arame_encerra"] and not run and f < parada:
+                            parada = f
                         if run:
                             q = (
                                 p[0] + (q[0] - p[0]) * max(0, f - 0.02),
@@ -363,6 +388,8 @@ class Game:
         if M <= 0:
             return p
         f = min(1, M / L)
+        if f > parada:
+            f = min(f, parada + 1 / L)
         n = (p[0] + f * (q[0] - p[0]), p[1] + f * (q[1] - p[1]))
         n = (min(W - 1, max(1, n[0])), min(H - 1, max(1, n[1])))
         if self.blocked and self.blocked(p, n):
@@ -398,6 +425,8 @@ class Game:
             w = WEAP[m]
             if w is None:
                 continue
+            if m == "ast" and guns and not self.R["municiador_atira"]:
+                continue
             R = RANGE[w]
             if self.halfrange and w != "sniper" and (w != "pistol"):
                 R /= 2
@@ -429,7 +458,7 @@ class Game:
                 mod -= 1
             if mode == "amb":
                 mod += 1
-            n = DICE[w] if w != "hmg" else self.R["dados_hmg"]
+            n = self.R.get("dados_" + w, DICE[w])
             if w in ("lmg", "hmg") and u.nat.startswith("de") and (not self.R["fogo_continuo"]):
                 n += 1
             if w in ("lmg", "bar", "hmg") and (solo or (w != "hmg" and assists < guns)):
@@ -475,11 +504,14 @@ class Game:
             and (mode in ("adv", "fm"))
         )
 
+    def assalto(self, u):
+        """A carga desta unidade é um Assalto (maioria dos homens com SMG)?"""
+        return self.R["assalto_smg"] and 2 * sum(WEAP[m] == "smg" for m in u.men) > len(u.men)
+
     def extra(self, a, t, mode):
-        """Bônus de cenário no Acerto."""
-        if self.bonus:
-            return self.bonus(self, a, t, mode)
-        return 0
+        """Bônus no Acerto: regra do cenário e Fogo de Reação contra um Assalto."""
+        b = self.bonus(self, a, t, mode) if self.bonus else 0
+        return b - (1 if mode == "react" and self.assalto(t) else 0)
 
     def ev(self, a, apos, t, mode, tpos=None, auto=False):
         """Valor esperado de um disparo: (baixas, chance de acertar, Stress)."""
@@ -533,6 +565,15 @@ class Game:
         """Sobe o Stress da unidade e trata o Nível 6."""
         if not u.alive or n <= 0:
             return
+        if u.nat == "us_ab" and u.type == "squad" and u not in self.usou_irmaos:
+            if self.R["airborne"] == "partida":
+                if u.stress + n - u.ign >= 4:
+                    self.usou_irmaos.append(u)
+                    self.say(f"   {u.name}: Irmãos de Armas, ignora o Stress")
+                    return
+            elif self.R["airborne"] == "turno" or not any(x.side == u.side for x in self.usou_irmaos):
+                self.usou_irmaos.append(u)
+                n -= 1
         k = min(n, u.ign)
         u.ign -= k
         n -= k
@@ -586,6 +627,8 @@ class Game:
             m = pick if pick in u.men else min(u.men, key=LOSS.index)
             pick = None
             u.men.remove(m)
+            if ASSUME.get(m) in u.men:
+                u.men[u.men.index(ASSUME[m])] = m
             if m.startswith("sgt") and u.men:
                 if u.nat == "de_heer":
                     for x in ("rifle", "smg", "ast"):
@@ -674,9 +717,10 @@ class Game:
             if t.alive:
                 self.addstress(t, 1 if a.type == "lmort" else 2, a.type)
 
-    def cdice(self, u):
+    def cdice(self, u, carga=False):
         """Dados que a unidade rola no Corpo a Corpo."""
-        return sum((self.R["smg_corpo_a_corpo"] if WEAP[m] == "smg" else 1 for m in u.men))
+        smg = self.R["smg_corpo_a_corpo"] + (1 if carga and self.assalto(u) else 0)
+        return sum((smg if WEAP[m] == "smg" else 1 for m in u.men))
 
     def p6(self, a, t):
         """Faces do dado que causam baixa no alvo."""
@@ -690,7 +734,7 @@ class Game:
             self.fire(t, a, "react")
             if not a.alive:
                 return
-        ka = sum((self.r.randint(1, 6) >= 7 - self.p6(a, t) for _ in range(self.cdice(a))))
+        ka = sum((self.r.randint(1, 6) >= 7 - self.p6(a, t) for _ in range(self.cdice(a, True))))
         kd = sum((self.r.randint(1, 6) >= 7 - self.p6(t, a) for _ in range(self.cdice(t))))
         na, nd = (len(a.men), len(t.men))
         ka = min(ka, nd)
@@ -711,7 +755,11 @@ class Game:
                 return
             u.pos = p
 
-        if ka > kd:
+        if self.R["aniquilar_vence"] and a.alive != t.alive:
+            if a.alive:
+                self.stats["chwin"] += 1
+                a.pos = t.pos
+        elif ka > kd:
             self.stats["chwin"] += 1
             if t.alive:
                 if ka - kd >= self.R["diferenca_que_destroi"]:
@@ -796,6 +844,9 @@ class Game:
                     L = math.hypot(e.pos[0] - t.x, e.pos[1] - t.y) or 1
                     q = (t.x + (e.pos[0] - t.x) / L * (t.r - 4), t.y + (e.pos[1] - t.y) / L * (t.r - 4))
                 tg.append(q)
+        for x, y in self.brechas:
+            if abs(y - p[1]) < M and abs(x - p[0]) < M:
+                tg.append((x, y + (12 if u.side == 0 else -12)))
         for q in tg:
             n = self.path(p, q, M, run)
             if n != p:
@@ -880,7 +931,7 @@ class Game:
         L6 = u.stress >= 6
         if not auto or True:
             best.append((failv, "down", ()))
-        if not auto:
+        if not auto and (u.stress or self.R["reagrupar_livre"]):
             red = sum((min(u.stress, k) for k in range(1, 7))) / 6
             v = red * 0.65 + (1.2 if u.stress >= 3 else 0) + (2.2 * min(1, inc0 / 2) if u.stress >= 4 else 0)
             best.append(
@@ -926,6 +977,15 @@ class Game:
                     if v > bv:
                         bv, bt = (v, t)
             add(bv + pv, failv, "fm" if fm else "adv", n, bt)
+        if "eng" in u.men and u.hassgt():
+            for i, (y, x0, x1, kind) in enumerate(self.barr):
+                dy = y - u.pos[1]
+                if kind != "wire" or not x0 + 3 < u.pos[0] < x1 - 3 or not 0 < dy * (1 - 2 * u.side) <= M + 2:
+                    continue
+                n = (u.pos[0], y - (2 if dy > 0 else -2))
+                # vale o caminho livre que abre para quem vem atrás
+                v = self.goalv(u, (n[0], y + dy / abs(dy) * 10)) - dw * self.incoming(u, n)
+                add(v, failv, "eng", n, i)
         M = self.mvmax(u, True)
         for n in self.cands(u, M, True):
             ex = self.exitv(u, n)
@@ -970,9 +1030,10 @@ class Game:
                     self.p6(u, t),
                     len(t.men),
                     self.p6(t, u),
-                    max(1, round(self.cdice(u) * na / len(u.men))),
+                    max(1, round(self.cdice(u, True) * na / len(u.men))),
                     self.cdice(t),
                     self.R["diferenca_que_destroi"],
+                    self.R["aniquilar_vence"],
                 )
                 v = k * (t.val + len(t.men) * 0.6) + w * 3 - l * 3 - kd * (u.val + 2) - e * 1.0
                 add(v * aggr + self.goalv(u, t.pos) - dw * 0.5 * inc0, failv, "charge", t)
@@ -997,11 +1058,18 @@ class Game:
             and self.pc[u.side] > 0
             and (
                 self.dist(hq.pos, u.pos) <= (30 if hq.cap else 15)
-                or getattr(self, "radio", [True, True])[u.side]
+                or self.radio(hq, u)
             )
         ):
             return True
         return self.spc[u.side] > 0
+
+    def radio(self, hq, u):
+        """O Operador de Rádio está vivo e esta unidade tem Equipamento de Rádio (1, ou 2 com Capitão)?"""
+        if "aux" not in hq.men:
+            return False
+        sup = [x for x in self.units if x.side == u.side and x.type in ("hmg", "sniper", "lmort", "hmort")]
+        return u.nat == "us_reg" or sup.index(u) < (2 if hq.cap else 1)
 
     def paypc(self, u):
         """Gasta 1 PC."""
@@ -1075,6 +1143,7 @@ class Game:
             "amb": "Emboscada",
             "down": "Abaixar",
             "regroup": "Reagrupar",
+            "eng": "Engenharia",
         }[o]
         self.say(f" {u.name} [{len(u.men)}h, S{u.stress}] {nm}{(' (autônomo)' if auto else '')}")
         if not self.order_test(u, o):
@@ -1101,6 +1170,15 @@ class Game:
                 self.mortar(u, t, auto)
             else:
                 self.fire(u, t, "fire", auto)
+        elif o == "eng":
+            y, x0, x1, kind = self.barr[a[1]]
+            self.moveto(u, a[0], False)
+            self.react_ambush(u, None)
+            if u.alive and "eng" in u.men:
+                x = u.pos[0]
+                self.barr[a[1] : a[1] + 1] = [(y, x0, x - 7.5, kind), (y, x + 7.5, x1, kind)]
+                self.brechas.append((x, y))
+                self.say("   corta 15cm de arame")
         elif o in ("adv", "fm", "run"):
             self.moveto(u, a[0], o == "run")
             if self.exit_edge and self.exit_edge(self, u, u.pos):
@@ -1188,13 +1266,15 @@ class Game:
                 )
             if self.scen_turn:
                 self.scen_turn(self)
+            if self.R["airborne"] != "partida":
+                self.usou_irmaos = []
             bag = []
             for u in self.units:
                 if not u.alive:
                     continue
                 u.acted = False
                 u.medused = False
-                u.ign = (1 if u.q == "V" else 0) + (1 if u.nat == "us_ab" and u.type == "squad" else 0)
+                u.ign = 1 if u.q == "V" else 0
                 if u.amb and (
                     u.stress >= 3
                     or self.turn >= self.maxturn - 1

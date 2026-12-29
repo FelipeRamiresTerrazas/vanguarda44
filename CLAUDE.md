@@ -66,6 +66,9 @@ Cada cenário também deve gerar 1 cartão de referência correspondente (A6), n
 - **Sistema de Stress usa um único dado d6 vermelho por unidade** (Nível de Stress de 1 a 6), não marcadores empilhados. Veteranos ignoram o 1º nível de Stress recebido por turno.
 - **Sequência de Disparo**: Passo A (Acerto, base 4+) seguido do Passo B (Dano, TN por qualidade de tropa) seguido do Passo C (Stress). Bazooka contra infantaria e Granadas usam um perfil simplificado à parte (1D6 acerto + 1D6 dano), documentado na Parte V do livro principal.
 - **O jogo não usa pontos.** O tamanho da força vem da Estrutura de Força escolhida (Seção e Pelotão com Tenente, Pelotão Reforçado com Capitão), com Escolhas de Apoio. Cenários desequilibrados dão Reforços (cada um é 1 Escolha de Apoio a mais), nunca pontos ou porcentagens.
+- **Municiador ocupado**: quando a LMG, a BAR ou a Bazooka atira, o Municiador dela não rola dado. O custo em slots não muda.
+- **Assalto com SMG**: numa carga em que a maioria tem SMG, o Fogo de Reação sofre -2 e cada SMG rola 3 dados no Corpo a Corpo.
+- **Corpo a Corpo**: se só um lado ainda tem homens de pé, ele vence, seja qual for a conta das baixas.
 - **Perda do Assistente** (regra geral para LMG, Bazooka, HMG, Sniper, Morteiros): a arma nunca para de atirar, mas sofre -1 permanente no Acerto e perde o direito de usar a ordem Avançar.
 
 ## Processo de trabalho
@@ -73,6 +76,8 @@ Cada cenário também deve gerar 1 cartão de referência correspondente (A6), n
 - Para compilar tudo, rode `./scripts/compilar.sh` na raiz (precisa de `texlive-latex-extra`, `texlive-lang-portuguese` e `lmodern`). O workflow `.github/workflows/pdfs.yml` faz o mesmo a cada push ou PR que mexe em `.tex`/`.sty`.
 - Caixas de exemplo de jogo usam o ambiente `exemplo` (`\begin{exemplo}[Título]`), definido no `.sty`.
 
+- No livro principal, as referências internas usam `Regra~\ref{...}`. "Seção" é só o tamanho de uma força.
+- Cada cenário do livro principal abre com `\cena{...}` (uma cena curta em itálico) e um mapa em `figuras/mapa-*.tex`, com as coordenadas em centímetros da mesa (`figuras/mapa-base.tex`). O mapa do Caminho Seguro usa as mesmas medidas de `simulador/cenarios.py`: mude os dois juntos.
 - Depois de qualquer criação ou edição, **sempre recompile** o(s) documento(s) afetado(s) e confirme que não há erros antes de reportar como concluído.
 - Sempre informe o número final de páginas do(s) PDF(s) afetado(s) ao concluir uma tarefa.
 - Não modifique `main.tex`, `cartoes/main.tex`, `guia-rapido/main.tex` ou `estilo/vanguarda44.sty` ao trabalhar em um mini-livro de expansão, a menos que isso seja pedido explicitamente.

@@ -399,7 +399,7 @@ class Game:
                     else:
                         cost += 5
         if diff and run:
-            M = min(M, 15) if M > 15 else M
+            M = max(0, M - 15)  # 15cm no máximo, menos o desconto do Stress
         M -= cost
         if M <= 0:
             return p

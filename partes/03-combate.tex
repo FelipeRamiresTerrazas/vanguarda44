@@ -19,7 +19,7 @@ Para atirar, a unidade escolhe uma unidade inimiga como alvo. Só atiram as mini
   \item têm o alvo dentro do alcance da sua arma (Tabela de Armas, Regra~\ref{sec:tabela-armas}).
 \end{itemize}
 
-Edifícios, colinas e mais de 10cm de bosque (Regra~\ref{sec:bosques}) bloqueiam a Linha de Visão. Outras unidades, amigas ou inimigas, não bloqueiam a visão, mas um alvo parcialmente escondido por elas conta como em Cobertura Leve. Unidades de infantaria enxergam em todas as direções; só armas com Arco de Fogo (como a HMG) têm restrição de direção.
+Edifícios, colinas, muros altos e mais de 10cm de bosque (Regra~\ref{sec:bosques}) bloqueiam a Linha de Visão. Outras unidades, amigas ou inimigas, não bloqueiam a visão, mas um alvo parcialmente escondido por elas conta como em Cobertura Leve. Unidades de infantaria enxergam em todas as direções; só armas com Arco de Fogo (como a HMG) têm restrição de direção.
 
 Cada atirador usa a sua própria distância, visão e cobertura até o alvo. Se a distância for maior que a metade do alcance da arma dele, o alvo está a \textbf{Longa Distância}.
 
@@ -53,12 +53,14 @@ Um 1 natural sempre erra. Se o número necessário passar de 6, o atirador preci
 \toprule
 Número necessário & Confirmação do 6 \\
 \midrule
-7+ & 4+ \\
-8+ & 5+ \\
-9+ ou mais & 6 \\
+7 & 4+ \\
+8 & 5+ \\
+9 ou mais & 6 \\
 \bottomrule
 \end{tabular}
 \end{center}
+
+Um 6 que não se confirma é um dado que falhou, e pode ser rolado de novo por quem tem uma regra que permita.
 
 \subsection{Passo B: Teste de Dano}
 \label{sec:passo-b}
@@ -80,7 +82,7 @@ Veterana & 5+ \\
 \subsection{Passo C: Baixas e Stress}
 \label{sec:passo-c}
 
-\textbf{Baixas}: para cada sucesso no Passo B, o defensor remove uma miniatura do alvo, à sua escolha, entre as que estão no alcance e na visão do atirador. Se nenhuma estiver, ele escolhe qualquer uma. Algumas regras alteram essa escolha (o Médico, a Ocupação Parcial e o Tiro Selecionado do Sniper).
+\textbf{Baixas}: para cada sucesso no Passo B, o defensor remove uma miniatura do alvo, à sua escolha, entre as que estão no alcance e na visão do atirador. Quando essas acabam, ele escolhe qualquer uma. Algumas regras alteram essa escolha (o Médico, a Ocupação Parcial e o Tiro Selecionado do Sniper).
 
 \textbf{Médico}: se houver um Médico a até 15cm, ele pode tentar salvar uma baixa agora (Parte~\ref{part:esquadrao}).
 
@@ -112,7 +114,7 @@ Uma unidade entra em Corpo a Corpo com a ordem \textbf{Correr}: passe no Teste d
 Se o alvo não estiver Abaixado, ele pode atirar na unidade que carrega assim que o movimento for declarado, contando como Atirar com -1 (tiro apressado). A unidade reage a cada carga que sofre, mesmo se já agiu neste turno. Baixas do Fogo de Reação são removidas antes do combate. Se o fogo levar o atacante ao Nível 6 de Stress, a carga falha.
 
 \begin{itemize}[leftmargin=1.2cm]
-  \item \textbf{Quem atira}: as miniaturas que têm Linha de Visão até algum ponto do caminho da carga. Bazooka, granadas e morteiros não reagem, nem armas Pesadas que se moveram neste turno. A HMG só reage dentro do seu arco, sem girar.
+  \item \textbf{Quem atira}: as miniaturas que têm Linha de Visão até algum ponto do caminho da carga, que é o caminho da primeira miniatura até o contato. Bazooka, granadas e morteiros não reagem, nem armas Pesadas que se moveram neste turno. A HMG só reage dentro do seu arco, sem girar.
   \item \textbf{De onde se mede}: do ponto visível do caminho mais perto de quem atira. O alcance e a cobertura de quem carrega são os desse ponto. Uma SMG reage mesmo a uma carga que começou a 30cm.
   \item \textbf{Carga contra um edifício}: para o tiro, o caminho termina na porta ou janela de entrada, do lado de fora.
   \item O Stress e as baixas sofridos numa reação não encurtam a carga.
@@ -167,6 +169,7 @@ Carga de Demolição & +3 \\
 Perder um Corpo a Corpo & +2 \\
 Empatar um Corpo a Corpo & +1 \\
 Baixas em campo minado & +1 \\
+Elementos separados em Fogo e Movimento & +1 \\
 Morte do Sargento do esquadrão & +1 \\
 \bottomrule
 \end{tabular}
